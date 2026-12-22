@@ -1848,7 +1848,7 @@ h1{
   optsBg.addEventListener('click',closeOpts);
 
   function openCart(){
-    loadAvail();
+    loadAvail(true);
     renderCart();
     cartEl.classList.add('on');
     cartEl.setAttribute('aria-hidden','false');
@@ -2025,12 +2025,16 @@ h1{
     for(i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
     return JSON.parse(new TextDecoder().decode(u));
   }
-  function loadAvail(){
-    var t=Date.now();
+  var AVAIL_AT=0;
+  function loadAvail(force){
+    var now=Date.now();
+    if(!force&&now-AVAIL_AT<30000)return;
+    AVAIL_AT=now;
+    var t=now;
     var srcs=[
       {u:'https://api.github.com/repos/Club-bakery/Club-bakery.github.io/contents/data/availability.json?ref=main&cb='+t,api:true},
-      {u:'https://raw.githubusercontent.com/Club-bakery/Club-bakery.github.io/main/data/availability.json?cb='+t},
-      {u:'data/availability.json?cb='+t}
+      {u:'data/availability.json?cb='+t},
+      {u:'https://raw.githubusercontent.com/Club-bakery/Club-bakery.github.io/main/data/availability.json?cb='+t}
     ];
     function apply(d){
       if(!d||!d.off)return false;
@@ -2051,8 +2055,8 @@ h1{
     }
     tryNext(0);
   }
-  loadAvail();
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)loadAvail();});
+  loadAvail(true);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)loadAvail(true);});
 
   document.addEventListener('keydown',function(e){
     if(e.key!=='Escape')return;
