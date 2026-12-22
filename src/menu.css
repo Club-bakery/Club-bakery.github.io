@@ -59,7 +59,7 @@
   font-size:13.5px;font-weight:700;color:var(--brown);
   font-variant-numeric:tabular-nums;
 }
-.qbtn[hidden],.qn[hidden]{display:none}
+.off{visibility:hidden;pointer-events:none}
 .menu-hint{
   margin:-4px 0 14px;text-align:center;
   font-size:12px;font-weight:600;color:var(--gold-dk);opacity:.85;

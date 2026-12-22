@@ -54,8 +54,8 @@ def row_html(sec, idx, item):
         '<span class="ld" aria-hidden="true"></span>'
         '<span class="pr">%s</span>\n'
         '              <span class="qty" data-q="0">\n'
-        '                <button type="button" class="qbtn dec" aria-label="إنقاص %s" hidden>&minus;</button>\n'
-        '                <span class="qn" hidden>0</span>\n'
+        '                <button type="button" class="qbtn dec off" aria-label="إنقاص %s">&minus;</button>\n'
+        '                <span class="qn off">0</span>\n'
         '                <button type="button" class="qbtn plus" aria-label="أضف %s إلى السلة">+</button>\n'
         '              </span>\n'
         '            </li>' % (key, esc(item["name"]), price_of(item), esc(item["name"]), esc(item["name"]))

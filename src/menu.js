@@ -101,8 +101,8 @@
         dec=li.querySelector('.qbtn.dec'),n=li.querySelector('.qn');
     box.setAttribute('data-q',q);
     n.textContent=q;
-    n.hidden=(q===0);
-    dec.hidden=(q===0);
+    n.classList.toggle('off',q===0);
+    dec.classList.toggle('off',q===0);
   }
   function renderCart(){
     if(!cart.length){
