@@ -2,8 +2,8 @@
 """Build the digital menu into index.html from data/menu.json.
 
 Run: python3 build.py   (from the repo root)
-Idempotent: rewrites the block between the MENU markers and the CSS block
-between the STYLE markers, and regenerates data/menu.md.
+Reads src/menu.css and src/menu.js, rewrites the marked blocks in index.html,
+and regenerates data/menu.md.
 """
 import html
 import json
@@ -12,207 +12,20 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent
 DATA = ROOT / "data" / "menu.json"
 INDEX = ROOT / "index.html"
-
-CSS = """/* menu:start */
-.menu{margin:0}
-.tiles{
-  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;
-}
-.tile{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
-  min-height:134px;padding:14px 12px;
-  border:1px solid rgba(194,150,60,.45);border-radius:16px;
-  background:rgba(255,250,240,.75);
-  font:inherit;color:var(--brown);text-align:center;cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-  transition:background .15s ease,border-color .15s ease,transform .15s ease;
-}
-.tile:active{background:#fffaf0;border-color:rgba(194,150,60,.7);transform:scale(.985)}
-.tile:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.tile-nm{
-  font-size:16px;font-weight:700;line-height:1.4;
-  overflow-wrap:break-word;
-}
-.tile-ct{
-  font-size:11.5px;font-weight:600;color:var(--gold-dk);opacity:.8;
-}
-.tile-wide{grid-column:1 / -1;min-height:112px}
-.items{list-style:none;margin:0;padding:0}
-.it{
-  display:flex;align-items:flex-end;gap:6px;
-  padding:9px 0;
-}
-.nm{
-  flex:0 1 auto;min-width:0;
-  font-size:14.5px;font-weight:600;line-height:1.55;
-  color:var(--brown);
-  overflow-wrap:break-word;
-}
-.ld{
-  flex:1 1 10px;min-width:10px;
-  border-bottom:1px dotted rgba(150,112,42,.62);
-  margin-bottom:.45em;
-}
-.pr{
-  flex:0 0 auto;
-  font-size:14.5px;font-weight:700;
-  color:var(--gold-dk);
-  font-variant-numeric:tabular-nums;
-  direction:ltr;white-space:nowrap;
-}
-.menu-hint{
-  margin:-4px 0 14px;text-align:center;
-  font-size:12px;font-weight:600;color:var(--gold-dk);opacity:.85;
-}
-.printed{
-  margin:16px 0 0;text-align:center;
-  font-size:12.5px;font-weight:600;
-}
-.printed a{
-  color:var(--gold-dk);text-decoration:none;
-  border-bottom:1px dotted rgba(150,112,42,.55);
-  padding-bottom:1px;
-}
-.printed a:active{color:var(--brown)}
-/* section panel */
-.panel{position:fixed;inset:0;z-index:58;display:none}
-.panel.on{display:block}
-.panel-bg{position:absolute;inset:0;background:rgba(24,14,7,.55)}
-.panel-sheet{
-  position:absolute;inset:0;display:flex;flex-direction:column;
-  outline:none;
-  background:var(--cream);
-  padding-bottom:env(safe-area-inset-bottom);
-  animation:panelIn .2s ease-out;
-}
-@keyframes panelIn{from{transform:translateY(16px);opacity:.55}to{transform:none;opacity:1}}
-.panel-top{
-  flex:0 0 auto;display:flex;align-items:center;gap:10px;
-  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
-  border-bottom:1px solid rgba(194,150,60,.28);
-  background:rgba(255,250,240,.94);
-}
-.panel-back{
-  display:inline-flex;align-items:center;gap:5px;
-  min-height:40px;padding:0 12px 0 10px;border-radius:999px;
-  border:1px solid rgba(194,150,60,.5);background:#fffaf0;
-  color:var(--brown);font:inherit;font-size:13.5px;font-weight:700;
-  cursor:pointer;-webkit-tap-highlight-color:transparent;
-}
-.panel-back svg{width:16px;height:16px;display:block}
-.panel-back:active{background:rgba(194,150,60,.14)}
-.panel-back:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.panel-title{
-  flex:1 1 auto;min-width:0;margin:0;
-  font-size:15.5px;font-weight:700;color:var(--brown);text-align:start;
-}
-.panel-body{
-  flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  overscroll-behavior:contain;
-  padding:8px 18px 30px;
-}
-.panel-sec .items{padding:0}
-@media (prefers-reduced-motion:reduce){
-  .tile{transition:none}
-  .panel-sheet{animation:none}
-}
-/* menu:end */"""
-
-SCRIPT = """<script>
-(function(){
-  function lock(){document.body.style.overflow='hidden';}
-  function unlock(){document.body.style.overflow='';}
-
-  var lb=document.getElementById('lb'),imgs=document.getElementById('lbImgs');
-  function openLb(srcs,alt){
-    imgs.innerHTML='';
-    srcs.forEach(function(s){
-      var i=document.createElement('img');
-      i.src=s;i.alt=alt||'';i.decoding='async';
-      imgs.appendChild(i);
-    });
-    lb.classList.add('on');lock();
-  }
-  function closeLb(){lb.classList.remove('on');imgs.innerHTML='';unlock();}
-  var link=document.getElementById('printedLink');
-  if(link){
-    link.addEventListener('click',function(e){
-      e.preventDefault();
-      openLb(['img/menu-1-full.jpg?v=2','img/menu-2-full.jpg?v=2'],'المنيو المطبوع - مخبوزات النادي');
-    });
-  }
-  document.getElementById('lbClose').addEventListener('click',closeLb);
-  lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
-
-  var panel=document.getElementById('panel'),
-      pBody=document.getElementById('panelBody'),
-      pTitle=document.getElementById('panelTitle'),
-      pBack=document.getElementById('panelBack'),
-      pSheet=document.getElementById('panelSheet'),
-      pBg=document.getElementById('panelBg'),
-      tiles=[].slice.call(document.querySelectorAll('.tile')),
-      current=null;
-  function secs(){return document.querySelectorAll('.panel-sec');}
-  function openPanel(id,name){
-    var target=document.getElementById('p-'+id);
-    if(!target)return;
-    [].forEach.call(secs(),function(s){s.hidden=(s!==target);});
-    pTitle.textContent=name;
-    panel.classList.add('on');
-    panel.setAttribute('aria-hidden','false');
-    lock();
-    pBody.scrollTop=0;
-    current=id;
-    pSheet.focus({preventScroll:true});
-  }
-  function closePanel(){
-    if(!panel.classList.contains('on'))return;
-    panel.classList.remove('on');
-    panel.setAttribute('aria-hidden','true');
-    unlock();
-    var t=current?document.querySelector('.tile[data-target="p-'+current+'"]'):null;
-    current=null;
-    if(t)t.focus({preventScroll:true});
-  }
-  tiles.forEach(function(t){
-    t.addEventListener('click',function(){
-      openPanel(t.getAttribute('data-target').slice(2),
-                t.querySelector('.tile-nm').textContent);
-    });
-  });
-  pBack.addEventListener('click',closePanel);
-  pBg.addEventListener('click',closePanel);
-
-  document.addEventListener('keydown',function(e){
-    if(e.key!=='Escape')return;
-    if(lb.classList.contains('on')){closeLb();}
-    else{closePanel();}
-  });
-})();
-</script>"""
+CSS_SRC = ROOT / "src" / "menu.css"
+JS_SRC = ROOT / "src" / "menu.js"
 
 
 def esc(text):
     return html.escape(text, quote=True)
 
 
-def esc(text):
-    return html.escape(text, quote=True)
+def price_of(item):
+    return str(item["price"])
 
 
-WHEAT = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"'
-         ' stroke-linecap="round" stroke-linejoin="round">'
-         '<path d="M12 21.5V7"/>'
-         '<path d="M12 15.2c2.5 0 4.4-1.7 4.6-4.2-2.5 0-4.4 1.7-4.6 4.2z"/>'
-         '<path d="M12 15.2c-2.5 0-4.4-1.7-4.6-4.2 2.5 0 4.4 1.7 4.6 4.2z"/>'
-         '<path d="M12 10.9c2.1 0 3.7-1.4 3.9-3.5-2.1 0-3.7 1.4-3.9 3.5z"/>'
-         '<path d="M12 10.9c-2.1 0-3.7-1.4-3.9-3.5 2.1 0 3.7 1.4 3.9 3.5z"/>'
-         '<path d="M12 7.1c-.9-1.3-.6-3 .6-3.9.9 1.3.6 3-.6 3.9z"/>'
-         '</svg>')
-
-
-def esc(text):
-    return html.escape(text, quote=True)
+def unit_of(item):
+    return item.get("unit", "قطعة")
 
 
 def count_label(n):
@@ -233,17 +46,28 @@ def tile_html(sec, wide):
     )
 
 
-def panel_html(sec):
-    rows = "\n".join(
-        '            <li class="it"><span class="nm">%s</span>'
-        '<span class="ld" aria-hidden="true"></span>'
-        '<span class="pr">%s</span></li>' % (esc(name), esc(price))
-        for name, price in sec["items"]
-    )
+def row_html(sec, idx, item):
+    key = "%s:%d" % (sec["id"], idx)
     return (
-        '        <div class="panel-sec" id="p-%s" hidden>\n'
-        '          <ul class="items">\n%s\n          </ul>\n'
-        '        </div>' % (sec["id"], rows)
+        '            <li class="it" data-k="%s">\n'
+        '              <span class="nm">%s</span>'
+        '<span class="ld" aria-hidden="true"></span>'
+        '<span class="pr">%s</span>\n'
+        '              <span class="qty" data-q="0">\n'
+        '                <button type="button" class="qbtn dec" aria-label="إنقاص %s" hidden>&minus;</button>\n'
+        '                <span class="qn" hidden>0</span>\n'
+        '                <button type="button" class="qbtn plus" aria-label="أضف %s إلى السلة">+</button>\n'
+        '              </span>\n'
+        '            </li>' % (key, esc(item["name"]), price_of(item), esc(item["name"]), esc(item["name"]))
+    )
+
+
+def panel_html(sec):
+    rows = "\n".join(row_html(sec, i, it) for i, it in enumerate(sec["items"]))
+    return (
+        '    <div class="panel-sec" id="p-%s" hidden>\n'
+        '      <ul class="items">\n%s\n      </ul>\n'
+        '    </div>' % (sec["id"], rows)
     )
 
 
@@ -254,7 +78,7 @@ def menu_block(sections):
         '<!-- menu:start -->\n'
         '  <section class="menu" id="menu">\n'
         '    <h2 class="sec"><span>المنيو</span></h2>\n'
-        '    <p class="menu-hint">اضغط على أي قسم لعرض الأصناف والأسعار</p>\n'
+        '    <p class="menu-hint">اضغط على قسم، ثم على + لإضافة ما تريد إلى السلة</p>\n'
         '    <div class="tiles">\n%s\n    </div>\n'
         '    <p class="printed"><a href="img/menu-1-full.jpg?v=2" id="printedLink">'
         'المنيو المطبوع (صور الصفحتين)</a></p>\n'
@@ -263,7 +87,81 @@ def menu_block(sections):
     )
 
 
-def panel_block(sections):
+def data_json(sections):
+    payload = {
+        "sections": [
+            {
+                "id": s["id"],
+                "name": s["name"],
+                "items": [
+                    {
+                        "n": it["name"],
+                        "p": str(it["price"]),
+                        "u": unit_of(it),
+                        **({"o": it["options"]} if it.get("options") else {}),
+                    }
+                    for it in s["items"]
+                ],
+            }
+            for s in sections
+        ]
+    }
+    raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    return raw.replace("<", "\\u003c")
+
+
+def checkout_fields():
+    def field(fid, label, kind, required, extra=""):
+        star = ' <span class="req">*</span>' if required else ' <span class="opt">(اختياري)</span>'
+        if kind == "area":
+            ctl = '<textarea id="%s" name="%s" rows="2" %s></textarea>' % (fid, fid, extra)
+        else:
+            ctl = '<input id="%s" name="%s" type="%s" %s>' % (fid, fid, kind, extra)
+        return (
+            '        <div class="fld" data-f="%s">\n'
+            '          <label for="%s">%s%s</label>\n'
+            '          %s\n'
+            '          <span class="msg"></span>\n'
+            '        </div>' % (fid, fid, label, star, ctl)
+        )
+
+    return "\n".join([
+        field("fName", "الاسم", "text", True, 'autocomplete="name" inputmode="text"'),
+        field("fPhone", "رقم الموبايل", "tel", True, 'autocomplete="tel" inputmode="tel"'),
+        '        <div class="fld" data-f="fBranch">\n'
+        '          <label>الفرع <span class="req">*</span></label>\n'
+        '          <div class="seg" id="segBranch">\n'
+        '            <label><input type="radio" name="branch" value="العبور"><span>فرع العبور</span></label>\n'
+        '            <label><input type="radio" name="branch" value="حلمية الزيتون"><span>فرع حلمية الزيتون</span></label>\n'
+        '          </div>\n'
+        '          <span class="msg"></span>\n'
+        '        </div>\n'
+        '        <div class="fld" data-f="fMode">\n'
+        '          <label>طريقة الاستلام <span class="req">*</span></label>\n'
+        '          <div class="seg" id="segMode">\n'
+        '            <label><input type="radio" name="mode" value="توصيل"><span>توصيل</span></label>\n'
+        '            <label><input type="radio" name="mode" value="استلام من الفرع"><span>استلام من الفرع</span></label>\n'
+        '          </div>\n'
+        '          <span class="msg"></span>\n'
+        '        </div>\n'
+        '        <div class="addrbox" id="addrBlock" hidden>\n'
+        + "\n".join([
+            field("fArea", "المنطقة / الحي", "text", True),
+            field("fStreet", "الشارع", "text", True),
+            '        <div class="row2">',
+            field("fBldg", "رقم العمارة", "text", True),
+            field("fFlat", "رقم الشقة", "text", True),
+            '        </div>',
+        ]) + '\n'
+        '        </div>\n'
+        '        <div class="fld" data-f="fNotes">\n'
+        '          <label for="fNotes">ملاحظات <span class="opt">(اختياري)</span></label>\n'
+        '          <textarea id="fNotes" name="fNotes" rows="2"></textarea>\n'
+        '        </div>\n'
+    ])
+
+
+def cart_block(sections):
     panels = "\n".join(panel_html(s) for s in sections)
     return (
         '<!-- panel:start -->\n'
@@ -272,8 +170,7 @@ def panel_block(sections):
         '  <div class="panel-sheet" role="dialog" aria-modal="true" aria-labelledby="panelTitle" tabindex="-1" id="panelSheet">\n'
         '    <div class="panel-top">\n'
         '      <button type="button" class="panel-back" id="panelBack">\n'
-        '        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"'
-        ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>\n'
+        '        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>\n'
         '        <span>رجوع</span>\n'
         '      </button>\n'
         '      <h3 class="panel-title" id="panelTitle"></h3>\n'
@@ -281,7 +178,39 @@ def panel_block(sections):
         '    <div class="panel-body" id="panelBody">\n%s\n    </div>\n'
         '  </div>\n'
         '</div>\n'
-        '<!-- panel:end -->' % panels
+        '\n'
+        '<button type="button" class="cart-fab" id="cartFab" aria-haspopup="dialog" hidden>\n'
+        '  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1.2 12.1a2 2 0 0 1-2 1.9H9.2a2 2 0 0 1-2-1.9z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>\n'
+        '  <span>السلة</span>\n'
+        '  <span class="cn" id="cartN">0</span>\n'
+        '  <span class="ct" id="cartT"></span>\n'
+        '</button>\n'
+        '\n'
+        '<div class="panel panel-cart" id="cart" aria-hidden="true">\n'
+        '  <div class="panel-bg" id="cartBg"></div>\n'
+        '  <div class="panel-sheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle" tabindex="-1" id="cartSheet">\n'
+        '    <div class="panel-top">\n'
+        '      <button type="button" class="panel-back" id="cartBack">\n'
+        '        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>\n'
+        '        <span>رجوع</span>\n'
+        '      </button>\n'
+        '      <h3 class="panel-title" id="cartTitle">السلة</h3>\n'
+        '    </div>\n'
+        '    <div class="panel-body cart-body" id="cartBody">\n'
+        '      <div id="cartLines"></div>\n'
+        '      <div class="cart-total"><span>الإجمالي</span><b id="cartTotal">0</b></div>\n'
+        '      <p class="cart-note">لا يتم الدفع على الموقع. الفرع يؤكد الطلب والسعر على واتساب.</p>\n'
+        '      <form class="frm" id="orderForm" novalidate>\n'
+        '        <p class="form-hint">الحقول المعلّمة بـ * مطلوبة.</p>\n'
+        '%s\n'
+        '        <button type="submit" class="submit" id="submitBtn">إرسال الطلب على واتساب</button>\n'
+        '      </form>\n'
+        '    </div>\n'
+        '  </div>\n'
+        '</div>\n'
+        '\n'
+        '<script type="application/json" id="menuData">%s</script>\n'
+        '<!-- panel:end -->' % (panels, checkout_fields(), data_json(sections))
     )
 
 
@@ -291,17 +220,7 @@ def replace_between(text, start, end, new):
     return text[:i] + new + text[j:]
 
 
-def main():
-    data = json.loads(DATA.read_text(encoding="utf-8"))
-    sections = data["sections"]
-
-    doc = INDEX.read_text(encoding="utf-8")
-    doc = replace_between(doc, "/* menu:start */", "/* menu:end */", CSS)
-    doc = replace_between(doc, "<!-- menu:start -->", "<!-- menu:end -->", menu_block(sections))
-    doc = replace_between(doc, "<!-- panel:start -->", "<!-- panel:end -->", panel_block(sections))
-    doc = replace_between(doc, "<script>", "</script>", SCRIPT)
-    INDEX.write_text(doc, encoding="utf-8")
-
+def write_md(sections):
     lines = ["# منيو مخبوزات النادي — النسخة النصية", ""]
     lines.append("منسوخ حرفياً من صفحتي المنيو المطبوع. الأسعار أرقام فقط كما هي مطبوعة، بدون عملة.")
     lines.append("")
@@ -314,12 +233,30 @@ def main():
             lines.append("")
             lines.append("> على الموقع يظهر اسم هذا القسم: %s" % sec["name"])
         lines.append("")
-        for name, price in sec["items"]:
-            lines.append("- %s — %s" % (name, price))
+        for it in sec["items"]:
+            lines.append("- %s — %s" % (it["name"], it["price"]))
             total += 1
         lines.append("")
     lines.append("الإجمالي: %d صنف في %d أقسام." % (total, len(sections)))
     (ROOT / "data" / "menu.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return total
+
+
+def main():
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    sections = data["sections"]
+
+    css = "/* menu:start */\n" + CSS_SRC.read_text(encoding="utf-8").strip() + "\n/* menu:end */"
+    js = "<script>\n" + JS_SRC.read_text(encoding="utf-8").strip() + "\n</script>"
+
+    doc = INDEX.read_text(encoding="utf-8")
+    doc = replace_between(doc, "/* menu:start */", "/* menu:end */", css)
+    doc = replace_between(doc, "<!-- menu:start -->", "<!-- menu:end -->", menu_block(sections))
+    doc = replace_between(doc, "<!-- panel:start -->", "<!-- panel:end -->", cart_block(sections))
+    doc = replace_between(doc, "<script>", "</script>", js)
+    INDEX.write_text(doc, encoding="utf-8")
+
+    total = write_md(sections)
     print("sections:", len(sections), "items:", total)
 
 

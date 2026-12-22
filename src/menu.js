@@ -1,0 +1,269 @@
+(function(){
+  'use strict';
+  var lb=document.getElementById('lb'),imgs=document.getElementById('lbImgs');
+  var panel=document.getElementById('panel'),pBody=document.getElementById('panelBody'),
+      pTitle=document.getElementById('panelTitle'),pBack=document.getElementById('panelBack'),
+      pBg=document.getElementById('panelBg'),pSheet=document.getElementById('panelSheet');
+  var cartEl=document.getElementById('cart'),cartBack=document.getElementById('cartBack'),
+      cartBg=document.getElementById('cartBg'),cartSheet=document.getElementById('cartSheet');
+  var fab=document.getElementById('cartFab'),fabN=document.getElementById('cartN'),fabT=document.getElementById('cartT');
+  var linesEl=document.getElementById('cartLines'),totalEl=document.getElementById('cartTotal');
+
+  var DATA=JSON.parse(document.getElementById('menuData').textContent);
+  var ITEMS={};
+  DATA.sections.forEach(function(s){
+    s.items.forEach(function(it,i){
+      ITEMS[s.id+':'+i]={name:it.n,price:Number(it.p),unit:it.u,section:s.name,options:it.o||null};
+    });
+  });
+  var cart=[];
+
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function syncLock(){
+    var any=document.querySelector('.panel.on')||lb.classList.contains('on');
+    document.body.style.overflow=any?'hidden':'';
+  }
+  function qtyOf(k){for(var i=0;i<cart.length;i++){if(cart[i].k===k)return cart[i].qty;}return 0;}
+  function total(){var t=0;cart.forEach(function(l){t+=ITEMS[l.k].price*l.qty;});return t;}
+  function count(){var n=0;cart.forEach(function(l){n+=l.qty;});return n;}
+
+  /* lightbox for the printed pages */
+  function openLb(srcs,alt){
+    imgs.innerHTML='';
+    srcs.forEach(function(s){
+      var i=document.createElement('img');
+      i.src=s;i.alt=alt||'';i.decoding='async';
+      imgs.appendChild(i);
+    });
+    lb.classList.add('on');syncLock();
+  }
+  function closeLb(){lb.classList.remove('on');imgs.innerHTML='';syncLock();}
+  var printed=document.getElementById('printedLink');
+  if(printed){
+    printed.addEventListener('click',function(e){
+      e.preventDefault();
+      openLb(['img/menu-1-full.jpg?v=2','img/menu-2-full.jpg?v=2'],'المنيو المطبوع - مخبوزات النادي');
+    });
+  }
+  document.getElementById('lbClose').addEventListener('click',closeLb);
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
+
+  /* section panel */
+  var currentSec=null;
+  function openPanel(id,name){
+    var target=document.getElementById('p-'+id);
+    if(!target)return;
+    [].forEach.call(document.querySelectorAll('.panel-sec'),function(s){s.hidden=(s!==target);});
+    pTitle.textContent=name;
+    panel.classList.add('on');
+    panel.setAttribute('aria-hidden','false');
+    pBody.scrollTop=0;
+    currentSec=id;
+    syncLock();
+    pSheet.focus({preventScroll:true});
+  }
+  function closePanel(){
+    if(!panel.classList.contains('on'))return;
+    panel.classList.remove('on');
+    panel.setAttribute('aria-hidden','true');
+    var t=currentSec?document.querySelector('.tile[data-target="p-'+currentSec+'"]'):null;
+    currentSec=null;
+    syncLock();
+    if(t)t.focus({preventScroll:true});
+  }
+  [].forEach.call(document.querySelectorAll('.tile'),function(t){
+    t.addEventListener('click',function(){
+      openPanel(t.getAttribute('data-target').slice(2),t.querySelector('.tile-nm').textContent);
+    });
+  });
+  pBack.addEventListener('click',closePanel);
+  pBg.addEventListener('click',closePanel);
+
+  /* cart */
+  function addItem(k){
+    if(!ITEMS[k])return;
+    for(var i=0;i<cart.length;i++){if(cart[i].k===k){cart[i].qty++;renderAll();return;}}
+    cart.push({k:k,qty:1});
+    renderAll();
+  }
+  function setQty(k,q){
+    for(var i=0;i<cart.length;i++){
+      if(cart[i].k===k){
+        if(q<=0)cart.splice(i,1);else cart[i].qty=q;
+        renderAll();return;
+      }
+    }
+  }
+  function renderRow(k){
+    var li=document.querySelector('.it[data-k="'+k+'"]');
+    if(!li)return;
+    var q=qtyOf(k),box=li.querySelector('.qty'),
+        dec=li.querySelector('.qbtn.dec'),n=li.querySelector('.qn');
+    box.setAttribute('data-q',q);
+    n.textContent=q;
+    n.hidden=(q===0);
+    dec.hidden=(q===0);
+  }
+  function renderCart(){
+    if(!cart.length){
+      linesEl.innerHTML='<p class="cart-empty">السلة فاضية. اضغط على + عند أي صنف لإضافته.</p>';
+    }else{
+      var h='';
+      cart.forEach(function(l){
+        var it=ITEMS[l.k];
+        h+='<div class="cart-line" data-k="'+l.k+'">'
+          +'<span class="ln">'+esc(it.name)+'</span>'
+          +'<span class="qty">'
+          +'<button type="button" class="qbtn dec" aria-label="إنقاص">\u2212</button>'
+          +'<span class="qn">'+l.qty+'</span>'
+          +'<button type="button" class="qbtn plus" aria-label="زيادة">+</button>'
+          +'</span>'
+          +'<span class="lp">'+(it.price*l.qty)+'</span>'
+          +'<button type="button" class="rm" aria-label="حذف '+esc(it.name)+'">\u00d7</button>'
+          +'</div>';
+      });
+      linesEl.innerHTML=h;
+    }
+    totalEl.textContent=total();
+    var sb=document.getElementById('submitBtn');
+    if(sb)sb.disabled=!cart.length;
+  }
+  function renderFab(){
+    var n=count();
+    fab.hidden=(n===0);
+    fabN.textContent=n;
+    fabT.textContent=n?total():'';
+  }
+  function renderAll(){
+    cart.forEach(function(l){renderRow(l.k);});
+    [].forEach.call(document.querySelectorAll('.it[data-k]'),function(li){
+      if(!qtyOf(li.getAttribute('data-k')))renderRow(li.getAttribute('data-k'));
+    });
+    renderCart();renderFab();
+  }
+  document.addEventListener('click',function(e){
+    var rm=e.target.closest?e.target.closest('.rm'):null;
+    if(rm){setQty(rm.parentNode.getAttribute('data-k'),0);return;}
+    var b=e.target.closest?e.target.closest('.qbtn'):null;
+    if(!b)return;
+    var host=b.closest('[data-k]');
+    if(!host)return;
+    var k=host.getAttribute('data-k');
+    if(b.classList.contains('plus'))addItem(k);
+    else setQty(k,qtyOf(k)-1);
+  });
+
+  function openCart(){
+    renderCart();
+    cartEl.classList.add('on');
+    cartEl.setAttribute('aria-hidden','false');
+    document.getElementById('cartBody').scrollTop=0;
+    syncLock();
+    cartSheet.focus({preventScroll:true});
+  }
+  function closeCart(){
+    if(!cartEl.classList.contains('on'))return;
+    cartEl.classList.remove('on');
+    cartEl.setAttribute('aria-hidden','true');
+    syncLock();
+    fab.focus({preventScroll:true});
+  }
+  fab.addEventListener('click',openCart);
+  cartBack.addEventListener('click',closeCart);
+  cartBg.addEventListener('click',closeCart);
+
+
+  /* checkout */
+  var form=document.getElementById('orderForm');
+  var addrBlock=document.getElementById('addrBlock');
+  var PHONES={'العبور':'201123042179','حلمية الزيتون':'201105416152'};
+
+  function val(name){var el=form.querySelector('input[name="'+name+'"]:checked');return el?el.value:'';}
+  function fv(id){return (document.getElementById(id).value||'').trim();}
+  function setErr(fid,msg){
+    var box=form.querySelector('.fld[data-f="'+fid+'"]');
+    if(!box)return;
+    if(msg){box.classList.add('bad');box.querySelector('.msg').textContent=msg;}
+    else{box.classList.remove('bad');box.querySelector('.msg').textContent='';}
+  }
+  function clearAddrErr(){['fArea','fStreet','fBldg','fFlat'].forEach(function(f){setErr(f,'');});}
+  function segInit(id){
+    var seg=document.getElementById(id);
+    [].forEach.call(seg.querySelectorAll('input'),function(inp){
+      inp.addEventListener('change',function(){
+        [].forEach.call(seg.querySelectorAll('label'),function(l){
+          l.classList.toggle('on',l.querySelector('input').checked);
+        });
+        if(id==='segMode'){
+          var delivery=(val('mode')==='توصيل');
+          addrBlock.hidden=!delivery;
+          setErr('fMode','');
+          if(!delivery)clearAddrErr();
+        }else{setErr('fBranch','');}
+      });
+    });
+  }
+  function collect(){
+    return {name:fv('fName'),phone:fv('fPhone'),branch:val('branch'),mode:val('mode'),
+      area:fv('fArea'),street:fv('fStreet'),bldg:fv('fBldg'),flat:fv('fFlat'),notes:fv('fNotes')};
+  }
+  function validate(d){
+    var ok=true,first=null;
+    ['fName','fPhone','fBranch','fMode','fArea','fStreet','fBldg','fFlat'].forEach(function(f){setErr(f,'');});
+    function bad(fid,msg){ok=false;setErr(fid,msg);if(!first)first=fid;}
+    if(d.name.length<2)bad('fName','اكتب الاسم');
+    var ph=d.phone.replace(/[\s-]/g,'');
+    if(!ph)bad('fPhone','اكتب رقم الموبايل');
+    else if(!/^(?:\+?20|0)?1[0-9]{9}$/.test(ph))bad('fPhone','رقم غير صحيح، مثال 01012345678');
+    if(!d.branch)bad('fBranch','اختر الفرع');
+    if(!d.mode)bad('fMode','اختر توصيل أو استلام');
+    if(d.mode==='توصيل'){
+      if(!d.area)bad('fArea','اكتب المنطقة أو الحي');
+      if(!d.street)bad('fStreet','اكتب الشارع');
+      if(!d.bldg)bad('fBldg','اكتب رقم العمارة');
+      if(!d.flat)bad('fFlat','اكتب رقم الشقة');
+    }
+    return {ok:ok,first:first};
+  }
+  function orderText(d){
+    var L=[];
+    L.push('طلب جديد من منيو مخبوزات النادي');
+    L.push('');
+    cart.forEach(function(l){
+      var it=ITEMS[l.k];
+      L.push('\u2022 '+it.name+' \u00d7 '+l.qty+' = '+(it.price*l.qty));
+    });
+    L.push('');
+    L.push('الإجمالي: '+total());
+    L.push('');
+    L.push('الاسم: '+d.name);
+    L.push('الموبايل: '+d.phone);
+    L.push('الفرع: فرع '+d.branch);
+    L.push('طريقة الاستلام: '+d.mode);
+    if(d.mode==='توصيل'){
+      L.push('العنوان: '+d.area+' - '+d.street+' - عمارة '+d.bldg+' - شقة '+d.flat);
+    }
+    if(d.notes)L.push('ملاحظات: '+d.notes);
+    return L.join('\n');
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!cart.length)return;
+    var d=collect(),v=validate(d);
+    if(!v.ok){
+      var box=form.querySelector('.fld[data-f="'+v.first+'"]');
+      if(box)box.scrollIntoView({block:'center'});
+      return;
+    }
+    var url='https://wa.me/'+PHONES[d.branch]+'?text='+encodeURIComponent(orderText(d));
+    window.open(url,'_blank');
+  });
+  segInit('segBranch');segInit('segMode');
+
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    if(lb.classList.contains('on')){closeLb();return;}
+    if(cartEl.classList.contains('on')){closeCart();return;}
+    closePanel();
+  });
+})();
