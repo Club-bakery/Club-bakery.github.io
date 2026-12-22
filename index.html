@@ -48,14 +48,47 @@ body{
   font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
   -webkit-font-smoothing:antialiased;
   min-height:100vh;
+  padding-top:34px;
 }
 /* ornate frame, like the printed menu */
+/* top ticker */
+.ticker{
+  position:fixed;top:0;left:0;right:0;height:34px;z-index:50;
+  background:#3d2413;
+  border-bottom:1px solid rgba(232,200,135,.38);
+  overflow:hidden;
+}
+.ticker-track{
+  position:absolute;top:0;right:0;height:34px;
+  display:flex;align-items:center;
+  width:max-content;
+  animation:tickerScroll 30s linear infinite;
+}
+.ticker-item{
+  display:block;white-space:nowrap;
+  padding-inline-start:2.5em;
+  font-size:12px;font-weight:600;line-height:34px;
+  color:#f7eddc;
+}
+@keyframes tickerScroll{
+  from{transform:translateX(0)}
+  to{transform:translateX(50%)}
+}
+@media (prefers-reduced-motion:reduce){
+  .ticker{height:auto;min-height:34px}
+  .ticker-track{position:static;width:auto;height:auto;animation:none;transform:none;justify-content:center}
+  .ticker-item{
+    white-space:normal;text-align:center;line-height:1.6;
+    padding:7px 16px;font-size:12px;
+  }
+  .ticker-item[aria-hidden="true"]{display:none}
+}
 .frame,.frame::after{position:fixed;pointer-events:none;border-radius:18px}
-.frame{inset:9px;border:1.5px solid rgba(194,150,60,.55);z-index:3}
+.frame{inset:9px;top:43px;border:1.5px solid rgba(194,150,60,.55);z-index:3}
 .frame::after{content:"";inset:5px;border:1px solid rgba(194,150,60,.22)}
 .orn{position:fixed;width:46px;height:46px;z-index:3;pointer-events:none;opacity:.75}
 .orn svg{width:100%;height:100%;display:block}
-.orn.tr{top:9px;right:9px}
+.orn.tr{top:43px;right:9px}
 .orn.tl{top:9px;left:9px;transform:scaleX(-1)}
 .orn.br{bottom:9px;right:9px;transform:scaleY(-1)}
 .orn.bl{bottom:9px;left:9px;transform:scale(-1,-1)}
@@ -124,7 +157,7 @@ h1{
 .side .num{display:block;color:var(--gold-lt);text-decoration:none}
 .btn-map{
   display:flex;align-items:center;justify-content:center;gap:4px;
-  width:100%;min-height:30px;padding:5px 6px;
+  width:100%;min-height:38px;padding:6px;
   border-radius:9px;
   background:rgba(232,200,135,.13);
   border:1px solid rgba(232,200,135,.42);
@@ -240,6 +273,13 @@ h1{
 </style>
 </head>
 <body>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">كل يوم بنخبز علشان نكون جزء من يومك، ولمّة حلوة، وذكريات أحلى</span>
+    <span class="ticker-item" aria-hidden="true">كل يوم بنخبز علشان نكون جزء من يومك، ولمّة حلوة، وذكريات أحلى</span>
+  </div>
+</div>
 
 <div class="frame" aria-hidden="true"></div>
 <div class="orn tr" aria-hidden="true"><svg viewBox="0 0 46 46" fill="none" stroke="#c2963c" stroke-width="1.4"><path d="M18 0A28 28 0 0 0 46 28"/><path d="M8 0A38 38 0 0 0 46 38" stroke-opacity=".45"/><circle cx="14" cy="14" r="1.5" fill="#c2963c" stroke="none" stroke-opacity="1"/></svg></div>
