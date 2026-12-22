@@ -288,51 +288,34 @@ h1{
 }
 /* menu:start */
 .menu{margin:0}
-.menu-list{margin:0}
-.ms{
-  margin:0 0 10px;
-  border:1px solid rgba(194,150,60,.45);
-  border-radius:14px;
-  background:rgba(255,250,240,.72);
-  overflow:hidden;
+.tiles{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;
 }
-.ms[open]{
-  background:#fffaf0;
-  border-color:rgba(194,150,60,.62);
-  box-shadow:0 2px 9px rgba(61,36,19,.07);
-}
-.ms summary{
-  display:flex;align-items:center;gap:10px;
-  min-height:52px;padding:11px 13px;
-  list-style:none;cursor:pointer;
-  font-size:15.5px;font-weight:700;line-height:1.35;
-  color:var(--brown);
+.tile{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  min-height:134px;padding:14px 12px;
+  border:1px solid rgba(194,150,60,.45);border-radius:16px;
+  background:rgba(255,250,240,.75);
+  font:inherit;color:var(--brown);text-align:center;cursor:pointer;
   -webkit-tap-highlight-color:transparent;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;
 }
-.ms summary::-webkit-details-marker{display:none}
-.ms summary:active{background:rgba(194,150,60,.08)}
-.ms[open] summary{border-bottom:1px solid rgba(194,150,60,.2)}
-.ms summary:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;border-radius:14px}
-.ms-name{flex:1 1 auto;min-width:0;text-align:start}
-.ms-chev{
-  flex:0 0 auto;width:26px;height:26px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  border:1px solid rgba(194,150,60,.5);
-  color:var(--gold-dk);
-  transition:transform .18s ease,background .18s ease;
+.tile:active{background:#fffaf0;border-color:rgba(194,150,60,.7);transform:scale(.985)}
+.tile:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tile-accent{color:var(--gold);opacity:.85}
+.tile-accent svg{width:25px;height:25px;display:block}
+.tile-nm{
+  font-size:16px;font-weight:700;line-height:1.4;
+  overflow-wrap:break-word;
 }
-.ms-chev svg{width:15px;height:15px;display:block}
-.ms[open] .ms-chev{transform:rotate(180deg);background:rgba(194,150,60,.16)}
-.ms-thumb{
-  flex:0 0 auto;width:34px;height:34px;border-radius:50%;
-  object-fit:cover;display:block;
-  border:1px solid rgba(194,150,60,.55);
-  background:#f2e3c9;
+.tile-ct{
+  font-size:11.5px;font-weight:600;color:var(--gold-dk);opacity:.8;
 }
-.items{list-style:none;margin:0;padding:0 13px 10px}
+.tile-wide{grid-column:1 / -1;min-height:112px}
+.items{list-style:none;margin:0;padding:0}
 .it{
   display:flex;align-items:flex-end;gap:6px;
-  padding:8px 0;
+  padding:9px 0;
 }
 .nm{
   flex:0 1 auto;min-width:0;
@@ -366,8 +349,47 @@ h1{
   padding-bottom:1px;
 }
 .printed a:active{color:var(--brown)}
+/* section panel */
+.panel{position:fixed;inset:0;z-index:58;display:none}
+.panel.on{display:block}
+.panel-bg{position:absolute;inset:0;background:rgba(24,14,7,.55)}
+.panel-sheet{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  outline:none;
+  background:var(--cream);
+  padding-bottom:env(safe-area-inset-bottom);
+  animation:panelIn .2s ease-out;
+}
+@keyframes panelIn{from{transform:translateY(16px);opacity:.55}to{transform:none;opacity:1}}
+.panel-top{
+  flex:0 0 auto;display:flex;align-items:center;gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  border-bottom:1px solid rgba(194,150,60,.28);
+  background:rgba(255,250,240,.94);
+}
+.panel-back{
+  display:inline-flex;align-items:center;gap:5px;
+  min-height:40px;padding:0 12px 0 10px;border-radius:999px;
+  border:1px solid rgba(194,150,60,.5);background:#fffaf0;
+  color:var(--brown);font:inherit;font-size:13.5px;font-weight:700;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.panel-back svg{width:16px;height:16px;display:block}
+.panel-back:active{background:rgba(194,150,60,.14)}
+.panel-back:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.panel-title{
+  flex:1 1 auto;min-width:0;margin:0;
+  font-size:15.5px;font-weight:700;color:var(--brown);text-align:start;
+}
+.panel-body{
+  flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  padding:8px 18px 30px;
+}
+.panel-sec .items{padding:0}
 @media (prefers-reduced-motion:reduce){
-  .ms-chev{transition:none}
+  .tile{transition:none}
+  .panel-sheet{animation:none}
 }
 /* menu:end */
 </style>
@@ -471,157 +493,52 @@ h1{
   <section class="menu" id="menu">
     <h2 class="sec"><span>المنيو</span></h2>
     <p class="menu-hint">اضغط على أي قسم لعرض الأصناف والأسعار</p>
-    <div class="menu-list">
-      <details class="ms" id="sec-pate-fater">
-        <summary><span class="ms-name">الباتيه - الفطير</span><span class="ms-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-        <ul class="items">
-          <li class="it"><span class="nm">باتيه (جبنة-رومي)</span><span class="ld" aria-hidden="true"></span><span class="pr">20</span></li>
-          <li class="it"><span class="nm">باتيه (جبنة وزيتون-شيكولاتة)</span><span class="ld" aria-hidden="true"></span><span class="pr">20</span></li>
-          <li class="it"><span class="nm">كرواسون (سادة-رومي-هوت دوج)</span><span class="ld" aria-hidden="true"></span><span class="pr">20</span></li>
-          <li class="it"><span class="nm">رول مكس (جبن وبسطرمة)</span><span class="ld" aria-hidden="true"></span><span class="pr">40</span></li>
-          <li class="it"><span class="nm">رول (جبن وخضار)</span><span class="ld" aria-hidden="true"></span><span class="pr">30</span></li>
-          <li class="it"><span class="nm">فطيرة صغيرة</span><span class="ld" aria-hidden="true"></span><span class="pr">15</span></li>
-          <li class="it"><span class="nm">فطيرة وسط</span><span class="ld" aria-hidden="true"></span><span class="pr">40</span></li>
-          <li class="it"><span class="nm">فطيرة كبيرة</span><span class="ld" aria-hidden="true"></span><span class="pr">60</span></li>
-          <li class="it"><span class="nm">فطيرة كبيرة سمن بلدي</span><span class="ld" aria-hidden="true"></span><span class="pr">140</span></li>
-        </ul>
-      </details>
-      <details class="ms" id="sec-qors">
-        <summary><span class="ms-name">القرص</span><span class="ms-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-        <ul class="items">
-          <li class="it"><span class="nm">قرص (عجوة-سكر وقرفة)</span><span class="ld" aria-hidden="true"></span><span class="pr">8</span></li>
-          <li class="it"><span class="nm">قرص (مضفر-سميط)</span><span class="ld" aria-hidden="true"></span><span class="pr">8</span></li>
-          <li class="it"><span class="nm">قرص بالزبدة (سادة-شمر ووينسون)</span><span class="ld" aria-hidden="true"></span><span class="pr">8</span></li>
-        </ul>
-      </details>
-      <details class="ms" id="sec-dessert">
-        <summary><span class="ms-name">الديزرت</span><span class="ms-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-        <ul class="items">
-          <li class="it"><span class="nm">ميني دوناتس</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">ميني دونت بامبوليني</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">ميني اكلير (كاستر-نوتيلا)</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">ميني سينابون صوصات</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">ميني سينابون قرفه وسكر</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">ميني دنش</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">ميني كرواسون نوتيلا</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">ميني كرواسون شوكلت شيبس</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">اكلير</span><span class="ld" aria-hidden="true"></span><span class="pr">25</span></li>
-          <li class="it"><span class="nm">قطعة دوناتس</span><span class="ld" aria-hidden="true"></span><span class="pr">20</span></li>
-          <li class="it"><span class="nm">قطعة دونت محشي كبير</span><span class="ld" aria-hidden="true"></span><span class="pr">30</span></li>
-        </ul>
-      </details>
-      <details class="ms" id="sec-whole-grains">
-        <summary><span class="ms-name">قسم الحبوب الكاملة</span><span class="ms-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-        <ul class="items">
-          <li class="it"><span class="nm">ميني باتيه سوسيس</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span></li>
-          <li class="it"><span class="nm">ميني باتيه جبنة كيري وبسطرمة</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span></li>
-          <li class="it"><span class="nm">ميني باتيه مكس جبن</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span></li>
-          <li class="it"><span class="nm">ميني بيتزا مكس جبن</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span></li>
-          <li class="it"><span class="nm">ميني باتيه سادة</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span></li>
-          <li class="it"><span class="nm">بوريك جبنة بيضاء</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span></li>
-          <li class="it"><span class="nm">بوريك جبنه رومي</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span></li>
-          <li class="it"><span class="nm">ميني ساندوتش جبن</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span></li>
-          <li class="it"><span class="nm">منين سادة حبوب كاملة</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span></li>
-          <li class="it"><span class="nm">منين شوفان-منين تمر</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span></li>
-          <li class="it"><span class="nm">ملفوف تمر</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span></li>
-          <li class="it"><span class="nm">شرايح حبة كاملة سادة</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span></li>
-          <li class="it"><span class="nm">شرايح كتان-شرايح شعير</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span></li>
-          <li class="it"><span class="nm">شرايح حبوب كاملة (السبع حبات)</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span></li>
-          <li class="it"><span class="nm">شرايح سن</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span></li>
-          <li class="it"><span class="nm">بسكويت العيد حبة كاملة</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span></li>
-          <li class="it"><span class="nm">كوكيز حبة كاملة شوكليت شيبس</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span></li>
-          <li class="it"><span class="nm">مكس دايت طبق (مشكل بسكويت)</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">باتون حبة كاملة-باتون شوفان</span><span class="ld" aria-hidden="true"></span><span class="pr">140</span></li>
-          <li class="it"><span class="nm">بقسماط شوفان</span><span class="ld" aria-hidden="true"></span><span class="pr">170</span></li>
-          <li class="it"><span class="nm">بقسماط سادة حبة كاملة</span><span class="ld" aria-hidden="true"></span><span class="pr">170</span></li>
-        </ul>
-      </details>
-      <details class="ms" id="sec-boxes">
-        <summary><span class="ms-name">بوكسات مخبوزات النادي</span><span class="ms-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-        <ul class="items">
-          <li class="it"><span class="nm">ميكس حادق 1 كجم</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">ميكس حلو 1 كجم</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">ميكس حلو وحادق 1,5 كجم</span><span class="ld" aria-hidden="true"></span><span class="pr">330</span></li>
-        </ul>
-      </details>
-      <details class="ms" id="sec-pastries">
-        <summary><span class="ms-name">المعجنات</span><span class="ms-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-        <ul class="items">
-          <li class="it"><span class="nm">ساليزون مكس جبن</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">ساليزون لانشون وجبنة</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">ساليزون تونة - شاورما</span><span class="ld" aria-hidden="true"></span><span class="pr">450</span></li>
-          <li class="it"><span class="nm">ساليزون روز بيف-ستربس</span><span class="ld" aria-hidden="true"></span><span class="pr">450</span></li>
-          <li class="it"><span class="nm">ساليزون تركي مدخن</span><span class="ld" aria-hidden="true"></span><span class="pr">450</span></li>
-          <li class="it"><span class="nm">مناقيش لحوم (بسطرمة-سوسيس)</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">بوريك رومي-شيدر</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">بوريك جبنة بيضاء</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">ميني باتيه جبنة-جبنة وزيتون</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">ميني باتيه جبنة وزعتر</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">ميني باتيه سوسيس</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">ميني بيتزا جبن وخضار</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">ميني باتيه حشو أطراف</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">سنفورة كيري</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">سنفورة لحوم (ستربس-سوسيس)</span><span class="ld" aria-hidden="true"></span><span class="pr">380</span></li>
-          <li class="it"><span class="nm">سنفورة لحوم بسطرمة</span><span class="ld" aria-hidden="true"></span><span class="pr">380</span></li>
-          <li class="it"><span class="nm">بيتزا صاج تونة-ستربس</span><span class="ld" aria-hidden="true"></span><span class="pr">360</span></li>
-          <li class="it"><span class="nm">بيتزا صاج سوسيس- بسطرمة</span><span class="ld" aria-hidden="true"></span><span class="pr">360</span></li>
-          <li class="it"><span class="nm">لبنة شاورما-سوسيس-بسطرمة</span><span class="ld" aria-hidden="true"></span><span class="pr">40</span></li>
-          <li class="it"><span class="nm">قشطلة سادة-عجوة</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">قشطلة ملبن - جبنة</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-        </ul>
-      </details>
-      <details class="ms" id="sec-baqsmat">
-        <summary><span class="ms-name">البقسماط</span><span class="ms-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-        <ul class="items">
-          <li class="it"><span class="nm">بقسماط سمسم</span><span class="ld" aria-hidden="true"></span><span class="pr">140</span></li>
-          <li class="it"><span class="nm">بقسماط سادة</span><span class="ld" aria-hidden="true"></span><span class="pr">140</span></li>
-          <li class="it"><span class="nm">بقسماط حبة البركة</span><span class="ld" aria-hidden="true"></span><span class="pr">140</span></li>
-          <li class="it"><span class="nm">بقسماط حرف (s)</span><span class="ld" aria-hidden="true"></span><span class="pr">160</span></li>
-          <li class="it"><span class="nm">باتون ساليه</span><span class="ld" aria-hidden="true"></span><span class="pr">160</span></li>
-          <li class="it"><span class="nm">باتون قرفةوسكر</span><span class="ld" aria-hidden="true"></span><span class="pr">160</span></li>
-          <li class="it"><span class="nm">باتون رومي</span><span class="ld" aria-hidden="true"></span><span class="pr">180</span></li>
-          <li class="it"><span class="nm">باتون ساليه حلواني</span><span class="ld" aria-hidden="true"></span><span class="pr">180</span></li>
-          <li class="it"><span class="nm">شرائح رومي-بركة-سبايسي</span><span class="ld" aria-hidden="true"></span><span class="pr">170</span></li>
-          <li class="it"><span class="nm">فايش شامي صعيدي</span><span class="ld" aria-hidden="true"></span><span class="pr">170</span></li>
-          <li class="it"><span class="nm">برزيانة</span><span class="ld" aria-hidden="true"></span><span class="pr">140</span></li>
-          <li class="it"><span class="nm">محلب</span><span class="ld" aria-hidden="true"></span><span class="pr">140</span></li>
-          <li class="it"><span class="nm">بلمية (سكر-سكر وقرفة)</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-        </ul>
-      </details>
-      <details class="ms" id="sec-biscuits">
-        <summary><span class="ms-name">البسكوت</span><span class="ms-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-        <ul class="items">
-          <li class="it"><span class="nm">بسكويت فانيليا-برتقال</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">بسكويت نشادر-شيكولاتة</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">بسكويت برازق - تمر</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">كوكيز</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">كوكيز ألماني</span><span class="ld" aria-hidden="true"></span><span class="pr">260</span></li>
-          <li class="it"><span class="nm">معمول تمر</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">بسكويت شطرنج</span><span class="ld" aria-hidden="true"></span><span class="pr">260</span></li>
-          <li class="it"><span class="nm">بسكويت قهوة-قرفة</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
-          <li class="it"><span class="nm">بسكويت لوكس</span><span class="ld" aria-hidden="true"></span><span class="pr">270</span></li>
-          <li class="it"><span class="nm">سابليه-تارت</span><span class="ld" aria-hidden="true"></span><span class="pr">360</span></li>
-          <li class="it"><span class="nm">بتي فور</span><span class="ld" aria-hidden="true"></span><span class="pr">300</span></li>
-          <li class="it"><span class="nm">كحك العيد</span><span class="ld" aria-hidden="true"></span><span class="pr">240</span></li>
-          <li class="it"><span class="nm">غريبة سادة</span><span class="ld" aria-hidden="true"></span><span class="pr">270</span></li>
-          <li class="it"><span class="nm">غريبة مكسرات</span><span class="ld" aria-hidden="true"></span><span class="pr">300</span></li>
-          <li class="it"><span class="nm">قراقيش (سادة-شمر-ينسون)</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span></li>
-          <li class="it"><span class="nm">كعب غزال (ملبن-عجوة)</span><span class="ld" aria-hidden="true"></span><span class="pr">180</span></li>
-          <li class="it"><span class="nm">منين (ملبن-عجوة)</span><span class="ld" aria-hidden="true"></span><span class="pr">180</span></li>
-          <li class="it"><span class="nm">قراقيش سمنة بلدي سادة</span><span class="ld" aria-hidden="true"></span><span class="pr">240</span></li>
-          <li class="it"><span class="nm">قراقيش سمنة بلدي شمر وينسون</span><span class="ld" aria-hidden="true"></span><span class="pr">240</span></li>
-        </ul>
-      </details>
-      <details class="ms" id="sec-cake">
-        <summary><span class="ms-name">الكيك</span><span class="ms-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-        <ul class="items">
-          <li class="it"><span class="nm">كيك فانيليا-برتقال-شيكولاتة</span><span class="ld" aria-hidden="true"></span><span class="pr">180</span></li>
-          <li class="it"><span class="nm">كيك ذرة-هوهوز</span><span class="ld" aria-hidden="true"></span><span class="pr">180</span></li>
-          <li class="it"><span class="nm">كب كيك شيكولاتة-توت</span><span class="ld" aria-hidden="true"></span><span class="pr">15</span></li>
-          <li class="it"><span class="nm">كب كيك فانيليا-ريد فيليت</span><span class="ld" aria-hidden="true"></span><span class="pr">15</span></li>
-          <li class="it"><span class="nm">انجلش كيك</span><span class="ld" aria-hidden="true"></span><span class="pr">70</span></li>
-        </ul>
-      </details>
+    <div class="tiles">
+      <button type="button" class="tile" data-target="p-pate-fater" aria-haspopup="dialog">
+        <span class="tile-accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5V7"/><path d="M12 15.2c2.5 0 4.4-1.7 4.6-4.2-2.5 0-4.4 1.7-4.6 4.2z"/><path d="M12 15.2c-2.5 0-4.4-1.7-4.6-4.2 2.5 0 4.4 1.7 4.6 4.2z"/><path d="M12 10.9c2.1 0 3.7-1.4 3.9-3.5-2.1 0-3.7 1.4-3.9 3.5z"/><path d="M12 10.9c-2.1 0-3.7-1.4-3.9-3.5 2.1 0 3.7 1.4 3.9 3.5z"/><path d="M12 7.1c-.9-1.3-.6-3 .6-3.9.9 1.3.6 3-.6 3.9z"/></svg></span>
+        <span class="tile-nm">الباتيه - الفطير</span>
+        <span class="tile-ct">9 أصناف</span>
+      </button>
+      <button type="button" class="tile" data-target="p-qors" aria-haspopup="dialog">
+        <span class="tile-accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5V7"/><path d="M12 15.2c2.5 0 4.4-1.7 4.6-4.2-2.5 0-4.4 1.7-4.6 4.2z"/><path d="M12 15.2c-2.5 0-4.4-1.7-4.6-4.2 2.5 0 4.4 1.7 4.6 4.2z"/><path d="M12 10.9c2.1 0 3.7-1.4 3.9-3.5-2.1 0-3.7 1.4-3.9 3.5z"/><path d="M12 10.9c-2.1 0-3.7-1.4-3.9-3.5 2.1 0 3.7 1.4 3.9 3.5z"/><path d="M12 7.1c-.9-1.3-.6-3 .6-3.9.9 1.3.6 3-.6 3.9z"/></svg></span>
+        <span class="tile-nm">القرص</span>
+        <span class="tile-ct">3 أصناف</span>
+      </button>
+      <button type="button" class="tile" data-target="p-dessert" aria-haspopup="dialog">
+        <span class="tile-accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5V7"/><path d="M12 15.2c2.5 0 4.4-1.7 4.6-4.2-2.5 0-4.4 1.7-4.6 4.2z"/><path d="M12 15.2c-2.5 0-4.4-1.7-4.6-4.2 2.5 0 4.4 1.7 4.6 4.2z"/><path d="M12 10.9c2.1 0 3.7-1.4 3.9-3.5-2.1 0-3.7 1.4-3.9 3.5z"/><path d="M12 10.9c-2.1 0-3.7-1.4-3.9-3.5 2.1 0 3.7 1.4 3.9 3.5z"/><path d="M12 7.1c-.9-1.3-.6-3 .6-3.9.9 1.3.6 3-.6 3.9z"/></svg></span>
+        <span class="tile-nm">الديزرت</span>
+        <span class="tile-ct">11 صنفاً</span>
+      </button>
+      <button type="button" class="tile" data-target="p-whole-grains" aria-haspopup="dialog">
+        <span class="tile-accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5V7"/><path d="M12 15.2c2.5 0 4.4-1.7 4.6-4.2-2.5 0-4.4 1.7-4.6 4.2z"/><path d="M12 15.2c-2.5 0-4.4-1.7-4.6-4.2 2.5 0 4.4 1.7 4.6 4.2z"/><path d="M12 10.9c2.1 0 3.7-1.4 3.9-3.5-2.1 0-3.7 1.4-3.9 3.5z"/><path d="M12 10.9c-2.1 0-3.7-1.4-3.9-3.5 2.1 0 3.7 1.4 3.9 3.5z"/><path d="M12 7.1c-.9-1.3-.6-3 .6-3.9.9 1.3.6 3-.6 3.9z"/></svg></span>
+        <span class="tile-nm">قسم الحبوب الكاملة</span>
+        <span class="tile-ct">21 صنفاً</span>
+      </button>
+      <button type="button" class="tile" data-target="p-boxes" aria-haspopup="dialog">
+        <span class="tile-accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5V7"/><path d="M12 15.2c2.5 0 4.4-1.7 4.6-4.2-2.5 0-4.4 1.7-4.6 4.2z"/><path d="M12 15.2c-2.5 0-4.4-1.7-4.6-4.2 2.5 0 4.4 1.7 4.6 4.2z"/><path d="M12 10.9c2.1 0 3.7-1.4 3.9-3.5-2.1 0-3.7 1.4-3.9 3.5z"/><path d="M12 10.9c-2.1 0-3.7-1.4-3.9-3.5 2.1 0 3.7 1.4 3.9 3.5z"/><path d="M12 7.1c-.9-1.3-.6-3 .6-3.9.9 1.3.6 3-.6 3.9z"/></svg></span>
+        <span class="tile-nm">بوكسات مخبوزات النادي</span>
+        <span class="tile-ct">3 أصناف</span>
+      </button>
+      <button type="button" class="tile" data-target="p-pastries" aria-haspopup="dialog">
+        <span class="tile-accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5V7"/><path d="M12 15.2c2.5 0 4.4-1.7 4.6-4.2-2.5 0-4.4 1.7-4.6 4.2z"/><path d="M12 15.2c-2.5 0-4.4-1.7-4.6-4.2 2.5 0 4.4 1.7 4.6 4.2z"/><path d="M12 10.9c2.1 0 3.7-1.4 3.9-3.5-2.1 0-3.7 1.4-3.9 3.5z"/><path d="M12 10.9c-2.1 0-3.7-1.4-3.9-3.5 2.1 0 3.7 1.4 3.9 3.5z"/><path d="M12 7.1c-.9-1.3-.6-3 .6-3.9.9 1.3.6 3-.6 3.9z"/></svg></span>
+        <span class="tile-nm">المعجنات</span>
+        <span class="tile-ct">21 صنفاً</span>
+      </button>
+      <button type="button" class="tile" data-target="p-baqsmat" aria-haspopup="dialog">
+        <span class="tile-accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5V7"/><path d="M12 15.2c2.5 0 4.4-1.7 4.6-4.2-2.5 0-4.4 1.7-4.6 4.2z"/><path d="M12 15.2c-2.5 0-4.4-1.7-4.6-4.2 2.5 0 4.4 1.7 4.6 4.2z"/><path d="M12 10.9c2.1 0 3.7-1.4 3.9-3.5-2.1 0-3.7 1.4-3.9 3.5z"/><path d="M12 10.9c-2.1 0-3.7-1.4-3.9-3.5 2.1 0 3.7 1.4 3.9 3.5z"/><path d="M12 7.1c-.9-1.3-.6-3 .6-3.9.9 1.3.6 3-.6 3.9z"/></svg></span>
+        <span class="tile-nm">البقسماط</span>
+        <span class="tile-ct">13 صنفاً</span>
+      </button>
+      <button type="button" class="tile" data-target="p-biscuits" aria-haspopup="dialog">
+        <span class="tile-accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5V7"/><path d="M12 15.2c2.5 0 4.4-1.7 4.6-4.2-2.5 0-4.4 1.7-4.6 4.2z"/><path d="M12 15.2c-2.5 0-4.4-1.7-4.6-4.2 2.5 0 4.4 1.7 4.6 4.2z"/><path d="M12 10.9c2.1 0 3.7-1.4 3.9-3.5-2.1 0-3.7 1.4-3.9 3.5z"/><path d="M12 10.9c-2.1 0-3.7-1.4-3.9-3.5 2.1 0 3.7 1.4 3.9 3.5z"/><path d="M12 7.1c-.9-1.3-.6-3 .6-3.9.9 1.3.6 3-.6 3.9z"/></svg></span>
+        <span class="tile-nm">البسكوت</span>
+        <span class="tile-ct">19 صنفاً</span>
+      </button>
+      <button type="button" class="tile tile-wide" data-target="p-cake" aria-haspopup="dialog">
+        <span class="tile-accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5V7"/><path d="M12 15.2c2.5 0 4.4-1.7 4.6-4.2-2.5 0-4.4 1.7-4.6 4.2z"/><path d="M12 15.2c-2.5 0-4.4-1.7-4.6-4.2 2.5 0 4.4 1.7 4.6 4.2z"/><path d="M12 10.9c2.1 0 3.7-1.4 3.9-3.5-2.1 0-3.7 1.4-3.9 3.5z"/><path d="M12 10.9c-2.1 0-3.7-1.4-3.9-3.5 2.1 0 3.7 1.4 3.9 3.5z"/><path d="M12 7.1c-.9-1.3-.6-3 .6-3.9.9 1.3.6 3-.6 3.9z"/></svg></span>
+        <span class="tile-nm">الكيك</span>
+        <span class="tile-ct">5 أصناف</span>
+      </button>
     </div>
     <p class="printed"><a href="img/menu-1-full.jpg?v=2" id="printedLink">المنيو المطبوع (صور الصفحتين)</a></p>
   </section>
@@ -644,6 +561,164 @@ h1{
   </section>
 </main>
 
+<!-- panel:start -->
+<div class="panel" id="panel" aria-hidden="true">
+  <div class="panel-bg" id="panelBg"></div>
+  <div class="panel-sheet" role="dialog" aria-modal="true" aria-labelledby="panelTitle" tabindex="-1" id="panelSheet">
+    <div class="panel-top">
+      <button type="button" class="panel-back" id="panelBack">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        <span>رجوع</span>
+      </button>
+      <h3 class="panel-title" id="panelTitle"></h3>
+    </div>
+    <div class="panel-body" id="panelBody">
+        <div class="panel-sec" id="p-pate-fater" hidden>
+          <ul class="items">
+            <li class="it"><span class="nm">باتيه (جبنة-رومي)</span><span class="ld" aria-hidden="true"></span><span class="pr">20</span></li>
+            <li class="it"><span class="nm">باتيه (جبنة وزيتون-شيكولاتة)</span><span class="ld" aria-hidden="true"></span><span class="pr">20</span></li>
+            <li class="it"><span class="nm">كرواسون (سادة-رومي-هوت دوج)</span><span class="ld" aria-hidden="true"></span><span class="pr">20</span></li>
+            <li class="it"><span class="nm">رول مكس (جبن وبسطرمة)</span><span class="ld" aria-hidden="true"></span><span class="pr">40</span></li>
+            <li class="it"><span class="nm">رول (جبن وخضار)</span><span class="ld" aria-hidden="true"></span><span class="pr">30</span></li>
+            <li class="it"><span class="nm">فطيرة صغيرة</span><span class="ld" aria-hidden="true"></span><span class="pr">15</span></li>
+            <li class="it"><span class="nm">فطيرة وسط</span><span class="ld" aria-hidden="true"></span><span class="pr">40</span></li>
+            <li class="it"><span class="nm">فطيرة كبيرة</span><span class="ld" aria-hidden="true"></span><span class="pr">60</span></li>
+            <li class="it"><span class="nm">فطيرة كبيرة سمن بلدي</span><span class="ld" aria-hidden="true"></span><span class="pr">140</span></li>
+          </ul>
+        </div>
+        <div class="panel-sec" id="p-qors" hidden>
+          <ul class="items">
+            <li class="it"><span class="nm">قرص (عجوة-سكر وقرفة)</span><span class="ld" aria-hidden="true"></span><span class="pr">8</span></li>
+            <li class="it"><span class="nm">قرص (مضفر-سميط)</span><span class="ld" aria-hidden="true"></span><span class="pr">8</span></li>
+            <li class="it"><span class="nm">قرص بالزبدة (سادة-شمر ووينسون)</span><span class="ld" aria-hidden="true"></span><span class="pr">8</span></li>
+          </ul>
+        </div>
+        <div class="panel-sec" id="p-dessert" hidden>
+          <ul class="items">
+            <li class="it"><span class="nm">ميني دوناتس</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">ميني دونت بامبوليني</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">ميني اكلير (كاستر-نوتيلا)</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">ميني سينابون صوصات</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">ميني سينابون قرفه وسكر</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">ميني دنش</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">ميني كرواسون نوتيلا</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">ميني كرواسون شوكلت شيبس</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">اكلير</span><span class="ld" aria-hidden="true"></span><span class="pr">25</span></li>
+            <li class="it"><span class="nm">قطعة دوناتس</span><span class="ld" aria-hidden="true"></span><span class="pr">20</span></li>
+            <li class="it"><span class="nm">قطعة دونت محشي كبير</span><span class="ld" aria-hidden="true"></span><span class="pr">30</span></li>
+          </ul>
+        </div>
+        <div class="panel-sec" id="p-whole-grains" hidden>
+          <ul class="items">
+            <li class="it"><span class="nm">ميني باتيه سوسيس</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span></li>
+            <li class="it"><span class="nm">ميني باتيه جبنة كيري وبسطرمة</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span></li>
+            <li class="it"><span class="nm">ميني باتيه مكس جبن</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span></li>
+            <li class="it"><span class="nm">ميني بيتزا مكس جبن</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span></li>
+            <li class="it"><span class="nm">ميني باتيه سادة</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span></li>
+            <li class="it"><span class="nm">بوريك جبنة بيضاء</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span></li>
+            <li class="it"><span class="nm">بوريك جبنه رومي</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span></li>
+            <li class="it"><span class="nm">ميني ساندوتش جبن</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span></li>
+            <li class="it"><span class="nm">منين سادة حبوب كاملة</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span></li>
+            <li class="it"><span class="nm">منين شوفان-منين تمر</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span></li>
+            <li class="it"><span class="nm">ملفوف تمر</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span></li>
+            <li class="it"><span class="nm">شرايح حبة كاملة سادة</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span></li>
+            <li class="it"><span class="nm">شرايح كتان-شرايح شعير</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span></li>
+            <li class="it"><span class="nm">شرايح حبوب كاملة (السبع حبات)</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span></li>
+            <li class="it"><span class="nm">شرايح سن</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span></li>
+            <li class="it"><span class="nm">بسكويت العيد حبة كاملة</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span></li>
+            <li class="it"><span class="nm">كوكيز حبة كاملة شوكليت شيبس</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span></li>
+            <li class="it"><span class="nm">مكس دايت طبق (مشكل بسكويت)</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">باتون حبة كاملة-باتون شوفان</span><span class="ld" aria-hidden="true"></span><span class="pr">140</span></li>
+            <li class="it"><span class="nm">بقسماط شوفان</span><span class="ld" aria-hidden="true"></span><span class="pr">170</span></li>
+            <li class="it"><span class="nm">بقسماط سادة حبة كاملة</span><span class="ld" aria-hidden="true"></span><span class="pr">170</span></li>
+          </ul>
+        </div>
+        <div class="panel-sec" id="p-boxes" hidden>
+          <ul class="items">
+            <li class="it"><span class="nm">ميكس حادق 1 كجم</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">ميكس حلو 1 كجم</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">ميكس حلو وحادق 1,5 كجم</span><span class="ld" aria-hidden="true"></span><span class="pr">330</span></li>
+          </ul>
+        </div>
+        <div class="panel-sec" id="p-pastries" hidden>
+          <ul class="items">
+            <li class="it"><span class="nm">ساليزون مكس جبن</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">ساليزون لانشون وجبنة</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">ساليزون تونة - شاورما</span><span class="ld" aria-hidden="true"></span><span class="pr">450</span></li>
+            <li class="it"><span class="nm">ساليزون روز بيف-ستربس</span><span class="ld" aria-hidden="true"></span><span class="pr">450</span></li>
+            <li class="it"><span class="nm">ساليزون تركي مدخن</span><span class="ld" aria-hidden="true"></span><span class="pr">450</span></li>
+            <li class="it"><span class="nm">مناقيش لحوم (بسطرمة-سوسيس)</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">بوريك رومي-شيدر</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">بوريك جبنة بيضاء</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">ميني باتيه جبنة-جبنة وزيتون</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">ميني باتيه جبنة وزعتر</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">ميني باتيه سوسيس</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">ميني بيتزا جبن وخضار</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">ميني باتيه حشو أطراف</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">سنفورة كيري</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">سنفورة لحوم (ستربس-سوسيس)</span><span class="ld" aria-hidden="true"></span><span class="pr">380</span></li>
+            <li class="it"><span class="nm">سنفورة لحوم بسطرمة</span><span class="ld" aria-hidden="true"></span><span class="pr">380</span></li>
+            <li class="it"><span class="nm">بيتزا صاج تونة-ستربس</span><span class="ld" aria-hidden="true"></span><span class="pr">360</span></li>
+            <li class="it"><span class="nm">بيتزا صاج سوسيس- بسطرمة</span><span class="ld" aria-hidden="true"></span><span class="pr">360</span></li>
+            <li class="it"><span class="nm">لبنة شاورما-سوسيس-بسطرمة</span><span class="ld" aria-hidden="true"></span><span class="pr">40</span></li>
+            <li class="it"><span class="nm">قشطلة سادة-عجوة</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">قشطلة ملبن - جبنة</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+          </ul>
+        </div>
+        <div class="panel-sec" id="p-baqsmat" hidden>
+          <ul class="items">
+            <li class="it"><span class="nm">بقسماط سمسم</span><span class="ld" aria-hidden="true"></span><span class="pr">140</span></li>
+            <li class="it"><span class="nm">بقسماط سادة</span><span class="ld" aria-hidden="true"></span><span class="pr">140</span></li>
+            <li class="it"><span class="nm">بقسماط حبة البركة</span><span class="ld" aria-hidden="true"></span><span class="pr">140</span></li>
+            <li class="it"><span class="nm">بقسماط حرف (s)</span><span class="ld" aria-hidden="true"></span><span class="pr">160</span></li>
+            <li class="it"><span class="nm">باتون ساليه</span><span class="ld" aria-hidden="true"></span><span class="pr">160</span></li>
+            <li class="it"><span class="nm">باتون قرفةوسكر</span><span class="ld" aria-hidden="true"></span><span class="pr">160</span></li>
+            <li class="it"><span class="nm">باتون رومي</span><span class="ld" aria-hidden="true"></span><span class="pr">180</span></li>
+            <li class="it"><span class="nm">باتون ساليه حلواني</span><span class="ld" aria-hidden="true"></span><span class="pr">180</span></li>
+            <li class="it"><span class="nm">شرائح رومي-بركة-سبايسي</span><span class="ld" aria-hidden="true"></span><span class="pr">170</span></li>
+            <li class="it"><span class="nm">فايش شامي صعيدي</span><span class="ld" aria-hidden="true"></span><span class="pr">170</span></li>
+            <li class="it"><span class="nm">برزيانة</span><span class="ld" aria-hidden="true"></span><span class="pr">140</span></li>
+            <li class="it"><span class="nm">محلب</span><span class="ld" aria-hidden="true"></span><span class="pr">140</span></li>
+            <li class="it"><span class="nm">بلمية (سكر-سكر وقرفة)</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+          </ul>
+        </div>
+        <div class="panel-sec" id="p-biscuits" hidden>
+          <ul class="items">
+            <li class="it"><span class="nm">بسكويت فانيليا-برتقال</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">بسكويت نشادر-شيكولاتة</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">بسكويت برازق - تمر</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">كوكيز</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">كوكيز ألماني</span><span class="ld" aria-hidden="true"></span><span class="pr">260</span></li>
+            <li class="it"><span class="nm">معمول تمر</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">بسكويت شطرنج</span><span class="ld" aria-hidden="true"></span><span class="pr">260</span></li>
+            <li class="it"><span class="nm">بسكويت قهوة-قرفة</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span></li>
+            <li class="it"><span class="nm">بسكويت لوكس</span><span class="ld" aria-hidden="true"></span><span class="pr">270</span></li>
+            <li class="it"><span class="nm">سابليه-تارت</span><span class="ld" aria-hidden="true"></span><span class="pr">360</span></li>
+            <li class="it"><span class="nm">بتي فور</span><span class="ld" aria-hidden="true"></span><span class="pr">300</span></li>
+            <li class="it"><span class="nm">كحك العيد</span><span class="ld" aria-hidden="true"></span><span class="pr">240</span></li>
+            <li class="it"><span class="nm">غريبة سادة</span><span class="ld" aria-hidden="true"></span><span class="pr">270</span></li>
+            <li class="it"><span class="nm">غريبة مكسرات</span><span class="ld" aria-hidden="true"></span><span class="pr">300</span></li>
+            <li class="it"><span class="nm">قراقيش (سادة-شمر-ينسون)</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span></li>
+            <li class="it"><span class="nm">كعب غزال (ملبن-عجوة)</span><span class="ld" aria-hidden="true"></span><span class="pr">180</span></li>
+            <li class="it"><span class="nm">منين (ملبن-عجوة)</span><span class="ld" aria-hidden="true"></span><span class="pr">180</span></li>
+            <li class="it"><span class="nm">قراقيش سمنة بلدي سادة</span><span class="ld" aria-hidden="true"></span><span class="pr">240</span></li>
+            <li class="it"><span class="nm">قراقيش سمنة بلدي شمر وينسون</span><span class="ld" aria-hidden="true"></span><span class="pr">240</span></li>
+          </ul>
+        </div>
+        <div class="panel-sec" id="p-cake" hidden>
+          <ul class="items">
+            <li class="it"><span class="nm">كيك فانيليا-برتقال-شيكولاتة</span><span class="ld" aria-hidden="true"></span><span class="pr">180</span></li>
+            <li class="it"><span class="nm">كيك ذرة-هوهوز</span><span class="ld" aria-hidden="true"></span><span class="pr">180</span></li>
+            <li class="it"><span class="nm">كب كيك شيكولاتة-توت</span><span class="ld" aria-hidden="true"></span><span class="pr">15</span></li>
+            <li class="it"><span class="nm">كب كيك فانيليا-ريد فيليت</span><span class="ld" aria-hidden="true"></span><span class="pr">15</span></li>
+            <li class="it"><span class="nm">انجلش كيك</span><span class="ld" aria-hidden="true"></span><span class="pr">70</span></li>
+          </ul>
+        </div>
+    </div>
+  </div>
+</div>
+<!-- panel:end -->
+
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="المنيو المطبوع">
   <button class="lb-close" id="lbClose" aria-label="إغلاق">&times;</button>
   <div class="lb-imgs" id="lbImgs"></div>
@@ -651,27 +726,74 @@ h1{
 
 <script>
 (function(){
+  function lock(){document.body.style.overflow='hidden';}
+  function unlock(){document.body.style.overflow='';}
+
   var lb=document.getElementById('lb'),imgs=document.getElementById('lbImgs');
-  function open(srcs,alt){
+  function openLb(srcs,alt){
     imgs.innerHTML='';
     srcs.forEach(function(s){
       var i=document.createElement('img');
       i.src=s;i.alt=alt||'';i.decoding='async';
       imgs.appendChild(i);
     });
-    lb.classList.add('on');document.body.style.overflow='hidden';
+    lb.classList.add('on');lock();
   }
-  function close(){lb.classList.remove('on');imgs.innerHTML='';document.body.style.overflow='';}
+  function closeLb(){lb.classList.remove('on');imgs.innerHTML='';unlock();}
   var link=document.getElementById('printedLink');
   if(link){
     link.addEventListener('click',function(e){
       e.preventDefault();
-      open(['img/menu-1-full.jpg?v=2','img/menu-2-full.jpg?v=2'],'المنيو المطبوع - مخبوزات النادي');
+      openLb(['img/menu-1-full.jpg?v=2','img/menu-2-full.jpg?v=2'],'المنيو المطبوع - مخبوزات النادي');
     });
   }
-  document.getElementById('lbClose').addEventListener('click',close);
-  lb.addEventListener('click',function(e){if(e.target===lb)close();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  document.getElementById('lbClose').addEventListener('click',closeLb);
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
+
+  var panel=document.getElementById('panel'),
+      pBody=document.getElementById('panelBody'),
+      pTitle=document.getElementById('panelTitle'),
+      pBack=document.getElementById('panelBack'),
+      pSheet=document.getElementById('panelSheet'),
+      pBg=document.getElementById('panelBg'),
+      tiles=[].slice.call(document.querySelectorAll('.tile')),
+      current=null;
+  function secs(){return document.querySelectorAll('.panel-sec');}
+  function openPanel(id,name){
+    var target=document.getElementById('p-'+id);
+    if(!target)return;
+    [].forEach.call(secs(),function(s){s.hidden=(s!==target);});
+    pTitle.textContent=name;
+    panel.classList.add('on');
+    panel.setAttribute('aria-hidden','false');
+    lock();
+    pBody.scrollTop=0;
+    current=id;
+    pSheet.focus({preventScroll:true});
+  }
+  function closePanel(){
+    if(!panel.classList.contains('on'))return;
+    panel.classList.remove('on');
+    panel.setAttribute('aria-hidden','true');
+    unlock();
+    var t=current?document.querySelector('.tile[data-target="p-'+current+'"]'):null;
+    current=null;
+    if(t)t.focus({preventScroll:true});
+  }
+  tiles.forEach(function(t){
+    t.addEventListener('click',function(){
+      openPanel(t.getAttribute('data-target').slice(2),
+                t.querySelector('.tile-nm').textContent);
+    });
+  });
+  pBack.addEventListener('click',closePanel);
+  pBg.addEventListener('click',closePanel);
+
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    if(lb.classList.contains('on')){closeLb();}
+    else{closePanel();}
+  });
 })();
 </script>
 </body>
