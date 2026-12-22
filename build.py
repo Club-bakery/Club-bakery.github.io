@@ -19,7 +19,7 @@ CSS = """/* menu:start */
   display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;
 }
 .tile{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
   min-height:134px;padding:14px 12px;
   border:1px solid rgba(194,150,60,.45);border-radius:16px;
   background:rgba(255,250,240,.75);
@@ -29,8 +29,6 @@ CSS = """/* menu:start */
 }
 .tile:active{background:#fffaf0;border-color:rgba(194,150,60,.7);transform:scale(.985)}
 .tile:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.tile-accent{color:var(--gold);opacity:.85}
-.tile-accent svg{width:25px;height:25px;display:block}
 .tile-nm{
   font-size:16px;font-weight:700;line-height:1.4;
   overflow-wrap:break-word;
@@ -198,6 +196,10 @@ def esc(text):
     return html.escape(text, quote=True)
 
 
+def esc(text):
+    return html.escape(text, quote=True)
+
+
 WHEAT = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"'
          ' stroke-linecap="round" stroke-linejoin="round">'
          '<path d="M12 21.5V7"/>'
@@ -225,10 +227,9 @@ def tile_html(sec, wide):
     cls = "tile tile-wide" if wide else "tile"
     return (
         '      <button type="button" class="%s" data-target="p-%s" aria-haspopup="dialog">\n'
-        '        <span class="tile-accent" aria-hidden="true">%s</span>\n'
         '        <span class="tile-nm">%s</span>\n'
         '        <span class="tile-ct">%s</span>\n'
-        '      </button>' % (cls, sec["id"], WHEAT, esc(sec["name"]), count_label(len(sec["items"])))
+        '      </button>' % (cls, sec["id"], esc(sec["name"]), count_label(len(sec["items"])))
     )
 
 
