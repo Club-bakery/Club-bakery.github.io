@@ -537,6 +537,22 @@ h1{
   font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
 }
 @media (prefers-reduced-motion:reduce){.opts-sheet{animation:none}}
+
+/* availability */
+.nw{flex:0 1 auto;min-width:0;display:flex;flex-direction:column}
+.sold{display:none;margin-top:1px;font-size:11px;font-weight:700;color:#a8322a;line-height:1.35}
+.it.is-off .nm{color:#9c8b76}
+.it.is-off .pr{color:#bcae99}
+.it.is-off .un{opacity:.4}
+.it.is-off .sold{display:block}
+.it.is-off .qbtn{opacity:.4;pointer-events:none}
+.it.is-off .cnt{opacity:.4}
+
+/* delivery window */
+.dlv{margin:-2px 0 12px;font-size:12px;font-weight:600;line-height:1.65;color:var(--gold-dk)}
+.dlv.shut{color:#a8322a}
+.seg label.dis{opacity:.42;pointer-events:none}
+.seg label.dis span{text-decoration:none}
 /* menu:end */
 </style>
 </head>
@@ -712,72 +728,72 @@ h1{
     <div class="panel-body" id="panelBody">
     <div class="panel-sec" id="p-pate-fater" hidden>
       <ul class="items">
-            <li class="it" data-k="pate-fater:0">
-              <span class="nm">باتيه (جبنة-رومي)</span><span class="ld" aria-hidden="true"></span><span class="pr">20</span><span class="un">/قطعة</span>
+            <li class="it" data-k="pate-fater:0" data-av="pate-fater|باتيه (جبنة-رومي)">
+              <span class="nw"><span class="nm">باتيه (جبنة-رومي)</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">20</span><span class="un">/قطعة</span>
               <span class="qty" data-q="0">
                 <button type="button" class="qbtn dec off" aria-label="إنقاص باتيه (جبنة-رومي)">&minus;</button>
                 <span class="qn off">0</span>
                 <button type="button" class="qbtn plus" aria-label="أضف باتيه (جبنة-رومي) إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pate-fater:1">
-              <span class="nm">باتيه (جبنة وزيتون-شيكولاتة)</span><span class="ld" aria-hidden="true"></span><span class="pr">20</span><span class="un">/قطعة</span>
+            <li class="it" data-k="pate-fater:1" data-av="pate-fater|باتيه (جبنة وزيتون-شيكولاتة)">
+              <span class="nw"><span class="nm">باتيه (جبنة وزيتون-شيكولاتة)</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">20</span><span class="un">/قطعة</span>
               <span class="qty" data-q="0">
                 <button type="button" class="qbtn dec off" aria-label="إنقاص باتيه (جبنة وزيتون-شيكولاتة)">&minus;</button>
                 <span class="qn off">0</span>
                 <button type="button" class="qbtn plus" aria-label="أضف باتيه (جبنة وزيتون-شيكولاتة) إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pate-fater:2">
-              <span class="nm">كرواسون (سادة-رومي-هوت دوج)</span><span class="ld" aria-hidden="true"></span><span class="pr">20</span><span class="un">/قطعة</span>
+            <li class="it" data-k="pate-fater:2" data-av="pate-fater|كرواسون (سادة-رومي-هوت دوج)">
+              <span class="nw"><span class="nm">كرواسون (سادة-رومي-هوت دوج)</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">20</span><span class="un">/قطعة</span>
               <span class="qty" data-q="0">
                 <button type="button" class="qbtn dec off" aria-label="إنقاص كرواسون (سادة-رومي-هوت دوج)">&minus;</button>
                 <span class="qn off">0</span>
                 <button type="button" class="qbtn plus" aria-label="أضف كرواسون (سادة-رومي-هوت دوج) إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pate-fater:3">
-              <span class="nm">رول مكس (جبن وبسطرمة)</span><span class="ld" aria-hidden="true"></span><span class="pr">40</span><span class="un">/قطعة</span>
+            <li class="it" data-k="pate-fater:3" data-av="pate-fater|رول مكس (جبن وبسطرمة)">
+              <span class="nw"><span class="nm">رول مكس (جبن وبسطرمة)</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">40</span><span class="un">/قطعة</span>
               <span class="qty" data-q="0">
                 <button type="button" class="qbtn dec off" aria-label="إنقاص رول مكس (جبن وبسطرمة)">&minus;</button>
                 <span class="qn off">0</span>
                 <button type="button" class="qbtn plus" aria-label="أضف رول مكس (جبن وبسطرمة) إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pate-fater:4">
-              <span class="nm">رول (جبن وخضار)</span><span class="ld" aria-hidden="true"></span><span class="pr">30</span><span class="un">/قطعة</span>
+            <li class="it" data-k="pate-fater:4" data-av="pate-fater|رول (جبن وخضار)">
+              <span class="nw"><span class="nm">رول (جبن وخضار)</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">30</span><span class="un">/قطعة</span>
               <span class="qty" data-q="0">
                 <button type="button" class="qbtn dec off" aria-label="إنقاص رول (جبن وخضار)">&minus;</button>
                 <span class="qn off">0</span>
                 <button type="button" class="qbtn plus" aria-label="أضف رول (جبن وخضار) إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pate-fater:5">
-              <span class="nm">فطيرة صغيرة</span><span class="ld" aria-hidden="true"></span><span class="pr">15</span><span class="un">/قطعة</span>
+            <li class="it" data-k="pate-fater:5" data-av="pate-fater|فطيرة صغيرة">
+              <span class="nw"><span class="nm">فطيرة صغيرة</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">15</span><span class="un">/قطعة</span>
               <span class="qty" data-q="0">
                 <button type="button" class="qbtn dec off" aria-label="إنقاص فطيرة صغيرة">&minus;</button>
                 <span class="qn off">0</span>
                 <button type="button" class="qbtn plus" aria-label="أضف فطيرة صغيرة إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pate-fater:6">
-              <span class="nm">فطيرة وسط</span><span class="ld" aria-hidden="true"></span><span class="pr">40</span><span class="un">/قطعة</span>
+            <li class="it" data-k="pate-fater:6" data-av="pate-fater|فطيرة وسط">
+              <span class="nw"><span class="nm">فطيرة وسط</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">40</span><span class="un">/قطعة</span>
               <span class="qty" data-q="0">
                 <button type="button" class="qbtn dec off" aria-label="إنقاص فطيرة وسط">&minus;</button>
                 <span class="qn off">0</span>
                 <button type="button" class="qbtn plus" aria-label="أضف فطيرة وسط إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pate-fater:7">
-              <span class="nm">فطيرة كبيرة</span><span class="ld" aria-hidden="true"></span><span class="pr">60</span><span class="un">/قطعة</span>
+            <li class="it" data-k="pate-fater:7" data-av="pate-fater|فطيرة كبيرة">
+              <span class="nw"><span class="nm">فطيرة كبيرة</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">60</span><span class="un">/قطعة</span>
               <span class="qty" data-q="0">
                 <button type="button" class="qbtn dec off" aria-label="إنقاص فطيرة كبيرة">&minus;</button>
                 <span class="qn off">0</span>
                 <button type="button" class="qbtn plus" aria-label="أضف فطيرة كبيرة إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pate-fater:8">
-              <span class="nm">فطيرة كبيرة سمن بلدي</span><span class="ld" aria-hidden="true"></span><span class="pr">140</span><span class="un">/قطعة</span>
+            <li class="it" data-k="pate-fater:8" data-av="pate-fater|فطيرة كبيرة سمن بلدي">
+              <span class="nw"><span class="nm">فطيرة كبيرة سمن بلدي</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">140</span><span class="un">/قطعة</span>
               <span class="qty" data-q="0">
                 <button type="button" class="qbtn dec off" aria-label="إنقاص فطيرة كبيرة سمن بلدي">&minus;</button>
                 <span class="qn off">0</span>
@@ -788,24 +804,24 @@ h1{
     </div>
     <div class="panel-sec" id="p-qors" hidden>
       <ul class="items">
-            <li class="it" data-k="qors:0">
-              <span class="nm">قرص (عجوة-سكر وقرفة)</span><span class="ld" aria-hidden="true"></span><span class="pr">8</span><span class="un">/قطعة</span>
+            <li class="it" data-k="qors:0" data-av="qors|قرص (عجوة-سكر وقرفة)">
+              <span class="nw"><span class="nm">قرص (عجوة-سكر وقرفة)</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">8</span><span class="un">/قطعة</span>
               <span class="qty" data-q="0">
                 <button type="button" class="qbtn dec off" aria-label="إنقاص قرص (عجوة-سكر وقرفة)">&minus;</button>
                 <span class="qn off">0</span>
                 <button type="button" class="qbtn plus" aria-label="أضف قرص (عجوة-سكر وقرفة) إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="qors:1">
-              <span class="nm">قرص (مضفر-سميط)</span><span class="ld" aria-hidden="true"></span><span class="pr">8</span><span class="un">/قطعة</span>
+            <li class="it" data-k="qors:1" data-av="qors|قرص (مضفر-سميط)">
+              <span class="nw"><span class="nm">قرص (مضفر-سميط)</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">8</span><span class="un">/قطعة</span>
               <span class="qty" data-q="0">
                 <button type="button" class="qbtn dec off" aria-label="إنقاص قرص (مضفر-سميط)">&minus;</button>
                 <span class="qn off">0</span>
                 <button type="button" class="qbtn plus" aria-label="أضف قرص (مضفر-سميط) إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="qors:2">
-              <span class="nm">قرص بالزبدة (سادة-شمر ووينسون)</span><span class="ld" aria-hidden="true"></span><span class="pr">8</span><span class="un">/قطعة</span>
+            <li class="it" data-k="qors:2" data-av="qors|قرص بالزبدة (سادة-شمر ووينسون)">
+              <span class="nw"><span class="nm">قرص بالزبدة (سادة-شمر ووينسون)</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">8</span><span class="un">/قطعة</span>
               <span class="qty" data-q="0">
                 <button type="button" class="qbtn dec off" aria-label="إنقاص قرص بالزبدة (سادة-شمر ووينسون)">&minus;</button>
                 <span class="qn off">0</span>
@@ -816,80 +832,80 @@ h1{
     </div>
     <div class="panel-sec" id="p-dessert" hidden>
       <ul class="items">
-            <li class="it" data-k="dessert:0">
-              <span class="nm">ميني دوناتس</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="dessert:0" data-av="dessert|ميني دوناتس">
+              <span class="nw"><span class="nm">ميني دوناتس</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ميني دوناتس إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="dessert:1">
-              <span class="nm">ميني دونت بامبوليني</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="dessert:1" data-av="dessert|ميني دونت بامبوليني">
+              <span class="nw"><span class="nm">ميني دونت بامبوليني</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ميني دونت بامبوليني إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="dessert:2">
-              <span class="nm">ميني اكلير (كاستر-نوتيلا)</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="dessert:2" data-av="dessert|ميني اكلير (كاستر-نوتيلا)">
+              <span class="nw"><span class="nm">ميني اكلير (كاستر-نوتيلا)</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ميني اكلير (كاستر-نوتيلا) إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="dessert:3">
-              <span class="nm">ميني سينابون صوصات</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="dessert:3" data-av="dessert|ميني سينابون صوصات">
+              <span class="nw"><span class="nm">ميني سينابون صوصات</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ميني سينابون صوصات إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="dessert:4">
-              <span class="nm">ميني سينابون قرفه وسكر</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="dessert:4" data-av="dessert|ميني سينابون قرفه وسكر">
+              <span class="nw"><span class="nm">ميني سينابون قرفه وسكر</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ميني سينابون قرفه وسكر إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="dessert:5">
-              <span class="nm">ميني دنش</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="dessert:5" data-av="dessert|ميني دنش">
+              <span class="nw"><span class="nm">ميني دنش</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ميني دنش إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="dessert:6">
-              <span class="nm">ميني كرواسون نوتيلا</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="dessert:6" data-av="dessert|ميني كرواسون نوتيلا">
+              <span class="nw"><span class="nm">ميني كرواسون نوتيلا</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ميني كرواسون نوتيلا إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="dessert:7">
-              <span class="nm">ميني كرواسون شوكلت شيبس</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="dessert:7" data-av="dessert|ميني كرواسون شوكلت شيبس">
+              <span class="nw"><span class="nm">ميني كرواسون شوكلت شيبس</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ميني كرواسون شوكلت شيبس إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="dessert:8">
-              <span class="nm">اكلير</span><span class="ld" aria-hidden="true"></span><span class="pr">25</span><span class="un">/قطعة</span>
+            <li class="it" data-k="dessert:8" data-av="dessert|اكلير">
+              <span class="nw"><span class="nm">اكلير</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">25</span><span class="un">/قطعة</span>
               <span class="qty" data-q="0">
                 <button type="button" class="qbtn dec off" aria-label="إنقاص اكلير">&minus;</button>
                 <span class="qn off">0</span>
                 <button type="button" class="qbtn plus" aria-label="أضف اكلير إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="dessert:9">
-              <span class="nm">قطعة دوناتس</span><span class="ld" aria-hidden="true"></span><span class="pr">20</span><span class="un">/قطعة</span>
+            <li class="it" data-k="dessert:9" data-av="dessert|قطعة دوناتس">
+              <span class="nw"><span class="nm">قطعة دوناتس</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">20</span><span class="un">/قطعة</span>
               <span class="qty" data-q="0">
                 <button type="button" class="qbtn dec off" aria-label="إنقاص قطعة دوناتس">&minus;</button>
                 <span class="qn off">0</span>
                 <button type="button" class="qbtn plus" aria-label="أضف قطعة دوناتس إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="dessert:10">
-              <span class="nm">قطعة دونت محشي كبير</span><span class="ld" aria-hidden="true"></span><span class="pr">30</span><span class="un">/قطعة</span>
+            <li class="it" data-k="dessert:10" data-av="dessert|قطعة دونت محشي كبير">
+              <span class="nw"><span class="nm">قطعة دونت محشي كبير</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">30</span><span class="un">/قطعة</span>
               <span class="qty" data-q="0">
                 <button type="button" class="qbtn dec off" aria-label="إنقاص قطعة دونت محشي كبير">&minus;</button>
                 <span class="qn off">0</span>
@@ -900,148 +916,148 @@ h1{
     </div>
     <div class="panel-sec" id="p-whole-grains" hidden>
       <ul class="items">
-            <li class="it" data-k="whole-grains:0">
-              <span class="nm">ميني باتيه سوسيس</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span><span class="un">/كجم</span>
+            <li class="it" data-k="whole-grains:0" data-av="whole-grains|ميني باتيه سوسيس">
+              <span class="nw"><span class="nm">ميني باتيه سوسيس</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">250</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ميني باتيه سوسيس إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="whole-grains:1">
-              <span class="nm">ميني باتيه جبنة كيري وبسطرمة</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span><span class="un">/كجم</span>
+            <li class="it" data-k="whole-grains:1" data-av="whole-grains|ميني باتيه جبنة كيري وبسطرمة">
+              <span class="nw"><span class="nm">ميني باتيه جبنة كيري وبسطرمة</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">250</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ميني باتيه جبنة كيري وبسطرمة إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="whole-grains:2">
-              <span class="nm">ميني باتيه مكس جبن</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span><span class="un">/كجم</span>
+            <li class="it" data-k="whole-grains:2" data-av="whole-grains|ميني باتيه مكس جبن">
+              <span class="nw"><span class="nm">ميني باتيه مكس جبن</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">250</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ميني باتيه مكس جبن إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="whole-grains:3">
-              <span class="nm">ميني بيتزا مكس جبن</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span><span class="un">/كجم</span>
+            <li class="it" data-k="whole-grains:3" data-av="whole-grains|ميني بيتزا مكس جبن">
+              <span class="nw"><span class="nm">ميني بيتزا مكس جبن</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">250</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ميني بيتزا مكس جبن إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="whole-grains:4">
-              <span class="nm">ميني باتيه سادة</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span><span class="un">/كجم</span>
+            <li class="it" data-k="whole-grains:4" data-av="whole-grains|ميني باتيه سادة">
+              <span class="nw"><span class="nm">ميني باتيه سادة</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">250</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ميني باتيه سادة إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="whole-grains:5">
-              <span class="nm">بوريك جبنة بيضاء</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span><span class="un">/كجم</span>
+            <li class="it" data-k="whole-grains:5" data-av="whole-grains|بوريك جبنة بيضاء">
+              <span class="nw"><span class="nm">بوريك جبنة بيضاء</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">250</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف بوريك جبنة بيضاء إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="whole-grains:6">
-              <span class="nm">بوريك جبنه رومي</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span><span class="un">/كجم</span>
+            <li class="it" data-k="whole-grains:6" data-av="whole-grains|بوريك جبنه رومي">
+              <span class="nw"><span class="nm">بوريك جبنه رومي</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">250</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف بوريك جبنه رومي إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="whole-grains:7">
-              <span class="nm">ميني ساندوتش جبن</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span><span class="un">/كجم</span>
+            <li class="it" data-k="whole-grains:7" data-av="whole-grains|ميني ساندوتش جبن">
+              <span class="nw"><span class="nm">ميني ساندوتش جبن</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">250</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ميني ساندوتش جبن إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="whole-grains:8">
-              <span class="nm">منين سادة حبوب كاملة</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span><span class="un">/كجم</span>
+            <li class="it" data-k="whole-grains:8" data-av="whole-grains|منين سادة حبوب كاملة">
+              <span class="nw"><span class="nm">منين سادة حبوب كاملة</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">190</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف منين سادة حبوب كاملة إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="whole-grains:9">
-              <span class="nm">منين شوفان-منين تمر</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span><span class="un">/كجم</span>
+            <li class="it" data-k="whole-grains:9" data-av="whole-grains|منين شوفان-منين تمر">
+              <span class="nw"><span class="nm">منين شوفان-منين تمر</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">190</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف منين شوفان-منين تمر إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="whole-grains:10">
-              <span class="nm">ملفوف تمر</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span><span class="un">/كجم</span>
+            <li class="it" data-k="whole-grains:10" data-av="whole-grains|ملفوف تمر">
+              <span class="nw"><span class="nm">ملفوف تمر</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">190</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ملفوف تمر إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="whole-grains:11">
-              <span class="nm">شرايح حبة كاملة سادة</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span><span class="un">/كجم</span>
+            <li class="it" data-k="whole-grains:11" data-av="whole-grains|شرايح حبة كاملة سادة">
+              <span class="nw"><span class="nm">شرايح حبة كاملة سادة</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">190</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف شرايح حبة كاملة سادة إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="whole-grains:12">
-              <span class="nm">شرايح كتان-شرايح شعير</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span><span class="un">/كجم</span>
+            <li class="it" data-k="whole-grains:12" data-av="whole-grains|شرايح كتان-شرايح شعير">
+              <span class="nw"><span class="nm">شرايح كتان-شرايح شعير</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">190</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف شرايح كتان-شرايح شعير إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="whole-grains:13">
-              <span class="nm">شرايح حبوب كاملة (السبع حبات)</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span><span class="un">/كجم</span>
+            <li class="it" data-k="whole-grains:13" data-av="whole-grains|شرايح حبوب كاملة (السبع حبات)">
+              <span class="nw"><span class="nm">شرايح حبوب كاملة (السبع حبات)</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">190</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف شرايح حبوب كاملة (السبع حبات) إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="whole-grains:14">
-              <span class="nm">شرايح سن</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span><span class="un">/كجم</span>
+            <li class="it" data-k="whole-grains:14" data-av="whole-grains|شرايح سن">
+              <span class="nw"><span class="nm">شرايح سن</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">190</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف شرايح سن إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="whole-grains:15">
-              <span class="nm">بسكويت العيد حبة كاملة</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span><span class="un">/كجم</span>
+            <li class="it" data-k="whole-grains:15" data-av="whole-grains|بسكويت العيد حبة كاملة">
+              <span class="nw"><span class="nm">بسكويت العيد حبة كاملة</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">250</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف بسكويت العيد حبة كاملة إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="whole-grains:16">
-              <span class="nm">كوكيز حبة كاملة شوكليت شيبس</span><span class="ld" aria-hidden="true"></span><span class="pr">250</span><span class="un">/كجم</span>
+            <li class="it" data-k="whole-grains:16" data-av="whole-grains|كوكيز حبة كاملة شوكليت شيبس">
+              <span class="nw"><span class="nm">كوكيز حبة كاملة شوكليت شيبس</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">250</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف كوكيز حبة كاملة شوكليت شيبس إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="whole-grains:17">
-              <span class="nm">مكس دايت طبق (مشكل بسكويت)</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="whole-grains:17" data-av="whole-grains|مكس دايت طبق (مشكل بسكويت)">
+              <span class="nw"><span class="nm">مكس دايت طبق (مشكل بسكويت)</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف مكس دايت طبق (مشكل بسكويت) إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="whole-grains:18">
-              <span class="nm">باتون حبة كاملة-باتون شوفان</span><span class="ld" aria-hidden="true"></span><span class="pr">140</span><span class="un">/كجم</span>
+            <li class="it" data-k="whole-grains:18" data-av="whole-grains|باتون حبة كاملة-باتون شوفان">
+              <span class="nw"><span class="nm">باتون حبة كاملة-باتون شوفان</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">140</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف باتون حبة كاملة-باتون شوفان إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="whole-grains:19">
-              <span class="nm">بقسماط شوفان</span><span class="ld" aria-hidden="true"></span><span class="pr">170</span><span class="un">/كجم</span>
+            <li class="it" data-k="whole-grains:19" data-av="whole-grains|بقسماط شوفان">
+              <span class="nw"><span class="nm">بقسماط شوفان</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">170</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف بقسماط شوفان إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="whole-grains:20">
-              <span class="nm">بقسماط سادة حبة كاملة</span><span class="ld" aria-hidden="true"></span><span class="pr">170</span><span class="un">/كجم</span>
+            <li class="it" data-k="whole-grains:20" data-av="whole-grains|بقسماط سادة حبة كاملة">
+              <span class="nw"><span class="nm">بقسماط سادة حبة كاملة</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">170</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف بقسماط سادة حبة كاملة إلى السلة">+</button>
@@ -1051,24 +1067,24 @@ h1{
     </div>
     <div class="panel-sec" id="p-boxes" hidden>
       <ul class="items">
-            <li class="it" data-k="boxes:0">
-              <span class="nm">ميكس حادق 1 كجم</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/بوكس</span>
+            <li class="it" data-k="boxes:0" data-av="boxes|ميكس حادق 1 كجم">
+              <span class="nw"><span class="nm">ميكس حادق 1 كجم</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/بوكس</span>
               <span class="qty" data-q="0">
                 <button type="button" class="qbtn dec off" aria-label="إنقاص ميكس حادق 1 كجم">&minus;</button>
                 <span class="qn off">0</span>
                 <button type="button" class="qbtn plus" aria-label="أضف ميكس حادق 1 كجم إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="boxes:1">
-              <span class="nm">ميكس حلو 1 كجم</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/بوكس</span>
+            <li class="it" data-k="boxes:1" data-av="boxes|ميكس حلو 1 كجم">
+              <span class="nw"><span class="nm">ميكس حلو 1 كجم</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/بوكس</span>
               <span class="qty" data-q="0">
                 <button type="button" class="qbtn dec off" aria-label="إنقاص ميكس حلو 1 كجم">&minus;</button>
                 <span class="qn off">0</span>
                 <button type="button" class="qbtn plus" aria-label="أضف ميكس حلو 1 كجم إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="boxes:2">
-              <span class="nm">ميكس حلو وحادق 1,5 كجم</span><span class="ld" aria-hidden="true"></span><span class="pr">330</span><span class="un">/بوكس</span>
+            <li class="it" data-k="boxes:2" data-av="boxes|ميكس حلو وحادق 1,5 كجم">
+              <span class="nw"><span class="nm">ميكس حلو وحادق 1,5 كجم</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">330</span><span class="un">/بوكس</span>
               <span class="qty" data-q="0">
                 <button type="button" class="qbtn dec off" aria-label="إنقاص ميكس حلو وحادق 1,5 كجم">&minus;</button>
                 <span class="qn off">0</span>
@@ -1079,149 +1095,149 @@ h1{
     </div>
     <div class="panel-sec" id="p-pastries" hidden>
       <ul class="items">
-            <li class="it" data-k="pastries:0">
-              <span class="nm">ساليزون مكس جبن</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="pastries:0" data-av="pastries|ساليزون مكس جبن">
+              <span class="nw"><span class="nm">ساليزون مكس جبن</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ساليزون مكس جبن إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pastries:1">
-              <span class="nm">ساليزون لانشون وجبنة</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="pastries:1" data-av="pastries|ساليزون لانشون وجبنة">
+              <span class="nw"><span class="nm">ساليزون لانشون وجبنة</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ساليزون لانشون وجبنة إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pastries:2">
-              <span class="nm">ساليزون تونة - شاورما</span><span class="ld" aria-hidden="true"></span><span class="pr">450</span><span class="un">/كجم</span>
+            <li class="it" data-k="pastries:2" data-av="pastries|ساليزون تونة - شاورما">
+              <span class="nw"><span class="nm">ساليزون تونة - شاورما</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">450</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ساليزون تونة - شاورما إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pastries:3">
-              <span class="nm">ساليزون روز بيف-ستربس</span><span class="ld" aria-hidden="true"></span><span class="pr">450</span><span class="un">/كجم</span>
+            <li class="it" data-k="pastries:3" data-av="pastries|ساليزون روز بيف-ستربس">
+              <span class="nw"><span class="nm">ساليزون روز بيف-ستربس</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">450</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ساليزون روز بيف-ستربس إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pastries:4">
-              <span class="nm">ساليزون تركي مدخن</span><span class="ld" aria-hidden="true"></span><span class="pr">450</span><span class="un">/كجم</span>
+            <li class="it" data-k="pastries:4" data-av="pastries|ساليزون تركي مدخن">
+              <span class="nw"><span class="nm">ساليزون تركي مدخن</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">450</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ساليزون تركي مدخن إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pastries:5">
-              <span class="nm">مناقيش لحوم (بسطرمة-سوسيس)</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="pastries:5" data-av="pastries|مناقيش لحوم (بسطرمة-سوسيس)">
+              <span class="nw"><span class="nm">مناقيش لحوم (بسطرمة-سوسيس)</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف مناقيش لحوم (بسطرمة-سوسيس) إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pastries:6">
-              <span class="nm">بوريك رومي-شيدر</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="pastries:6" data-av="pastries|بوريك رومي-شيدر">
+              <span class="nw"><span class="nm">بوريك رومي-شيدر</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف بوريك رومي-شيدر إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pastries:7">
-              <span class="nm">بوريك جبنة بيضاء</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="pastries:7" data-av="pastries|بوريك جبنة بيضاء">
+              <span class="nw"><span class="nm">بوريك جبنة بيضاء</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف بوريك جبنة بيضاء إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pastries:8">
-              <span class="nm">ميني باتيه جبنة-جبنة وزيتون</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="pastries:8" data-av="pastries|ميني باتيه جبنة-جبنة وزيتون">
+              <span class="nw"><span class="nm">ميني باتيه جبنة-جبنة وزيتون</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ميني باتيه جبنة-جبنة وزيتون إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pastries:9">
-              <span class="nm">ميني باتيه جبنة وزعتر</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="pastries:9" data-av="pastries|ميني باتيه جبنة وزعتر">
+              <span class="nw"><span class="nm">ميني باتيه جبنة وزعتر</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ميني باتيه جبنة وزعتر إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pastries:10">
-              <span class="nm">ميني باتيه سوسيس</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="pastries:10" data-av="pastries|ميني باتيه سوسيس">
+              <span class="nw"><span class="nm">ميني باتيه سوسيس</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ميني باتيه سوسيس إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pastries:11">
-              <span class="nm">ميني بيتزا جبن وخضار</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="pastries:11" data-av="pastries|ميني بيتزا جبن وخضار">
+              <span class="nw"><span class="nm">ميني بيتزا جبن وخضار</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ميني بيتزا جبن وخضار إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pastries:12">
-              <span class="nm">ميني باتيه حشو أطراف</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="pastries:12" data-av="pastries|ميني باتيه حشو أطراف">
+              <span class="nw"><span class="nm">ميني باتيه حشو أطراف</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف ميني باتيه حشو أطراف إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pastries:13">
-              <span class="nm">سنفورة كيري</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="pastries:13" data-av="pastries|سنفورة كيري">
+              <span class="nw"><span class="nm">سنفورة كيري</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف سنفورة كيري إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pastries:14">
-              <span class="nm">سنفورة لحوم (ستربس-سوسيس)</span><span class="ld" aria-hidden="true"></span><span class="pr">380</span><span class="un">/كجم</span>
+            <li class="it" data-k="pastries:14" data-av="pastries|سنفورة لحوم (ستربس-سوسيس)">
+              <span class="nw"><span class="nm">سنفورة لحوم (ستربس-سوسيس)</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">380</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف سنفورة لحوم (ستربس-سوسيس) إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pastries:15">
-              <span class="nm">سنفورة لحوم بسطرمة</span><span class="ld" aria-hidden="true"></span><span class="pr">380</span><span class="un">/كجم</span>
+            <li class="it" data-k="pastries:15" data-av="pastries|سنفورة لحوم بسطرمة">
+              <span class="nw"><span class="nm">سنفورة لحوم بسطرمة</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">380</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف سنفورة لحوم بسطرمة إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pastries:16">
-              <span class="nm">بيتزا صاج تونة-ستربس</span><span class="ld" aria-hidden="true"></span><span class="pr">360</span><span class="un">/كجم</span>
+            <li class="it" data-k="pastries:16" data-av="pastries|بيتزا صاج تونة-ستربس">
+              <span class="nw"><span class="nm">بيتزا صاج تونة-ستربس</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">360</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف بيتزا صاج تونة-ستربس إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pastries:17">
-              <span class="nm">بيتزا صاج سوسيس- بسطرمة</span><span class="ld" aria-hidden="true"></span><span class="pr">360</span><span class="un">/كجم</span>
+            <li class="it" data-k="pastries:17" data-av="pastries|بيتزا صاج سوسيس- بسطرمة">
+              <span class="nw"><span class="nm">بيتزا صاج سوسيس- بسطرمة</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">360</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف بيتزا صاج سوسيس- بسطرمة إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pastries:18">
-              <span class="nm">لبنة شاورما-سوسيس-بسطرمة</span><span class="ld" aria-hidden="true"></span><span class="pr">40</span><span class="un">/قطعة</span>
+            <li class="it" data-k="pastries:18" data-av="pastries|لبنة شاورما-سوسيس-بسطرمة">
+              <span class="nw"><span class="nm">لبنة شاورما-سوسيس-بسطرمة</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">40</span><span class="un">/قطعة</span>
               <span class="qty" data-q="0">
                 <button type="button" class="qbtn dec off" aria-label="إنقاص لبنة شاورما-سوسيس-بسطرمة">&minus;</button>
                 <span class="qn off">0</span>
                 <button type="button" class="qbtn plus" aria-label="أضف لبنة شاورما-سوسيس-بسطرمة إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pastries:19">
-              <span class="nm">قشطلة سادة-عجوة</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="pastries:19" data-av="pastries|قشطلة سادة-عجوة">
+              <span class="nw"><span class="nm">قشطلة سادة-عجوة</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف قشطلة سادة-عجوة إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="pastries:20">
-              <span class="nm">قشطلة ملبن - جبنة</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="pastries:20" data-av="pastries|قشطلة ملبن - جبنة">
+              <span class="nw"><span class="nm">قشطلة ملبن - جبنة</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف قشطلة ملبن - جبنة إلى السلة">+</button>
@@ -1231,92 +1247,92 @@ h1{
     </div>
     <div class="panel-sec" id="p-baqsmat" hidden>
       <ul class="items">
-            <li class="it" data-k="baqsmat:0">
-              <span class="nm">بقسماط سمسم</span><span class="ld" aria-hidden="true"></span><span class="pr">140</span><span class="un">/كجم</span>
+            <li class="it" data-k="baqsmat:0" data-av="baqsmat|بقسماط سمسم">
+              <span class="nw"><span class="nm">بقسماط سمسم</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">140</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف بقسماط سمسم إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="baqsmat:1">
-              <span class="nm">بقسماط سادة</span><span class="ld" aria-hidden="true"></span><span class="pr">140</span><span class="un">/كجم</span>
+            <li class="it" data-k="baqsmat:1" data-av="baqsmat|بقسماط سادة">
+              <span class="nw"><span class="nm">بقسماط سادة</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">140</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف بقسماط سادة إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="baqsmat:2">
-              <span class="nm">بقسماط حبة البركة</span><span class="ld" aria-hidden="true"></span><span class="pr">140</span><span class="un">/كجم</span>
+            <li class="it" data-k="baqsmat:2" data-av="baqsmat|بقسماط حبة البركة">
+              <span class="nw"><span class="nm">بقسماط حبة البركة</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">140</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف بقسماط حبة البركة إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="baqsmat:3">
-              <span class="nm">بقسماط حرف (s)</span><span class="ld" aria-hidden="true"></span><span class="pr">160</span><span class="un">/كجم</span>
+            <li class="it" data-k="baqsmat:3" data-av="baqsmat|بقسماط حرف (s)">
+              <span class="nw"><span class="nm">بقسماط حرف (s)</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">160</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف بقسماط حرف (s) إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="baqsmat:4">
-              <span class="nm">باتون ساليه</span><span class="ld" aria-hidden="true"></span><span class="pr">160</span><span class="un">/كجم</span>
+            <li class="it" data-k="baqsmat:4" data-av="baqsmat|باتون ساليه">
+              <span class="nw"><span class="nm">باتون ساليه</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">160</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف باتون ساليه إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="baqsmat:5">
-              <span class="nm">باتون قرفةوسكر</span><span class="ld" aria-hidden="true"></span><span class="pr">160</span><span class="un">/كجم</span>
+            <li class="it" data-k="baqsmat:5" data-av="baqsmat|باتون قرفةوسكر">
+              <span class="nw"><span class="nm">باتون قرفةوسكر</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">160</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف باتون قرفةوسكر إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="baqsmat:6">
-              <span class="nm">باتون رومي</span><span class="ld" aria-hidden="true"></span><span class="pr">180</span><span class="un">/كجم</span>
+            <li class="it" data-k="baqsmat:6" data-av="baqsmat|باتون رومي">
+              <span class="nw"><span class="nm">باتون رومي</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">180</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف باتون رومي إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="baqsmat:7">
-              <span class="nm">باتون ساليه حلواني</span><span class="ld" aria-hidden="true"></span><span class="pr">180</span><span class="un">/كجم</span>
+            <li class="it" data-k="baqsmat:7" data-av="baqsmat|باتون ساليه حلواني">
+              <span class="nw"><span class="nm">باتون ساليه حلواني</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">180</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف باتون ساليه حلواني إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="baqsmat:8">
-              <span class="nm">شرائح رومي-بركة-سبايسي</span><span class="ld" aria-hidden="true"></span><span class="pr">170</span><span class="un">/كجم</span>
+            <li class="it" data-k="baqsmat:8" data-av="baqsmat|شرائح رومي-بركة-سبايسي">
+              <span class="nw"><span class="nm">شرائح رومي-بركة-سبايسي</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">170</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف شرائح رومي-بركة-سبايسي إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="baqsmat:9">
-              <span class="nm">فايش شامي صعيدي</span><span class="ld" aria-hidden="true"></span><span class="pr">170</span><span class="un">/كجم</span>
+            <li class="it" data-k="baqsmat:9" data-av="baqsmat|فايش شامي صعيدي">
+              <span class="nw"><span class="nm">فايش شامي صعيدي</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">170</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف فايش شامي صعيدي إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="baqsmat:10">
-              <span class="nm">برزيانة</span><span class="ld" aria-hidden="true"></span><span class="pr">140</span><span class="un">/كجم</span>
+            <li class="it" data-k="baqsmat:10" data-av="baqsmat|برزيانة">
+              <span class="nw"><span class="nm">برزيانة</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">140</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف برزيانة إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="baqsmat:11">
-              <span class="nm">محلب</span><span class="ld" aria-hidden="true"></span><span class="pr">140</span><span class="un">/كجم</span>
+            <li class="it" data-k="baqsmat:11" data-av="baqsmat|محلب">
+              <span class="nw"><span class="nm">محلب</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">140</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف محلب إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="baqsmat:12">
-              <span class="nm">بلمية (سكر-سكر وقرفة)</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="baqsmat:12" data-av="baqsmat|بلمية (سكر-سكر وقرفة)">
+              <span class="nw"><span class="nm">بلمية (سكر-سكر وقرفة)</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف بلمية (سكر-سكر وقرفة) إلى السلة">+</button>
@@ -1326,134 +1342,134 @@ h1{
     </div>
     <div class="panel-sec" id="p-biscuits" hidden>
       <ul class="items">
-            <li class="it" data-k="biscuits:0">
-              <span class="nm">بسكويت فانيليا-برتقال</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="biscuits:0" data-av="biscuits|بسكويت فانيليا-برتقال">
+              <span class="nw"><span class="nm">بسكويت فانيليا-برتقال</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف بسكويت فانيليا-برتقال إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="biscuits:1">
-              <span class="nm">بسكويت نشادر-شيكولاتة</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="biscuits:1" data-av="biscuits|بسكويت نشادر-شيكولاتة">
+              <span class="nw"><span class="nm">بسكويت نشادر-شيكولاتة</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف بسكويت نشادر-شيكولاتة إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="biscuits:2">
-              <span class="nm">بسكويت برازق - تمر</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="biscuits:2" data-av="biscuits|بسكويت برازق - تمر">
+              <span class="nw"><span class="nm">بسكويت برازق - تمر</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف بسكويت برازق - تمر إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="biscuits:3">
-              <span class="nm">كوكيز</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="biscuits:3" data-av="biscuits|كوكيز">
+              <span class="nw"><span class="nm">كوكيز</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف كوكيز إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="biscuits:4">
-              <span class="nm">كوكيز ألماني</span><span class="ld" aria-hidden="true"></span><span class="pr">260</span><span class="un">/كجم</span>
+            <li class="it" data-k="biscuits:4" data-av="biscuits|كوكيز ألماني">
+              <span class="nw"><span class="nm">كوكيز ألماني</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">260</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف كوكيز ألماني إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="biscuits:5">
-              <span class="nm">معمول تمر</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="biscuits:5" data-av="biscuits|معمول تمر">
+              <span class="nw"><span class="nm">معمول تمر</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف معمول تمر إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="biscuits:6">
-              <span class="nm">بسكويت شطرنج</span><span class="ld" aria-hidden="true"></span><span class="pr">260</span><span class="un">/كجم</span>
+            <li class="it" data-k="biscuits:6" data-av="biscuits|بسكويت شطرنج">
+              <span class="nw"><span class="nm">بسكويت شطرنج</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">260</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف بسكويت شطرنج إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="biscuits:7">
-              <span class="nm">بسكويت قهوة-قرفة</span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
+            <li class="it" data-k="biscuits:7" data-av="biscuits|بسكويت قهوة-قرفة">
+              <span class="nw"><span class="nm">بسكويت قهوة-قرفة</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">220</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف بسكويت قهوة-قرفة إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="biscuits:8">
-              <span class="nm">بسكويت لوكس</span><span class="ld" aria-hidden="true"></span><span class="pr">270</span><span class="un">/كجم</span>
+            <li class="it" data-k="biscuits:8" data-av="biscuits|بسكويت لوكس">
+              <span class="nw"><span class="nm">بسكويت لوكس</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">270</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف بسكويت لوكس إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="biscuits:9">
-              <span class="nm">سابليه-تارت</span><span class="ld" aria-hidden="true"></span><span class="pr">360</span><span class="un">/كجم</span>
+            <li class="it" data-k="biscuits:9" data-av="biscuits|سابليه-تارت">
+              <span class="nw"><span class="nm">سابليه-تارت</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">360</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف سابليه-تارت إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="biscuits:10">
-              <span class="nm">بتي فور</span><span class="ld" aria-hidden="true"></span><span class="pr">300</span><span class="un">/كجم</span>
+            <li class="it" data-k="biscuits:10" data-av="biscuits|بتي فور">
+              <span class="nw"><span class="nm">بتي فور</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">300</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف بتي فور إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="biscuits:11">
-              <span class="nm">كحك العيد</span><span class="ld" aria-hidden="true"></span><span class="pr">240</span><span class="un">/كجم</span>
+            <li class="it" data-k="biscuits:11" data-av="biscuits|كحك العيد">
+              <span class="nw"><span class="nm">كحك العيد</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">240</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف كحك العيد إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="biscuits:12">
-              <span class="nm">غريبة سادة</span><span class="ld" aria-hidden="true"></span><span class="pr">270</span><span class="un">/كجم</span>
+            <li class="it" data-k="biscuits:12" data-av="biscuits|غريبة سادة">
+              <span class="nw"><span class="nm">غريبة سادة</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">270</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف غريبة سادة إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="biscuits:13">
-              <span class="nm">غريبة مكسرات</span><span class="ld" aria-hidden="true"></span><span class="pr">300</span><span class="un">/كجم</span>
+            <li class="it" data-k="biscuits:13" data-av="biscuits|غريبة مكسرات">
+              <span class="nw"><span class="nm">غريبة مكسرات</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">300</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف غريبة مكسرات إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="biscuits:14">
-              <span class="nm">قراقيش (سادة-شمر-ينسون)</span><span class="ld" aria-hidden="true"></span><span class="pr">190</span><span class="un">/كجم</span>
+            <li class="it" data-k="biscuits:14" data-av="biscuits|قراقيش (سادة-شمر-ينسون)">
+              <span class="nw"><span class="nm">قراقيش (سادة-شمر-ينسون)</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">190</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف قراقيش (سادة-شمر-ينسون) إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="biscuits:15">
-              <span class="nm">كعب غزال (ملبن-عجوة)</span><span class="ld" aria-hidden="true"></span><span class="pr">180</span><span class="un">/كجم</span>
+            <li class="it" data-k="biscuits:15" data-av="biscuits|كعب غزال (ملبن-عجوة)">
+              <span class="nw"><span class="nm">كعب غزال (ملبن-عجوة)</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">180</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف كعب غزال (ملبن-عجوة) إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="biscuits:16">
-              <span class="nm">منين (ملبن-عجوة)</span><span class="ld" aria-hidden="true"></span><span class="pr">180</span><span class="un">/كجم</span>
+            <li class="it" data-k="biscuits:16" data-av="biscuits|منين (ملبن-عجوة)">
+              <span class="nw"><span class="nm">منين (ملبن-عجوة)</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">180</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف منين (ملبن-عجوة) إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="biscuits:17">
-              <span class="nm">قراقيش سمنة بلدي سادة</span><span class="ld" aria-hidden="true"></span><span class="pr">240</span><span class="un">/كجم</span>
+            <li class="it" data-k="biscuits:17" data-av="biscuits|قراقيش سمنة بلدي سادة">
+              <span class="nw"><span class="nm">قراقيش سمنة بلدي سادة</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">240</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف قراقيش سمنة بلدي سادة إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="biscuits:18">
-              <span class="nm">قراقيش سمنة بلدي شمر وينسون</span><span class="ld" aria-hidden="true"></span><span class="pr">240</span><span class="un">/كجم</span>
+            <li class="it" data-k="biscuits:18" data-av="biscuits|قراقيش سمنة بلدي شمر وينسون">
+              <span class="nw"><span class="nm">قراقيش سمنة بلدي شمر وينسون</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">240</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف قراقيش سمنة بلدي شمر وينسون إلى السلة">+</button>
@@ -1463,38 +1479,38 @@ h1{
     </div>
     <div class="panel-sec" id="p-cake" hidden>
       <ul class="items">
-            <li class="it" data-k="cake:0">
-              <span class="nm">كيك فانيليا-برتقال-شيكولاتة</span><span class="ld" aria-hidden="true"></span><span class="pr">180</span><span class="un">/كجم</span>
+            <li class="it" data-k="cake:0" data-av="cake|كيك فانيليا-برتقال-شيكولاتة">
+              <span class="nw"><span class="nm">كيك فانيليا-برتقال-شيكولاتة</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">180</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف كيك فانيليا-برتقال-شيكولاتة إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="cake:1">
-              <span class="nm">كيك ذرة-هوهوز</span><span class="ld" aria-hidden="true"></span><span class="pr">180</span><span class="un">/كجم</span>
+            <li class="it" data-k="cake:1" data-av="cake|كيك ذرة-هوهوز">
+              <span class="nw"><span class="nm">كيك ذرة-هوهوز</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">180</span><span class="un">/كجم</span>
               <span class="qty" data-q="0">
                 <span class="cnt" hidden>0</span>
                 <button type="button" class="qbtn plus" data-opt="1" aria-label="أضف كيك ذرة-هوهوز إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="cake:2">
-              <span class="nm">كب كيك شيكولاتة-توت</span><span class="ld" aria-hidden="true"></span><span class="pr">15</span><span class="un">/قطعة</span>
+            <li class="it" data-k="cake:2" data-av="cake|كب كيك شيكولاتة-توت">
+              <span class="nw"><span class="nm">كب كيك شيكولاتة-توت</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">15</span><span class="un">/قطعة</span>
               <span class="qty" data-q="0">
                 <button type="button" class="qbtn dec off" aria-label="إنقاص كب كيك شيكولاتة-توت">&minus;</button>
                 <span class="qn off">0</span>
                 <button type="button" class="qbtn plus" aria-label="أضف كب كيك شيكولاتة-توت إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="cake:3">
-              <span class="nm">كب كيك فانيليا-ريد فيليت</span><span class="ld" aria-hidden="true"></span><span class="pr">15</span><span class="un">/قطعة</span>
+            <li class="it" data-k="cake:3" data-av="cake|كب كيك فانيليا-ريد فيليت">
+              <span class="nw"><span class="nm">كب كيك فانيليا-ريد فيليت</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">15</span><span class="un">/قطعة</span>
               <span class="qty" data-q="0">
                 <button type="button" class="qbtn dec off" aria-label="إنقاص كب كيك فانيليا-ريد فيليت">&minus;</button>
                 <span class="qn off">0</span>
                 <button type="button" class="qbtn plus" aria-label="أضف كب كيك فانيليا-ريد فيليت إلى السلة">+</button>
               </span>
             </li>
-            <li class="it" data-k="cake:4">
-              <span class="nm">انجلش كيك</span><span class="ld" aria-hidden="true"></span><span class="pr">70</span><span class="un">/قطعة</span>
+            <li class="it" data-k="cake:4" data-av="cake|انجلش كيك">
+              <span class="nw"><span class="nm">انجلش كيك</span><span class="sold">غير متوفر</span></span><span class="ld" aria-hidden="true"></span><span class="pr">70</span><span class="un">/قطعة</span>
               <span class="qty" data-q="0">
                 <button type="button" class="qbtn dec off" aria-label="إنقاص انجلش كيك">&minus;</button>
                 <span class="qn off">0</span>
@@ -1556,6 +1572,7 @@ h1{
           </div>
           <span class="msg"></span>
         </div>
+        <p class="dlv" id="dlvNote" hidden></p>
         <div class="addrbox" id="addrBlock" hidden>
         <div class="fld" data-f="fArea">
           <label for="fArea">المنطقة / الحي <span class="req">*</span></label>
@@ -1624,7 +1641,7 @@ h1{
   var ITEMS={};
   DATA.sections.forEach(function(s){
     s.items.forEach(function(it,i){
-      ITEMS[s.id+':'+i]={name:it.n,price:Number(it.p),unit:it.u,section:s.name,options:it.o||null};
+      ITEMS[s.id+':'+i]={name:it.n,price:Number(it.p),unit:it.u,section:s.name,secId:s.id,options:it.o||null};
     });
   });
   var cart=[];
@@ -1711,6 +1728,7 @@ h1{
   function count(){var n=0;cart.forEach(function(l){n+=l.qty;});return n;}
   function addItem(k,o){
     if(!ITEMS[k])return;
+    if(isOff(k))return;
     var l=lineOf(k,o);
     if(l)l.qty++;else cart.push({k:k,o:o,qty:1});
     renderAll();
@@ -1830,6 +1848,7 @@ h1{
   optsBg.addEventListener('click',closeOpts);
 
   function openCart(){
+    loadAvail();
     renderCart();
     cartEl.classList.add('on');
     cartEl.setAttribute('aria-hidden','false');
@@ -1875,6 +1894,7 @@ h1{
           addrBlock.hidden=!delivery;
           setErr('fMode','');
           if(!delivery)clearAddrErr();
+          deliveryNote();
         }else{setErr('fBranch','');}
       });
     });
@@ -1893,6 +1913,7 @@ h1{
     else if(!/^(?:\+?20|0)?1[0-9]{9}$/.test(ph))bad('fPhone','رقم غير صحيح، مثال 01012345678');
     if(!d.branch)bad('fBranch','اختر الفرع');
     if(!d.mode)bad('fMode','اختر توصيل أو استلام');
+    if(d.mode==='\u062a\u0648\u0635\u064a\u0644'&&!openNow())bad('fMode','الدليفري مقفول دلوقتي، اختار استلام من الفرع');
     if(d.mode==='توصيل'){
       if(!d.area)bad('fArea','اكتب المنطقة أو الحي');
       if(!d.street)bad('fStreet','اكتب الشارع');
@@ -1915,6 +1936,10 @@ h1{
     L.push('الموبايل: '+d.phone);
     L.push('الفرع: فرع '+d.branch);
     L.push('طريقة الاستلام: '+d.mode);
+    var dc=dayCfg();
+    if(!dc.master)L.push('الدليفري: مقفول حالياً');
+    else if(!dc.open)L.push('الدليفري: مقفول النهاردة');
+    else L.push('الدليفري: '+(openNow()?'مفتوح':'مقفول دلوقتي')+' \u2014 النهاردة من '+fmtTime(dc.from)+' لـ '+fmtTime(dc.to));
     if(d.mode==='توصيل'){
       L.push('العنوان: '+d.area+' - '+d.street+' - عمارة '+d.bldg+' - شقة '+d.flat);
     }
@@ -1923,7 +1948,8 @@ h1{
   }
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    if(!cart.length)return;
+    for(var si=cart.length-1;si>=0;si--){if(isOff(cart[si].k))cart.splice(si,1);}
+    if(!cart.length){renderAll();return;}
     var d=collect(),v=validate(d);
     if(!v.ok){
       var box=form.querySelector('.fld[data-f="'+v.first+'"]');
@@ -1934,6 +1960,85 @@ h1{
     window.open(url,'_blank');
   });
   segInit('segBranch');segInit('segMode');
+
+  /* availability */
+  var AVAIL={};
+  function avKey(k){var it=ITEMS[k];return it?it.secId+'|'+it.name:'';}
+  function isOff(k){return AVAIL[avKey(k)]===true;}
+  function applyAvail(){
+    var dropped=false,i;
+    for(i=cart.length-1;i>=0;i--){if(isOff(cart[i].k)){cart.splice(i,1);dropped=true;}}
+    [].forEach.call(document.querySelectorAll('.it[data-k]'),function(li){
+      var k=li.getAttribute('data-k'),off=isOff(k);
+      li.classList.toggle('is-off',off);
+      li.setAttribute('aria-disabled',off?'true':'false');
+      var plus=li.querySelector('.qbtn.plus'),dec=li.querySelector('.qbtn.dec');
+      if(plus)plus.disabled=off;
+      if(dec)dec.disabled=off;
+    });
+    if(dropped)renderAll();
+    deliveryNote();
+  }
+  /* delivery hours */
+  var DELIVERY=null;
+  var DAY_DEF={open:true,from:'10:00',to:'22:00'};
+  function hm(t){var p=String(t||'').split(':');return {h:parseInt(p[0],10)||0,m:parseInt(p[1],10)||0};}
+  function fmtTime(t){
+    var x=hm(t),h=x.h%12;if(h===0)h=12;
+    return (x.m?(h+':'+('0'+x.m).slice(-2)):String(h))+(x.h<12?'ص':'م');
+  }
+  function dayCfg(){
+    var d=DELIVERY||{},days=d.days||{},row=days[String(new Date().getDay())]||DAY_DEF;
+    return {master:d.on!==false,open:row.open!==false,from:row.from||DAY_DEF.from,to:row.to||DAY_DEF.to};
+  }
+  function nowMins(){var n=new Date();return n.getHours()*60+n.getMinutes();}
+  function openNow(){
+    var c=dayCfg();
+    if(!c.master||!c.open)return false;
+    var f=hm(c.from),t=hm(c.to),a=f.h*60+f.m,b=t.h*60+t.m,x=nowMins();
+    if(b<=a)return x>=a||x<b;
+    return x>=a&&x<b;
+  }
+  function deliveryNote(){
+    var el=document.getElementById('dlvNote');
+    if(!el)return;
+    var c=dayCfg(),txt,shut;
+    if(!c.master){txt='الدليفري مقفول دلوقتي — اختار استلام من الفرع.';shut=true;}
+    else if(!c.open){txt='مفيش دليفري النهاردة — اختار استلام من الفرع.';shut=true;}
+    else if(!openNow()){txt='الدليفري النهاردة من '+fmtTime(c.from)+' لـ '+fmtTime(c.to)+' — مقفول دلوقتي، اختار استلام من الفرع.';shut=true;}
+    else {txt='الدليفري النهاردة من '+fmtTime(c.from)+' لـ '+fmtTime(c.to)+'.';shut=false;}
+    el.textContent=txt;
+    el.hidden=false;
+    el.classList.toggle('shut',shut);
+    var inp=document.querySelector('input[name="mode"][value="\u062a\u0648\u0635\u064a\u0644"]');
+    if(!inp)return;
+    var lab=inp.closest?inp.closest('label'):null;
+    inp.disabled=shut;
+    if(lab)lab.classList.toggle('dis',shut);
+    if(shut&&inp.checked){
+      var col=document.querySelector('input[name="mode"][value="\u0627\u0633\u062a\u0644\u0627\u0645 \u0645\u0646 \u0627\u0644\u0641\u0631\u0639"]');
+      if(col){col.checked=true;col.dispatchEvent(new Event('change',{bubbles:true}));}
+    }
+  }
+  function loadAvail(){
+    var urls=['https://raw.githubusercontent.com/Club-bakery/Club-bakery.github.io/main/data/availability.json?t='+Date.now(),
+              'data/availability.json?t='+Date.now()];
+    function tryNext(i){
+      if(i>=urls.length)return;
+      fetch(urls[i],{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+        if(!d||!d.off){tryNext(i+1);return;}
+        var m={};
+        (d.off||[]).forEach(function(k){m[k]=true;});
+        AVAIL=m;
+        if(d.delivery)DELIVERY=d.delivery;
+        applyAvail();
+        deliveryNote();
+      }).catch(function(){tryNext(i+1);});
+    }
+    tryNext(0);
+  }
+  loadAvail();
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)loadAvail();});
 
   document.addEventListener('keydown',function(e){
     if(e.key!=='Escape')return;

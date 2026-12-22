@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#f7eddd">
+<title>لوحة التوفر | مخبوزات النادي</title>
+<link rel="icon" href="../img/logo.png" type="image/png">
+<style>
+@font-face{
+  font-family:'Cairo';
+  font-style:normal;
+  font-weight:200 900;
+  font-display:swap;
+  src:url('../fonts/cairo-arabic.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Cairo';
+  font-style:normal;
+  font-weight:200 900;
+  font-display:swap;
+  src:url('../fonts/cairo-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122;
+}
+:root{
+  --cream:#f7eddd;--brown:#3d2413;--gold:#c2963c;--gold-lt:#e8c887;--gold-dk:#96702a;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--cream);color:var(--brown);
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:15px;line-height:1.55;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  -webkit-text-size-adjust:100%;
+}
+header{
+  position:sticky;top:0;z-index:5;
+  display:flex;align-items:center;gap:10px;
+  padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
+  background:rgba(255,250,240,.96);
+  border-bottom:1px solid rgba(194,150,60,.32);
+  backdrop-filter:saturate(120%) blur(6px);
+}
+header h1{margin:0;font-size:16px;font-weight:700}
+header .sub{margin:0;font-size:11.5px;color:var(--gold-dk)}
+header .grow{flex:1 1 auto;min-width:0}
+.wrap{padding:16px}
+.card{
+  background:#fffdf7;border:1px solid rgba(194,150,60,.42);border-radius:14px;
+  padding:16px;margin-bottom:14px;
+}
+h2{margin:0 0 8px;font-size:15px;font-weight:700}
+p{margin:0 0 12px;font-size:13px;color:var(--brown)}
+p.hint{font-size:11.5px;color:var(--gold-dk);line-height:1.7}
+p.diff{
+  font-size:12px;line-height:1.7;color:var(--brown);
+  background:rgba(194,150,60,.12);border-radius:10px;padding:9px 11px;margin:0 0 12px;
+}
+label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}
+input[type=password],input[type=text]{
+  width:100%;padding:12px;border-radius:11px;
+  border:1px solid rgba(194,150,60,.55);background:#fff;
+  font:inherit;font-size:15px;color:var(--brown);
+  direction:ltr;text-align:left;
+}
+input:focus{outline:2px solid rgba(194,150,60,.45);outline-offset:1px}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn{
+  width:100%;min-height:50px;margin-top:10px;border:none;border-radius:12px;
+  background:var(--brown);color:#fdf3e2;font-size:15px;font-weight:700;
+}
+.btn:active{background:#2c1a0d}
+.btn[disabled]{opacity:.55}
+.btn.ghost{
+  background:transparent;color:var(--gold-dk);
+  border:1px solid rgba(194,150,60,.5);font-weight:700;font-size:13px;min-height:44px;
+}
+.msg{min-height:18px;margin-top:8px;font-size:12px;font-weight:600;color:var(--gold-dk)}
+.msg.bad{color:#a8322a}
+.msg.ok{color:#3f7a44}
+.sec-h{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin:18px 2px 8px;font-size:13px;font-weight:700;color:var(--gold-dk);
+}
+.item{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:start;
+  min-height:52px;padding:9px 12px;margin-bottom:7px;
+  border-radius:12px;border:1px solid rgba(194,150,60,.4);
+  background:#fffdf7;color:var(--brown);
+}
+.item .n{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:600;line-height:1.4}
+.item .p{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--gold-dk);direction:ltr;white-space:nowrap}
+.item .st{
+  flex:0 0 auto;min-width:86px;text-align:center;
+  padding:7px 9px;border-radius:9px;font-size:12px;font-weight:700;
+  background:rgba(63,122,68,.12);color:#3f7a44;
+}
+.item.is-off{background:#f4ece0;border-color:rgba(168,50,42,.35)}
+.item.is-off .n{color:#9c8b76}
+.item.is-off .p{color:#bcae99}
+.item.is-off .st{background:rgba(168,50,42,.1);color:#a8322a}
+.item[disabled]{opacity:.7}
+.bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin:4px 2px 14px;font-size:12px;color:var(--gold-dk);
+}
+.bar .cnt{font-weight:700}
+/* delivery hours */
+.dlvm{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}
+.dlvm .lbl{font-size:13px;font-weight:700}
+.sw{
+  min-width:78px;min-height:38px;padding:0 10px;border-radius:10px;
+  border:1px solid rgba(63,122,68,.45);background:rgba(63,122,68,.12);
+  color:#3f7a44;font:inherit;font-size:12.5px;font-weight:700;
+}
+.sw.off{border-color:rgba(168,50,42,.4);background:rgba(168,50,42,.1);color:#a8322a}
+.drow{padding:9px 0;border-top:1px solid rgba(194,150,60,.18)}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dh .dn{font-size:13px;font-weight:700}
+.dt2{display:flex;align-items:center;gap:8px;margin-top:6px}
+.dt2 .tl{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--gold-dk)}
+.drow input[type=time]{
+  flex:1 1 0;min-width:0;min-height:40px;padding:4px 6px;border-radius:9px;
+  border:1px solid rgba(194,150,60,.45);background:#fff;
+  font:inherit;font-size:13px;color:var(--brown);direction:ltr;text-align:center;
+}
+.drow.closed .dn,.drow.closed input,.drow.closed .tl{opacity:.45}
+.foot{display:flex;gap:10px;margin-top:6px}
+.foot .btn{flex:1 1 0}
+.small{font-size:11px;color:var(--gold-dk);line-height:1.7;margin-top:10px}
+a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;border-bottom:1px dotted rgba(150,112,42,.6)}
+</style>
+</head>
+<body>
+<header>
+  <div class="grow">
+    <h1>لوحة التوفر</h1>
+    <p class="sub">مخبوزات النادي — تحديد المتوفر وغير المتوفر</p>
+  </div>
+  <button type="button" class="btn ghost" id="refreshBtn" hidden style="width:auto;padding:0 12px;margin:0">تحديث</button>
+</header>
+
+<div class="wrap">
+
+  <section id="stepCode" hidden>
+    <div class="card">
+      <h2>الكود الطويل (مرة واحدة)</h2>
+      <p>الصق كود الوصول هنا مرة واحدة. الموبايل بيحفظه، ومش هتحتاج تلصقه تاني.</p>
+      <p class="diff">الكود الطويل هو اللي بيسمح للشاشة تعدّل منيو الموقع في حسابك، والباسورد القصير هو اللي بيمنع أي حد يفتح الشاشة من موبايلك.</p>
+      <label for="codeIn">كود الوصول</label>
+      <input id="codeIn" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+      <button type="button" class="btn" id="codeBtn">حفظ الكود</button>
+      <p class="msg" id="codeMsg"></p>
+      <p class="small">الشاشة بتبعت الكود لـ GitHub بس، ومبتعدّلش غير ملف التوفر. لو مسحت بيانات المتصفح هتحتاج تلصق الكود تاني.</p>
+    </div>
+  </section>
+
+  <section id="stepSet" hidden>
+    <div class="card">
+      <h2>اختار باسورد قصير</h2>
+      <p>ده باسورد من عندك، بيتحفظ على الموبايل بس، وبيتطلب كل مرة تفتح الشاشة.</p>
+      <p class="diff">الكود الطويل بيسمح للشاشة تعدّل منيو الموقع في حسابك، والباسورد القصير بيمنع أي حد يفتح الشاشة من موبايلك.</p>
+      <label for="pwNew">الباسورد الجديد</label>
+      <input id="pwNew" type="password" autocomplete="new-password" inputmode="text">
+      <label for="pwNew2" style="margin-top:10px">تأكيد الباسورد</label>
+      <input id="pwNew2" type="password" autocomplete="new-password" inputmode="text">
+      <button type="button" class="btn" id="setBtn">حفظ الباسورد</button>
+      <p class="msg" id="setMsg"></p>
+    </div>
+  </section>
+
+  <section id="stepPw" hidden>
+    <div class="card">
+      <h2>الباسورد</h2>
+      <p>اكتب الباسورد القصير اللي اخترته عشان تفتح الشاشة.</p>
+      <label for="pwIn">الباسورد</label>
+      <input id="pwIn" type="password" autocomplete="current-password" inputmode="text">
+      <button type="button" class="btn" id="unlockBtn">دخول</button>
+      <p class="msg" id="pwMsg"></p>
+      <p class="small"><a href="#" class="link" id="forgotLink">نسيت الباسورد؟</a></p>
+    </div>
+  </section>
+
+  <section id="stepList" hidden>
+    <div class="card" id="dlvCard">
+      <h2>مواعيد الدليفري</h2>
+      <p class="hint">لو الدليفري مقفول، الزبون يقدر يطلب استلام من الفرع بس.</p>
+      <div class="dlvm">
+        <span class="lbl">الدليفري بشكل عام</span>
+        <button type="button" class="sw" id="masterSw" aria-pressed="true">شغال</button>
+      </div>
+      <div id="days"></div>
+    </div>
+
+    <div class="bar">
+      <span class="cnt" id="offCount"></span>
+      <span id="savedAt"></span>
+    </div>
+    <div id="list"></div>
+    <p class="msg" id="listMsg"></p>
+    <div class="foot">
+      <button type="button" class="btn ghost" id="lockBtn">قفل الشاشة</button>
+      <button type="button" class="btn ghost" id="wipeBtn">مسح الكود من الجهاز</button>
+    </div>
+    <p class="small">التغيير بيظهر على المنيو في ثواني. المنيو نفسه مش بيتغير، الملف اللي بيتغير هو ملف التوفر بس.</p>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var OWNER='Club-bakery', REPO='Club-bakery.github.io', BRANCH='main',
+      PATH='data/availability.json', API='https://api.github.com';
+  var K_TOKEN='cb_av_token', K_PW='cb_av_pw';
+  var token='', pwHash='', sha=null, offSet={}, sections=[], saving=false, updated='';
+  var DAYS_ORDER=[6,0,1,2,3,4,5];
+  var DAY_NAMES={6:'السبت',0:'الأحد',1:'الاثنين',2:'الثلاثاء',3:'الأربعاء',4:'الخميس',5:'الجمعة'};
+  var DEF={open:true,from:'10:00',to:'22:00'};
+  var delivery={on:true,days:{}};
+  function defaultDelivery(){
+    var d={on:true,days:{}};
+    for(var i=0;i<7;i++)d.days[String(i)]={open:DEF.open,from:DEF.from,to:DEF.to};
+    return d;
+  }
+  delivery=defaultDelivery();
+
+  var $=function(id){return document.getElementById(id);};
+  function show(id){
+    ['stepCode','stepSet','stepPw','stepList'].forEach(function(s){$(s).hidden=(s!==id);});
+    $('refreshBtn').hidden=(id!=='stepList');
+  }
+  function setMsg(el,text,kind){
+    var n=$(el);
+    n.textContent=text||'';
+    n.className='msg'+(kind?(' '+kind):'');
+  }
+
+  function b64enc(s){
+    var b=new TextEncoder().encode(s),o='',i;
+    for(i=0;i<b.length;i++)o+=String.fromCharCode(b[i]);
+    return btoa(o);
+  }
+  function b64dec(s){
+    var bin=atob(String(s).replace(/\s/g,'')),u=new Uint8Array(bin.length),i;
+    for(i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    return new TextDecoder().decode(u);
+  }
+  function sha256hex(s){
+    return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(h){
+      return Array.prototype.map.call(new Uint8Array(h),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');
+    });
+  }
+  function gh(path,opts){
+    opts=opts||{};
+    var h={'Accept':'application/vnd.github+json'};
+    if(token)h['Authorization']='Bearer '+token;
+    if(opts.method==='PUT')h['Content-Type']='application/json';
+    return fetch(API+path,{method:opts.method||'GET',headers:h,body:opts.body,cache:'no-store'});
+  }
+
+  /* ---------- data ---------- */
+  function loadState(){
+    return gh('/repos/'+OWNER+'/'+REPO+'/contents/'+PATH+'?ref='+BRANCH+'&t='+Date.now())
+      .then(function(r){
+        if(r.status===401)throw new Error('auth');
+        if(!r.ok)throw new Error('read '+r.status);
+        return r.json();
+      })
+      .then(function(d){
+        sha=d.sha;
+        var json={off:[]};
+        try{json=JSON.parse(b64dec(d.content));}catch(e){}
+        offSet={};
+        (json.off||[]).forEach(function(k){offSet[k]=true;});
+        updated=json.updated||'';
+        var d=json.delivery;
+        if(d&&d.days){
+          delivery={on:d.on!==false,days:{}};
+          for(var i=0;i<7;i++){
+            var r=d.days[String(i)]||DEF;
+            delivery.days[String(i)]={open:r.open!==false,from:r.from||DEF.from,to:r.to||DEF.to};
+          }
+        }else{
+          delivery=defaultDelivery();
+        }
+      });
+  }
+  function loadMenu(){
+    return fetch('../data/menu.json?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){return r.json();})
+      .then(function(d){sections=d.sections||[];});
+  }
+  function save(){
+    var payload={v:2,updated:new Date().toISOString(),off:Object.keys(offSet).sort(),delivery:delivery};
+    var body={message:'Availability: '+payload.off.length+' off',content:b64enc(JSON.stringify(payload)),branch:BRANCH};
+    if(sha)body.sha=sha;
+    return gh('/repos/'+OWNER+'/'+REPO+'/contents/'+PATH,{method:'PUT',body:JSON.stringify(body)})
+      .then(function(r){
+        if(r.status===401)throw new Error('auth');
+        if(r.status===409)throw new Error('conflict');
+        if(!r.ok)return r.text().then(function(t){throw new Error('write '+r.status+' '+t.slice(0,100));});
+        return r.json().then(function(d){
+          sha=d.content.sha;
+          updated=payload.updated;
+        });
+      });
+  }
+
+  /* ---------- list ---------- */
+  var MARKS={'كيلو':'/كجم','قطعة':'/قطعة','بوكس':'/بوكس'};
+  function keyOf(secId,name){return secId+'|'+name;}
+  function paint(key){
+    var el=document.querySelector('.item[data-key="'+key.replace(/"/g,'\\"')+'"]');
+    if(!el)return;
+    var off=!!offSet[key];
+    el.classList.toggle('is-off',off);
+    el.querySelector('.st').textContent=off?'غير متوفر':'متوفر';
+    el.setAttribute('aria-pressed',off?'true':'false');
+  }
+  function renderDelivery(){
+    var m=$('masterSw');
+    m.textContent=delivery.on?'شغال':'مقفول';
+    m.classList.toggle('off',!delivery.on);
+    m.setAttribute('aria-pressed',delivery.on?'true':'false');
+    var h='';
+    DAYS_ORDER.forEach(function(i){
+      var r=delivery.days[String(i)]||DEF;
+      h+='<div class="drow'+(r.open?'':' closed')+'" data-d="'+i+'">'
+        +'<div class="dh"><span class="dn">'+DAY_NAMES[i]+'</span>'
+        +'<button type="button" class="sw daySw'+(r.open?'':' off')+'" aria-pressed="'+(r.open?'true':'false')+'">'+(r.open?'متاح':'مقفول')+'</button></div>'
+        +'<div class="dt2"><span class="tl">من</span>'
+        +'<input type="time" class="dt" data-k="from" value="'+esc(r.from)+'" aria-label="من">'
+        +'<span class="tl">إلى</span>'
+        +'<input type="time" class="dt" data-k="to" value="'+esc(r.to)+'" aria-label="إلى">'
+        +'</div>'
+        +'</div>';
+    });
+    $('days').innerHTML=h;
+  }
+  function renderList(){
+    var h='',off=0;
+    sections.forEach(function(s){
+      h+='<div class="sec-h"><span>'+esc(s.name)+'</span><span>'+s.items.length+'</span></div>';
+      s.items.forEach(function(it){
+        var k=keyOf(s.id,it.name),isOff=!!offSet[k];
+        if(isOff)off++;
+        h+='<button type="button" class="item'+(isOff?' is-off':'')+'" data-key="'+esc(k)+'" aria-pressed="'+(isOff?'true':'false')+'">'
+          +'<span class="n">'+esc(it.name)+'</span>'
+          +'<span class="p">'+esc(String(it.price))+' '+esc(MARKS[it.unit]||'')+'</span>'
+          +'<span class="st">'+(isOff?'غير متوفر':'متوفر')+'</span>'
+          +'</button>';
+      });
+    });
+    $('list').innerHTML=h;
+    renderDelivery();
+    $('offCount').textContent=(off?off+' غير متوفر':'كل الأصناف متوفرة');
+    $('savedAt').textContent=updated?('آخر تحديث: '+new Date(updated).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})):'';
+  }
+  function esc(t){
+    return String(t).replace(/[&<>"]/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+
+  /* ---------- flow ---------- */
+  function enter(){
+    setMsg('listMsg','');
+    return loadMenu().then(loadState).then(function(){
+      renderList();show('stepList');
+    }).catch(function(err){
+      if(String(err.message)==='auth'){wipe(true);return;}
+      setMsg('listMsg','مش قادر أقرأ حالة التوفر. جرّب تحديث الصفحة.','bad');
+      show('stepList');
+    });
+  }
+  function wipe(silent){
+    localStorage.removeItem(K_TOKEN);
+    localStorage.removeItem(K_PW);
+    token='';pwHash='';sha=null;offSet={};sections=[];
+    $('list').innerHTML='';
+    show('stepCode');
+    if(!silent)setMsg('codeMsg','تم مسح الكود من الجهاز.','ok');
+  }
+  function boot(){
+    token=localStorage.getItem(K_TOKEN)||'';
+    pwHash=localStorage.getItem(K_PW)||'';
+    if(!token){show('stepCode');return;}
+    if(!pwHash){show('stepSet');return;}
+    show('stepPw');
+  }
+
+  /* code */
+  $('codeBtn').addEventListener('click',function(){
+    var t=$('codeIn').value.trim();
+    if(!t){setMsg('codeMsg','الصق الكود الأول.','bad');return;}
+    setMsg('codeMsg','بجرب الكود…');
+    $('codeBtn').disabled=true;
+    fetch(API+'/repos/'+OWNER+'/'+REPO,{headers:{'Authorization':'Bearer '+t,'Accept':'application/vnd.github+json'}})
+      .then(function(r){
+        if(r.status===401)throw new Error('bad');
+        if(!r.ok)throw new Error('http '+r.status);
+        return r.json();
+      })
+      .then(function(d){
+        var canWrite=d.permissions&&d.permissions.push;
+        if(!canWrite)throw new Error('nopush');
+        token=t;localStorage.setItem(K_TOKEN,t);
+        $('codeIn').value='';
+        setMsg('codeMsg','تم حفظ الكود.','ok');
+        if(!localStorage.getItem(K_PW)){show('stepSet');}
+        else{show('stepPw');}
+      })
+      .catch(function(err){
+        var m=String(err.message||'');
+        if(m==='bad')setMsg('codeMsg','الكود مش مقبول. اتأكد إنك نسخته كامل.','bad');
+        else if(m==='nopush')setMsg('codeMsg','الكود شغال بس مش عنده صلاحية تعديل على الريبو.','bad');
+        else setMsg('codeMsg','مش قادر أوصل لـ GitHub ('+m+'). جرّب تاني.','bad');
+      })
+      .then(function(){$('codeBtn').disabled=false;});
+  });
+
+  /* set password */
+  $('setBtn').addEventListener('click',function(){
+    var a=$('pwNew').value,b=$('pwNew2').value;
+    if(a.length<4){setMsg('setMsg','الباسورد 4 حروف على الأقل.','bad');return;}
+    if(a!==b){setMsg('setMsg','الباسوردين مش زي بعض.','bad');return;}
+    sha256hex(a).then(function(h){
+      pwHash=h;localStorage.setItem(K_PW,h);
+      $('pwNew').value='';$('pwNew2').value='';
+      enter();
+    });
+  });
+
+  /* unlock */
+  function unlock(){
+    var v=$('pwIn').value;
+    if(!v){setMsg('pwMsg','اكتب الباسورد.','bad');return;}
+    sha256hex(v).then(function(h){
+      if(h!==pwHash){setMsg('pwMsg','الباسورد غلط.','bad');return;}
+      $('pwIn').value='';setMsg('pwMsg','');
+      enter();
+    });
+  }
+  $('unlockBtn').addEventListener('click',unlock);
+  $('pwIn').addEventListener('keydown',function(e){if(e.key==='Enter')unlock();});
+  $('forgotLink').addEventListener('click',function(e){
+    e.preventDefault();
+    if(confirm('تمسح الباسورد وتختار واحد جديد؟ الكود الطويل هيفضل محفوظ على الموبايل.')){
+      localStorage.removeItem(K_PW);pwHash='';show('stepSet');
+    }
+  });
+
+  /* list actions */
+  $('list').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.item'):null;
+    if(!b||saving)return;
+    var key=b.getAttribute('data-key'),was=!!offSet[key];
+    if(was)delete offSet[key];else offSet[key]=true;
+    paint(key);
+    saving=true;b.disabled=true;
+    setMsg('listMsg','بيحفظ…');
+    save().then(function(){
+      setMsg('listMsg','تم الحفظ ✓','ok');
+      var off=Object.keys(offSet).length;
+      $('offCount').textContent=(off?off+' غير متوفر':'كل الأصناف متوفرة');
+      $('savedAt').textContent='آخر تحديث: '+new Date(updated).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+    }).catch(function(err){
+      if(was)offSet[key]=true;else delete offSet[key];
+      paint(key);
+      var m=String(err.message||'');
+      if(m==='auth'){wipe(true);setMsg('codeMsg','الكود مرفوض. الصق كود جديد.','bad');}
+      else if(m==='conflict')setMsg('listMsg','في تعديل تاني حصل. اضغط تحديث وجرّب.','bad');
+      else setMsg('listMsg','مش قادر يحفظ. جرّب تاني.','bad');
+    }).then(function(){saving=false;b.disabled=false;});
+  });
+  /* delivery controls */
+  var dTimer=null;
+  function saveDelivery(okText){
+    setMsg('listMsg','بيحفظ…');
+    save().then(function(){
+      setMsg('listMsg',okText||'تم الحفظ ✓','ok');
+      $('savedAt').textContent='آخر تحديث: '+new Date(updated).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+    }).catch(function(err){
+      var m=String(err.message||'');
+      if(m==='auth'){wipe(true);setMsg('codeMsg','الكود مرفوض. الصق كود جديد.','bad');}
+      else if(m==='conflict')setMsg('listMsg','في تعديل تاني حصل. اضغط تحديث وجرّب.','bad');
+      else setMsg('listMsg','مش قادر يحفظ. جرّب تاني.','bad');
+    });
+  }
+  $('masterSw').addEventListener('click',function(){
+    delivery.on=!delivery.on;
+    renderDelivery();
+    saveDelivery(delivery.on?'الدليفري شغال ✓':'الدليفري مقفول ✓');
+  });
+  $('days').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.daySw'):null;
+    if(!b)return;
+    var row=b.closest('.drow'),i=row.getAttribute('data-d'),r=delivery.days[i]||DEF;
+    r.open=!r.open;
+    delivery.days[i]=r;
+    renderDelivery();
+    saveDelivery(r.open?'اليوم ده متاح ✓':'اليوم ده مقفول ✓');
+  });
+  $('days').addEventListener('change',function(e){
+    var inp=e.target;
+    if(!inp.classList||!inp.classList.contains('dt'))return;
+    var row=inp.closest('.drow'),i=row.getAttribute('data-d'),k=inp.getAttribute('data-k');
+    var r=delivery.days[i]||{open:true,from:DEF.from,to:DEF.to};
+    r[k]=inp.value||DEF[k];
+    delivery.days[i]=r;
+    clearTimeout(dTimer);
+    dTimer=setTimeout(function(){saveDelivery('تم حفظ المواعيد ✓');},350);
+  });
+  $('refreshBtn').addEventListener('click',function(){
+    setMsg('listMsg','بيحدّث…');
+    enter().then(function(){setMsg('listMsg','تم التحديث','ok');});
+  });
+  $('lockBtn').addEventListener('click',function(){show('stepPw');setMsg('pwMsg','');});
+  $('wipeBtn').addEventListener('click',function(){
+    if(confirm('تمسح الكود والباسورد من الموبايل؟ هتحتاج تلصق الكود تاني بعدين.'))wipe(false);
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>

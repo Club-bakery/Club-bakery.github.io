@@ -13,7 +13,7 @@
   var ITEMS={};
   DATA.sections.forEach(function(s){
     s.items.forEach(function(it,i){
-      ITEMS[s.id+':'+i]={name:it.n,price:Number(it.p),unit:it.u,section:s.name,options:it.o||null};
+      ITEMS[s.id+':'+i]={name:it.n,price:Number(it.p),unit:it.u,section:s.name,secId:s.id,options:it.o||null};
     });
   });
   var cart=[];
@@ -100,6 +100,7 @@
   function count(){var n=0;cart.forEach(function(l){n+=l.qty;});return n;}
   function addItem(k,o){
     if(!ITEMS[k])return;
+    if(isOff(k))return;
     var l=lineOf(k,o);
     if(l)l.qty++;else cart.push({k:k,o:o,qty:1});
     renderAll();
@@ -219,6 +220,7 @@
   optsBg.addEventListener('click',closeOpts);
 
   function openCart(){
+    loadAvail();
     renderCart();
     cartEl.classList.add('on');
     cartEl.setAttribute('aria-hidden','false');
@@ -264,6 +266,7 @@
           addrBlock.hidden=!delivery;
           setErr('fMode','');
           if(!delivery)clearAddrErr();
+          deliveryNote();
         }else{setErr('fBranch','');}
       });
     });
@@ -282,6 +285,7 @@
     else if(!/^(?:\+?20|0)?1[0-9]{9}$/.test(ph))bad('fPhone','رقم غير صحيح، مثال 01012345678');
     if(!d.branch)bad('fBranch','اختر الفرع');
     if(!d.mode)bad('fMode','اختر توصيل أو استلام');
+    if(d.mode==='\u062a\u0648\u0635\u064a\u0644'&&!openNow())bad('fMode','الدليفري مقفول دلوقتي، اختار استلام من الفرع');
     if(d.mode==='توصيل'){
       if(!d.area)bad('fArea','اكتب المنطقة أو الحي');
       if(!d.street)bad('fStreet','اكتب الشارع');
@@ -304,6 +308,10 @@
     L.push('الموبايل: '+d.phone);
     L.push('الفرع: فرع '+d.branch);
     L.push('طريقة الاستلام: '+d.mode);
+    var dc=dayCfg();
+    if(!dc.master)L.push('الدليفري: مقفول حالياً');
+    else if(!dc.open)L.push('الدليفري: مقفول النهاردة');
+    else L.push('الدليفري: '+(openNow()?'مفتوح':'مقفول دلوقتي')+' \u2014 النهاردة من '+fmtTime(dc.from)+' لـ '+fmtTime(dc.to));
     if(d.mode==='توصيل'){
       L.push('العنوان: '+d.area+' - '+d.street+' - عمارة '+d.bldg+' - شقة '+d.flat);
     }
@@ -312,7 +320,8 @@
   }
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    if(!cart.length)return;
+    for(var si=cart.length-1;si>=0;si--){if(isOff(cart[si].k))cart.splice(si,1);}
+    if(!cart.length){renderAll();return;}
     var d=collect(),v=validate(d);
     if(!v.ok){
       var box=form.querySelector('.fld[data-f="'+v.first+'"]');
@@ -323,6 +332,85 @@
     window.open(url,'_blank');
   });
   segInit('segBranch');segInit('segMode');
+
+  /* availability */
+  var AVAIL={};
+  function avKey(k){var it=ITEMS[k];return it?it.secId+'|'+it.name:'';}
+  function isOff(k){return AVAIL[avKey(k)]===true;}
+  function applyAvail(){
+    var dropped=false,i;
+    for(i=cart.length-1;i>=0;i--){if(isOff(cart[i].k)){cart.splice(i,1);dropped=true;}}
+    [].forEach.call(document.querySelectorAll('.it[data-k]'),function(li){
+      var k=li.getAttribute('data-k'),off=isOff(k);
+      li.classList.toggle('is-off',off);
+      li.setAttribute('aria-disabled',off?'true':'false');
+      var plus=li.querySelector('.qbtn.plus'),dec=li.querySelector('.qbtn.dec');
+      if(plus)plus.disabled=off;
+      if(dec)dec.disabled=off;
+    });
+    if(dropped)renderAll();
+    deliveryNote();
+  }
+  /* delivery hours */
+  var DELIVERY=null;
+  var DAY_DEF={open:true,from:'10:00',to:'22:00'};
+  function hm(t){var p=String(t||'').split(':');return {h:parseInt(p[0],10)||0,m:parseInt(p[1],10)||0};}
+  function fmtTime(t){
+    var x=hm(t),h=x.h%12;if(h===0)h=12;
+    return (x.m?(h+':'+('0'+x.m).slice(-2)):String(h))+(x.h<12?'ص':'م');
+  }
+  function dayCfg(){
+    var d=DELIVERY||{},days=d.days||{},row=days[String(new Date().getDay())]||DAY_DEF;
+    return {master:d.on!==false,open:row.open!==false,from:row.from||DAY_DEF.from,to:row.to||DAY_DEF.to};
+  }
+  function nowMins(){var n=new Date();return n.getHours()*60+n.getMinutes();}
+  function openNow(){
+    var c=dayCfg();
+    if(!c.master||!c.open)return false;
+    var f=hm(c.from),t=hm(c.to),a=f.h*60+f.m,b=t.h*60+t.m,x=nowMins();
+    if(b<=a)return x>=a||x<b;
+    return x>=a&&x<b;
+  }
+  function deliveryNote(){
+    var el=document.getElementById('dlvNote');
+    if(!el)return;
+    var c=dayCfg(),txt,shut;
+    if(!c.master){txt='الدليفري مقفول دلوقتي — اختار استلام من الفرع.';shut=true;}
+    else if(!c.open){txt='مفيش دليفري النهاردة — اختار استلام من الفرع.';shut=true;}
+    else if(!openNow()){txt='الدليفري النهاردة من '+fmtTime(c.from)+' لـ '+fmtTime(c.to)+' — مقفول دلوقتي، اختار استلام من الفرع.';shut=true;}
+    else {txt='الدليفري النهاردة من '+fmtTime(c.from)+' لـ '+fmtTime(c.to)+'.';shut=false;}
+    el.textContent=txt;
+    el.hidden=false;
+    el.classList.toggle('shut',shut);
+    var inp=document.querySelector('input[name="mode"][value="\u062a\u0648\u0635\u064a\u0644"]');
+    if(!inp)return;
+    var lab=inp.closest?inp.closest('label'):null;
+    inp.disabled=shut;
+    if(lab)lab.classList.toggle('dis',shut);
+    if(shut&&inp.checked){
+      var col=document.querySelector('input[name="mode"][value="\u0627\u0633\u062a\u0644\u0627\u0645 \u0645\u0646 \u0627\u0644\u0641\u0631\u0639"]');
+      if(col){col.checked=true;col.dispatchEvent(new Event('change',{bubbles:true}));}
+    }
+  }
+  function loadAvail(){
+    var urls=['https://raw.githubusercontent.com/Club-bakery/Club-bakery.github.io/main/data/availability.json?t='+Date.now(),
+              'data/availability.json?t='+Date.now()];
+    function tryNext(i){
+      if(i>=urls.length)return;
+      fetch(urls[i],{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+        if(!d||!d.off){tryNext(i+1);return;}
+        var m={};
+        (d.off||[]).forEach(function(k){m[k]=true;});
+        AVAIL=m;
+        if(d.delivery)DELIVERY=d.delivery;
+        applyAvail();
+        deliveryNote();
+      }).catch(function(){tryNext(i+1);});
+    }
+    tryNext(0);
+  }
+  loadAvail();
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)loadAvail();});
 
   document.addEventListener('keydown',function(e){
     if(e.key!=='Escape')return;

@@ -82,15 +82,17 @@ def row_html(sec, idx, item):
                '                <span class="qn off">0</span>\n'
                '                <button type="button" class="qbtn plus"'
                ' aria-label="أضف %s إلى السلة">+</button>') % (esc(item["name"]), esc(item["name"]))
+    av = "%s|%s" % (sec["id"], item["name"])
     return (
-        '            <li class="it" data-k="%s">\n'
-        '              <span class="nm">%s</span>'
+        '            <li class="it" data-k="%s" data-av="%s">\n'
+        '              <span class="nw"><span class="nm">%s</span>'
+        '<span class="sold">\u063a\u064a\u0631 \u0645\u062a\u0648\u0641\u0631</span></span>'
         '<span class="ld" aria-hidden="true"></span>'
         '<span class="pr">%s</span><span class="un">%s</span>\n'
         '              <span class="qty" data-q="0">\n'
         '                %s\n'
         '              </span>\n'
-        '            </li>' % (key, esc(item["name"]), price_of(item), mark, ctl)
+        '            </li>' % (key, esc(av), esc(item["name"]), price_of(item), mark, ctl)
     )
 
 
@@ -174,6 +176,7 @@ def checkout_fields():
         '          </div>\n'
         '          <span class="msg"></span>\n'
         '        </div>\n'
+        '        <p class="dlv" id="dlvNote" hidden></p>\n'
         '        <div class="addrbox" id="addrBlock" hidden>\n'
         + "\n".join([
             field("fArea", "المنطقة / الحي", "text", True),

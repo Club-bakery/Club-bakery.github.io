@@ -248,3 +248,19 @@
   font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
 }
 @media (prefers-reduced-motion:reduce){.opts-sheet{animation:none}}
+
+/* availability */
+.nw{flex:0 1 auto;min-width:0;display:flex;flex-direction:column}
+.sold{display:none;margin-top:1px;font-size:11px;font-weight:700;color:#a8322a;line-height:1.35}
+.it.is-off .nm{color:#9c8b76}
+.it.is-off .pr{color:#bcae99}
+.it.is-off .un{opacity:.4}
+.it.is-off .sold{display:block}
+.it.is-off .qbtn{opacity:.4;pointer-events:none}
+.it.is-off .cnt{opacity:.4}
+
+/* delivery window */
+.dlv{margin:-2px 0 12px;font-size:12px;font-weight:600;line-height:1.65;color:var(--gold-dk)}
+.dlv.shut{color:#a8322a}
+.seg label.dis{opacity:.42;pointer-events:none}
+.seg label.dis span{text-decoration:none}
