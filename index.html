@@ -62,26 +62,25 @@ body{
   position:absolute;top:0;right:0;height:34px;
   display:flex;align-items:center;
   width:max-content;
-  animation:tickerScroll 30s linear infinite;
+  animation:tickerScroll 44s linear infinite;
 }
 .ticker-item{
   display:block;white-space:nowrap;
-  padding-inline-start:2.5em;
+  padding-inline-start:2.6em;
   font-size:12px;font-weight:600;line-height:34px;
   color:#f7eddc;
 }
+.ticker-item::before{content:"\2022";margin-inline-end:.85em;color:#e8c887;opacity:.75}
 @keyframes tickerScroll{
   from{transform:translateX(0)}
   to{transform:translateX(50%)}
 }
 @media (prefers-reduced-motion:reduce){
   .ticker{height:auto;min-height:34px}
-  .ticker-track{position:static;width:auto;height:auto;animation:none;transform:none;justify-content:center}
-  .ticker-item{
-    white-space:normal;text-align:center;line-height:1.6;
-    padding:7px 16px;font-size:12px;
-  }
-  .ticker-item[aria-hidden="true"]{display:none}
+  .ticker-track{position:static;width:auto;height:auto;animation:none;transform:none;display:block}
+  .ticker-item{display:none}
+  .ticker-item:first-child{display:block;white-space:normal;text-align:center;line-height:1.6;padding:7px 16px}
+  .ticker-item:first-child::before{content:none}
 }
 .frame,.frame::after{position:fixed;pointer-events:none;border-radius:18px}
 .frame{inset:9px;top:43px;border:1.5px solid rgba(194,150,60,.55);z-index:3}
@@ -274,10 +273,27 @@ h1{
 </head>
 <body>
 
-<div class="ticker">
-  <div class="ticker-track">
-    <span class="ticker-item">كل يوم بنخبز علشان نكون جزء من يومك، ولمّة حلوة، وذكريات أحلى</span>
-    <span class="ticker-item" aria-hidden="true">كل يوم بنخبز علشان نكون جزء من يومك، ولمّة حلوة، وذكريات أحلى</span>
+<!-- two identical runs of the same line: the animation shifts exactly one run, so the loop has no seam -->
+<div class="ticker" role="note" aria-label="مخبوزات النادي الطعم اللي بيجمعنا">
+  <div class="ticker-track" aria-hidden="true">
+    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
+    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
+    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
+    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
+    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
+    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
+    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
+    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
+    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
+    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
+    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
+    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
+    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
+    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
+    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
+    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
+    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
+    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
   </div>
 </div>
 
