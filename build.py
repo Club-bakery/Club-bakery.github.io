@@ -7,6 +7,7 @@ and regenerates data/menu.md.
 """
 import html
 import json
+import math
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -26,6 +27,27 @@ def price_of(item):
 
 def unit_of(item):
     return item.get("unit", "قطعة")
+
+
+UNIT_MARK = {"قطعة": "/قطعة", "بوكس": "/بوكس", "كيلو": "/كجم"}
+
+
+def half_up(x):
+    return int(math.floor(x + 0.5))
+
+
+def options_for(item):
+    """Weight choices. Explicit item["options"] wins; otherwise derived from a kilo unit."""
+    if item.get("options"):
+        return item["options"]
+    if unit_of(item) != "كيلو":
+        return None
+    price = float(item["price"])
+    return [
+        {"l": "كيلو", "p": half_up(price)},
+        {"l": "نص كيلو", "p": half_up(price / 2)},
+        {"l": "ربع كيلو", "p": half_up(price / 4)},
+    ]
 
 
 def count_label(n):
@@ -48,17 +70,27 @@ def tile_html(sec, wide):
 
 def row_html(sec, idx, item):
     key = "%s:%d" % (sec["id"], idx)
+    opts = options_for(item)
+    mark = UNIT_MARK.get(unit_of(item), "")
+    if opts:
+        ctl = ('<span class="cnt" hidden>0</span>\n'
+               '                <button type="button" class="qbtn plus" data-opt="1"'
+               ' aria-label="أضف %s إلى السلة">+</button>')
+        ctl = ctl % esc(item["name"])
+    else:
+        ctl = ('<button type="button" class="qbtn dec off" aria-label="إنقاص %s">&minus;</button>\n'
+               '                <span class="qn off">0</span>\n'
+               '                <button type="button" class="qbtn plus"'
+               ' aria-label="أضف %s إلى السلة">+</button>') % (esc(item["name"]), esc(item["name"]))
     return (
         '            <li class="it" data-k="%s">\n'
         '              <span class="nm">%s</span>'
         '<span class="ld" aria-hidden="true"></span>'
-        '<span class="pr">%s</span>\n'
+        '<span class="pr">%s</span><span class="un">%s</span>\n'
         '              <span class="qty" data-q="0">\n'
-        '                <button type="button" class="qbtn dec off" aria-label="إنقاص %s">&minus;</button>\n'
-        '                <span class="qn off">0</span>\n'
-        '                <button type="button" class="qbtn plus" aria-label="أضف %s إلى السلة">+</button>\n'
+        '                %s\n'
         '              </span>\n'
-        '            </li>' % (key, esc(item["name"]), price_of(item), esc(item["name"]), esc(item["name"]))
+        '            </li>' % (key, esc(item["name"]), price_of(item), mark, ctl)
     )
 
 
@@ -94,12 +126,10 @@ def data_json(sections):
                 "id": s["id"],
                 "name": s["name"],
                 "items": [
-                    {
-                        "n": it["name"],
-                        "p": str(it["price"]),
-                        "u": unit_of(it),
-                        **({"o": it["options"]} if it.get("options") else {}),
-                    }
+                    dict(
+                        [("n", it["name"]), ("p", str(it["price"])), ("u", unit_of(it))]
+                        + ([("o", options_for(it))] if options_for(it) else [])
+                    )
                     for it in s["items"]
                 ],
             }
@@ -206,6 +236,15 @@ def cart_block(sections):
         '        <button type="submit" class="submit" id="submitBtn">إرسال الطلب على واتساب</button>\n'
         '      </form>\n'
         '    </div>\n'
+        '  </div>\n'
+        '</div>\n'
+        '\n'
+        '<div class="opts" id="opts" aria-hidden="true">\n'
+        '  <div class="opts-bg" id="optsBg"></div>\n'
+        '  <div class="opts-sheet" role="dialog" aria-modal="true" aria-labelledby="optsTitle" tabindex="-1" id="optsSheet">\n'
+        '    <h3 class="opts-title" id="optsTitle"></h3>\n'
+        '    <div id="optsList"></div>\n'
+        '    <button type="button" class="opts-cancel" id="optsCancel">إلغاء</button>\n'
         '  </div>\n'
         '</div>\n'
         '\n'

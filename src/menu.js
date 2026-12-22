@@ -20,7 +20,7 @@
 
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function syncLock(){
-    var any=document.querySelector('.panel.on')||lb.classList.contains('on');
+    var any=document.querySelector('.panel.on, .opts.on')||lb.classList.contains('on');
     document.body.style.overflow=any?'hidden':'';
   }
   function qtyOf(k){for(var i=0;i<cart.length;i++){if(cart[i].k===k)return cart[i].qty;}return 0;}
@@ -80,28 +80,50 @@
   pBg.addEventListener('click',closePanel);
 
   /* cart */
-  function addItem(k){
+  function lineOf(k,o){
+    for(var i=0;i<cart.length;i++){if(cart[i].k===k&&cart[i].o===o)return cart[i];}
+    return null;
+  }
+  function qtyOf(k,o){var l=lineOf(k,o);return l?l.qty:0;}
+  function qtyAll(k){var n=0;cart.forEach(function(l){if(l.k===k)n+=l.qty;});return n;}
+  function optPrice(it,o){
+    if(o>=0&&it.options)return Number(it.options[o].p);
+    return it.price;
+  }
+  function linePrice(l){return optPrice(ITEMS[l.k],l.o)*l.qty;}
+  function lineLabel(l){
+    var it=ITEMS[l.k];
+    if(l.o>=0&&it.options)return it.name+' \u2014 '+it.options[l.o].l;
+    return it.name;
+  }
+  function total(){var t=0;cart.forEach(function(l){t+=linePrice(l);});return t;}
+  function count(){var n=0;cart.forEach(function(l){n+=l.qty;});return n;}
+  function addItem(k,o){
     if(!ITEMS[k])return;
-    for(var i=0;i<cart.length;i++){if(cart[i].k===k){cart[i].qty++;renderAll();return;}}
-    cart.push({k:k,qty:1});
+    var l=lineOf(k,o);
+    if(l)l.qty++;else cart.push({k:k,o:o,qty:1});
     renderAll();
   }
-  function setQty(k,q){
-    for(var i=0;i<cart.length;i++){
-      if(cart[i].k===k){
-        if(q<=0)cart.splice(i,1);else cart[i].qty=q;
-        renderAll();return;
-      }
-    }
+  function setQty(k,o,q){
+    var l=lineOf(k,o);
+    if(!l)return;
+    if(q<=0)cart.splice(cart.indexOf(l),1);else l.qty=q;
+    renderAll();
   }
   function renderRow(k){
     var li=document.querySelector('.it[data-k="'+k+'"]');
     if(!li)return;
-    var q=qtyOf(k),box=li.querySelector('.qty'),
-        dec=li.querySelector('.qbtn.dec'),n=li.querySelector('.qn');
+    var it=ITEMS[k],cnt=li.querySelector('.cnt');
+    if(it.options){
+      var n=qtyAll(k);
+      if(cnt){cnt.textContent=n;cnt.hidden=(n===0);}
+      return;
+    }
+    var q=qtyOf(k,-1),box=li.querySelector('.qty'),
+        dec=li.querySelector('.qbtn.dec'),qn=li.querySelector('.qn');
     box.setAttribute('data-q',q);
-    n.textContent=q;
-    n.classList.toggle('off',q===0);
+    qn.textContent=q;
+    qn.classList.toggle('off',q===0);
     dec.classList.toggle('off',q===0);
   }
   function renderCart(){
@@ -110,16 +132,15 @@
     }else{
       var h='';
       cart.forEach(function(l){
-        var it=ITEMS[l.k];
-        h+='<div class="cart-line" data-k="'+l.k+'">'
-          +'<span class="ln">'+esc(it.name)+'</span>'
+        h+='<div class="cart-line" data-k="'+l.k+'" data-o="'+l.o+'">'
+          +'<span class="ln">'+esc(lineLabel(l))+'</span>'
           +'<span class="qty">'
           +'<button type="button" class="qbtn dec" aria-label="إنقاص">\u2212</button>'
           +'<span class="qn">'+l.qty+'</span>'
           +'<button type="button" class="qbtn plus" aria-label="زيادة">+</button>'
           +'</span>'
-          +'<span class="lp">'+(it.price*l.qty)+'</span>'
-          +'<button type="button" class="rm" aria-label="حذف '+esc(it.name)+'">\u00d7</button>'
+          +'<span class="lp">'+linePrice(l)+'</span>'
+          +'<button type="button" class="rm" aria-label="حذف">\u00d7</button>'
           +'</div>';
       });
       linesEl.innerHTML=h;
@@ -135,23 +156,67 @@
     fabT.textContent=n?total():'';
   }
   function renderAll(){
-    cart.forEach(function(l){renderRow(l.k);});
     [].forEach.call(document.querySelectorAll('.it[data-k]'),function(li){
-      if(!qtyOf(li.getAttribute('data-k')))renderRow(li.getAttribute('data-k'));
+      renderRow(li.getAttribute('data-k'));
     });
     renderCart();renderFab();
   }
   document.addEventListener('click',function(e){
     var rm=e.target.closest?e.target.closest('.rm'):null;
-    if(rm){setQty(rm.parentNode.getAttribute('data-k'),0);return;}
+    if(rm){
+      var hr=rm.closest('[data-k]');
+      setQty(hr.getAttribute('data-k'),Number(hr.getAttribute('data-o')),0);
+      return;
+    }
     var b=e.target.closest?e.target.closest('.qbtn'):null;
     if(!b)return;
     var host=b.closest('[data-k]');
     if(!host)return;
-    var k=host.getAttribute('data-k');
-    if(b.classList.contains('plus'))addItem(k);
-    else setQty(k,qtyOf(k)-1);
+    var k=host.getAttribute('data-k'),oa=host.getAttribute('data-o'),
+        o=(oa===null?-1:Number(oa));
+    if(b.classList.contains('plus')){
+      if(oa===null&&ITEMS[k]&&ITEMS[k].options){openOpts(k);return;}
+      addItem(k,o);
+    }else{
+      setQty(k,o,qtyOf(k,o)-1);
+    }
   });
+
+  /* weight chooser */
+  var optsEl=document.getElementById('opts'),optsTitle=document.getElementById('optsTitle'),
+      optsList=document.getElementById('optsList'),optsSheet=document.getElementById('optsSheet'),
+      optsCancel=document.getElementById('optsCancel'),optsBg=document.getElementById('optsBg'),
+      optsFor=null;
+  function openOpts(k){
+    var it=ITEMS[k];
+    if(!it||!it.options)return;
+    optsFor=k;
+    optsTitle.textContent=it.name;
+    optsList.innerHTML=it.options.map(function(o,i){
+      return '<button type="button" class="opt-row" data-i="'+i+'"><span>'+esc(o.l)+'</span><b>'+o.p+'</b></button>';
+    }).join('');
+    optsEl.classList.add('on');
+    optsEl.setAttribute('aria-hidden','false');
+    syncLock();
+    optsSheet.focus({preventScroll:true});
+  }
+  function closeOpts(){
+    if(!optsEl.classList.contains('on'))return;
+    optsEl.classList.remove('on');
+    optsEl.setAttribute('aria-hidden','true');
+    optsFor=null;
+    syncLock();
+  }
+  optsList.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.opt-row'):null;
+    if(!b||!optsFor)return;
+    var k=optsFor;
+    addItem(k,Number(b.getAttribute('data-i')));
+    closeOpts();
+    renderRow(k);
+  });
+  optsCancel.addEventListener('click',closeOpts);
+  optsBg.addEventListener('click',closeOpts);
 
   function openCart(){
     renderCart();
@@ -230,8 +295,7 @@
     L.push('طلب جديد من منيو مخبوزات النادي');
     L.push('');
     cart.forEach(function(l){
-      var it=ITEMS[l.k];
-      L.push('\u2022 '+it.name+' \u00d7 '+l.qty+' = '+(it.price*l.qty));
+      L.push('\u2022 '+lineLabel(l)+' \u00d7 '+l.qty+' = '+linePrice(l));
     });
     L.push('');
     L.push('الإجمالي: '+total());
@@ -264,6 +328,7 @@
     if(e.key!=='Escape')return;
     if(lb.classList.contains('on')){closeLb();return;}
     if(cartEl.classList.contains('on')){closeCart();return;}
+    if(optsEl.classList.contains('on')){closeOpts();return;}
     closePanel();
   });
 })();
