@@ -306,9 +306,12 @@ def main():
     lines.append("")
     total = 0
     for sec in sections:
-        lines.append("## %s" % sec["name"])
+        lines.append("## %s" % sec.get("print_name", sec["name"]))
         lines.append("")
         lines.append("_(صفحة %d)_" % sec["page"])
+        if sec.get("print_name"):
+            lines.append("")
+            lines.append("> على الموقع يظهر اسم هذا القسم: %s" % sec["name"])
         lines.append("")
         for name, price in sec["items"]:
             lines.append("- %s — %s" % (name, price))
