@@ -73,18 +73,27 @@ PHOTO_EXTS = (".jpg", ".jpeg", ".png", ".webp")
 PHOTO_DIR = "img/items"
 
 
-def photo_path(sec_id, idx):
-    """Photo for the item at position idx+1 in its section: img/items/<section>-<n>.jpg"""
-    stem = "%s-%d" % (sec_id, idx + 1)
-    for ext in PHOTO_EXTS:
-        rel = "%s/%s%s" % (PHOTO_DIR, stem, ext)
-        if os.path.exists(rel):
-            return rel
+def photo_path(sec_id, idx, item=None):
+    """Photo file for an item.
+
+    An item may name a shared photo with "photo": "<name>" in menu.json, so several
+    items can point at one file (img/items/<name>.jpg) without duplicating bytes.
+    Otherwise the item falls back to its own slot: img/items/<section>-<n>.jpg.
+    """
+    stems = []
+    if item and (item.get("photo") or "").strip():
+        stems.append(item["photo"].strip())
+    stems.append("%s-%d" % (sec_id, idx + 1))
+    for stem in stems:
+        for ext in PHOTO_EXTS:
+            rel = "%s/%s%s" % (PHOTO_DIR, stem, ext)
+            if os.path.exists(rel):
+                return rel
     return None
 
 
 def photo_html(sec_id, idx, item):
-    rel = photo_path(sec_id, idx)
+    rel = photo_path(sec_id, idx, item)
     if rel:
         return ('<span class="ph"><img src="%s" alt="%s" loading="lazy" decoding="async"'
                 ' width="144" height="144"></span>' % (rel, esc(item["name"])))
