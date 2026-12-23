@@ -473,6 +473,7 @@
 .dacc{
   margin:0 0 8px;border:1px solid rgba(194,150,60,.34);border-radius:12px;
   background:rgba(255,250,240,.62);overflow:hidden;
+  flex:0 0 auto;
 }
 .dacc summary{
   display:flex;align-items:center;gap:8px;min-height:46px;padding:9px 12px;
