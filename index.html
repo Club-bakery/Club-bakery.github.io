@@ -311,6 +311,12 @@ h1{
   font-size:11.5px;font-weight:600;color:var(--gold-dk);opacity:.8;
 }
 .tile-wide{grid-column:1 / -1;min-height:112px}
+.tile-hot{
+  background:linear-gradient(180deg,rgba(232,200,135,.32),rgba(255,250,240,.85));
+  border-color:rgba(194,150,60,.75);
+}
+.tile-hot .tile-nm{font-size:17px}
+.tile-hot .tile-ct{color:var(--gold-dk);opacity:1}
 .items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
 .it{
   display:flex;align-items:stretch;gap:10px;
@@ -902,6 +908,10 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
     <h2 class="sec"><span>المنيو</span></h2>
     <p class="menu-hint">اضغط على قسم، ثم على + لإضافة ما تريد إلى السلة</p>
     <div class="tiles">
+      <button type="button" class="tile tile-wide tile-hot" data-target="p-featured" aria-haspopup="dialog">
+        <span class="tile-nm">الأكثر مبيعاً 🔥</span>
+        <span class="tile-ct">7 أصناف</span>
+      </button>
       <button type="button" class="tile" data-target="p-pate-fater" aria-haspopup="dialog">
         <span class="tile-nm">الباتيه - الفطير</span>
         <span class="tile-ct">10 أصناف</span>
@@ -1041,6 +1051,38 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
       <h3 class="panel-title" id="panelTitle"></h3>
     </div>
     <div class="panel-body" id="panelBody">
+    <div class="panel-sec" id="p-featured" hidden>
+      <ul class="items">
+            <li class="it" data-k="boxes:0" data-av="boxes|ميكس حادق 1 كجم">
+              <span class="ph ph-empty" aria-hidden="true"></span>
+              <span class="body"><span class="nw"><span class="nm">ميكس حادق 1 كجم</span><span class="sold">غير متوفر</span></span><span class="row2"><span class="prg"><span class="pr">220</span><span class="cur">ج.م</span><span class="un">/بوكس</span></span><span class="addw"><span class="cnt" hidden>0</span><button type="button" class="addbtn" aria-label="أضف ميكس حادق 1 كجم إلى السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>أضف للسلة</span></button></span></span></span>
+            </li>
+            <li class="it" data-k="boxes:1" data-av="boxes|ميكس حلو 1 كجم">
+              <span class="ph ph-empty" aria-hidden="true"></span>
+              <span class="body"><span class="nw"><span class="nm">ميكس حلو 1 كجم</span><span class="sold">غير متوفر</span></span><span class="row2"><span class="prg"><span class="pr">220</span><span class="cur">ج.م</span><span class="un">/بوكس</span></span><span class="addw"><span class="cnt" hidden>0</span><button type="button" class="addbtn" aria-label="أضف ميكس حلو 1 كجم إلى السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>أضف للسلة</span></button></span></span></span>
+            </li>
+            <li class="it" data-k="boxes:2" data-av="boxes|ميكس حلو وحادق 1,5 كجم">
+              <span class="ph ph-empty" aria-hidden="true"></span>
+              <span class="body"><span class="nw"><span class="nm">ميكس حلو وحادق 1,5 كجم</span><span class="sold">غير متوفر</span></span><span class="row2"><span class="prg"><span class="pr">330</span><span class="cur">ج.م</span><span class="un">/بوكس</span></span><span class="addw"><span class="cnt" hidden>0</span><button type="button" class="addbtn" aria-label="أضف ميكس حلو وحادق 1,5 كجم إلى السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>أضف للسلة</span></button></span></span></span>
+            </li>
+            <li class="it" data-k="pate-fater:8" data-av="pate-fater|فطيرة كبيرة">
+              <span class="ph"><img src="img/items/fatera-3.jpg" alt="فطيرة كبيرة" loading="lazy" decoding="async" width="144" height="144"></span>
+              <span class="body"><span class="nw"><span class="nm">فطيرة كبيرة</span><span class="sold">غير متوفر</span></span><span class="row2"><span class="prg"><span class="pr">60</span><span class="cur">ج.م</span><span class="un">/قطعة</span></span><span class="addw"><span class="cnt" hidden>0</span><button type="button" class="addbtn" aria-label="أضف فطيرة كبيرة إلى السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>أضف للسلة</span></button></span></span></span>
+            </li>
+            <li class="it" data-k="pate-fater:9" data-av="pate-fater|فطيرة كبيرة سمن بلدي">
+              <span class="ph"><img src="img/items/fatera-3.jpg" alt="فطيرة كبيرة سمن بلدي" loading="lazy" decoding="async" width="144" height="144"></span>
+              <span class="body"><span class="nw"><span class="nm">فطيرة كبيرة سمن بلدي</span><span class="sold">غير متوفر</span></span><span class="row2"><span class="prg"><span class="pr">140</span><span class="cur">ج.م</span><span class="un">/قطعة</span></span><span class="addw"><span class="cnt" hidden>0</span><button type="button" class="addbtn" aria-label="أضف فطيرة كبيرة سمن بلدي إلى السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>أضف للسلة</span></button></span></span></span>
+            </li>
+            <li class="it" data-k="pate-fater:0" data-av="pate-fater|باتيه (جبنة-رومي)">
+              <span class="ph"><img src="img/items/patie.jpg" alt="باتيه (جبنة-رومي)" loading="lazy" decoding="async" width="144" height="144"></span>
+              <span class="body"><span class="nw"><span class="nm">باتيه (جبنة-رومي)</span><span class="sold">غير متوفر</span></span><span class="row2"><span class="prg"><span class="pr">20</span><span class="cur">ج.م</span><span class="un">/قطعة</span></span><span class="addw"><span class="cnt" hidden>0</span><button type="button" class="addbtn" aria-label="أضف باتيه (جبنة-رومي) إلى السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>أضف للسلة</span></button></span></span></span>
+            </li>
+            <li class="it" data-k="pate-fater:3" data-av="pate-fater|رول مكس (جبن وبسطرمة)">
+              <span class="ph"><img src="img/items/roll.jpg" alt="رول مكس (جبن وبسطرمة)" loading="lazy" decoding="async" width="144" height="144"></span>
+              <span class="body"><span class="nw"><span class="nm">رول مكس (جبن وبسطرمة)</span><span class="sold">غير متوفر</span></span><span class="row2"><span class="prg"><span class="pr">40</span><span class="cur">ج.م</span><span class="un">/قطعة</span></span><span class="addw"><span class="cnt" hidden>0</span><button type="button" class="addbtn" aria-label="أضف رول مكس (جبن وبسطرمة) إلى السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>أضف للسلة</span></button></span></span></span>
+            </li>
+      </ul>
+    </div>
     <div class="panel-sec" id="p-pate-fater" hidden>
       <ul class="items">
             <li class="it" data-k="pate-fater:0" data-av="pate-fater|باتيه (جبنة-رومي)">
@@ -1792,16 +1834,15 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
     renderAll();
   }
   function renderRow(k){
-    var li=document.querySelector('.it[data-k="'+k+'"]');
-    if(!li)return;
-    var it=ITEMS[k],cnt=li.querySelector('.cnt');
-    if(it.options){
-      var n=qtyAll(k);
+    /* one item can be shown in more than one place (its own section and الأكثر مبيعاً),
+       so every row carrying this key gets the same count */
+    var nodes=document.querySelectorAll('.it[data-k="'+k+'"]');
+    if(!nodes.length)return;
+    var n=qtyAll(k);
+    [].forEach.call(nodes,function(li){
+      var cnt=li.querySelector('.cnt');
       if(cnt){cnt.textContent=n;cnt.hidden=(n===0);}
-      return;
-    }
-    var q=qtyAll(k);
-    if(cnt){cnt.textContent=q;cnt.hidden=(q===0);}
+    });
   }
   function renderCart(){
     if(!cart.length){

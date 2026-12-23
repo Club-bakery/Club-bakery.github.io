@@ -139,16 +139,15 @@
     renderAll();
   }
   function renderRow(k){
-    var li=document.querySelector('.it[data-k="'+k+'"]');
-    if(!li)return;
-    var it=ITEMS[k],cnt=li.querySelector('.cnt');
-    if(it.options){
-      var n=qtyAll(k);
+    /* one item can be shown in more than one place (its own section and الأكثر مبيعاً),
+       so every row carrying this key gets the same count */
+    var nodes=document.querySelectorAll('.it[data-k="'+k+'"]');
+    if(!nodes.length)return;
+    var n=qtyAll(k);
+    [].forEach.call(nodes,function(li){
+      var cnt=li.querySelector('.cnt');
       if(cnt){cnt.textContent=n;cnt.hidden=(n===0);}
-      return;
-    }
-    var q=qtyAll(k);
-    if(cnt){cnt.textContent=q;cnt.hidden=(q===0);}
+    });
   }
   function renderCart(){
     if(!cart.length){

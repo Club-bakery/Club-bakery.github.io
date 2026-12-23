@@ -136,9 +136,11 @@ def panel_html(sec):
     )
 
 
-def menu_block(sections):
+def menu_block(sections, featured=None):
     last = len(sections) - 1
     tiles = "\n".join(tile_html(s, i == last) for i, s in enumerate(sections))
+    if featured:
+        tiles = featured_tile_html(featured) + "\n" + tiles
     return (
         '<!-- menu:start -->\n'
         '  <section class="menu" id="menu">\n'
@@ -152,6 +154,46 @@ def menu_block(sections):
     )
 
 
+
+
+def featured_of(data):
+    """The curated best-sellers view.
+
+    data/menu.json carries {"featured": {"id", "name", "keys": ["<section>|<item name>", ...]}}.
+    Each key resolves to the real item in its own section, so the row keeps that item's
+    price, photo, unit and cart key. Nothing is copied; adding or dropping a key is one line.
+    """
+    f = data.get("featured")
+    if not f:
+        return None
+    index = {}
+    for sec in data["sections"]:
+        for i, it in enumerate(sec["items"]):
+            index["%s|%s" % (sec["id"], it["name"])] = (sec, i, it)
+    rows = []
+    for key in f.get("keys", []):
+        if key not in index:
+            raise SystemExit("featured key not found in menu.json: %s" % key)
+        rows.append(index[key])
+    return {"id": f.get("id", "featured"), "name": f["name"], "rows": rows}
+
+
+def featured_panel_html(f):
+    rows = "\n".join(row_html(sec, idx, it) for sec, idx, it in f["rows"])
+    return (
+        '    <div class="panel-sec" id="p-%s" hidden>\n'
+        '      <ul class="items">\n%s\n      </ul>\n'
+        '    </div>' % (f["id"], rows)
+    )
+
+
+def featured_tile_html(f):
+    return (
+        '      <button type="button" class="tile tile-wide tile-hot" data-target="p-%s" aria-haspopup="dialog">\n'
+        '        <span class="tile-nm">%s</span>\n'
+        '        <span class="tile-ct">%s</span>\n'
+        '      </button>' % (f["id"], esc(f["name"]), count_label(len(f["rows"])))
+    )
 
 def data_json(sections):
     payload = {
@@ -254,8 +296,10 @@ def checkout_fields():
     ])
 
 
-def cart_block(sections):
+def cart_block(sections, featured=None):
     panels = "\n".join(panel_html(s) for s in sections)
+    if featured:
+        panels = featured_panel_html(featured) + "\n" + panels
     return (
         '<!-- panel:start -->\n'
         '<div class="panel" id="panel" aria-hidden="true">\n'
@@ -360,14 +404,15 @@ def write_md(sections):
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     sections = data["sections"]
+    featured = featured_of(data)
 
     css = "/* menu:start */\n" + CSS_SRC.read_text(encoding="utf-8").strip() + "\n/* menu:end */"
     js = "<script>\n" + JS_SRC.read_text(encoding="utf-8").strip() + "\n</script>"
 
     doc = INDEX.read_text(encoding="utf-8")
     doc = replace_between(doc, "/* menu:start */", "/* menu:end */", css)
-    doc = replace_between(doc, "<!-- menu:start -->", "<!-- menu:end -->", menu_block(sections))
-    doc = replace_between(doc, "<!-- panel:start -->", "<!-- panel:end -->", cart_block(sections))
+    doc = replace_between(doc, "<!-- menu:start -->", "<!-- menu:end -->", menu_block(sections, featured))
+    doc = replace_between(doc, "<!-- panel:start -->", "<!-- panel:end -->", cart_block(sections, featured))
     doc = replace_between(doc, "<script>", "</script>", js)
     INDEX.write_text(doc, encoding="utf-8")
 
