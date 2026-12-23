@@ -622,6 +622,33 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
 .cart-foot .primary:active{background:#2c1a0d}
 .cart-foot .primary:disabled{opacity:.42}
 .cart-body{padding-bottom:8px}
+
+/* optional location pin */
+.locwrap{margin:2px 0 4px}
+.locbtn{
+  display:inline-flex;align-items:center;gap:7px;
+  min-height:44px;padding:0 14px;border-radius:11px;
+  border:1px dashed rgba(194,150,60,.7);background:rgba(194,150,60,.08);
+  color:var(--brown);font:inherit;font-size:13px;font-weight:700;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.locbtn svg{width:16px;height:16px;display:block;color:var(--gold-dk)}
+.locbtn em{font-style:normal;font-size:11px;font-weight:600;color:var(--gold-dk)}
+.locbtn:active{background:rgba(194,150,60,.18)}
+.locbox{
+  border:1px solid rgba(194,150,60,.45);border-radius:12px;overflow:hidden;background:#fffdf7;
+}
+.locmap{height:120px;background:rgba(194,150,60,.12)}
+.locmap iframe{width:100%;height:120px;border:0;display:block}
+.locinfo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;font-size:12px;color:var(--brown)}
+.locinfo b{font-size:12.5px}
+.locinfo span{direction:ltr;font-size:11px;color:var(--gold-dk);font-variant-numeric:tabular-nums}
+.locrm{
+  width:100%;min-height:40px;border:none;border-top:1px solid rgba(194,150,60,.25);
+  background:transparent;color:#a8322a;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+}
+.locnote{margin:7px 2px 0;font-size:11.5px;line-height:1.6;color:var(--gold-dk)}
+.locnote.bad{color:#a8322a}
 /* menu:end */
 </style>
 </head>
@@ -1335,6 +1362,21 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
           <input id="fFlat" name="fFlat" type="text" >
           <span class="msg"></span>
         </div>
+          <div class="locwrap">
+            <button type="button" class="locbtn" id="locBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              <span>حدد موقعك</span><em>(اختياري)</em>
+            </button>
+            <div class="locbox" id="locBox" hidden>
+              <div class="locmap"><iframe id="locMap" title="خريطة الموقع" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+              <div class="locinfo">
+                <b>تم تحديد موقعك</b>
+                <span id="locCoords"></span>
+              </div>
+              <button type="button" class="locrm" id="locRm">إزالة الموقع</button>
+            </div>
+            <p class="locnote" id="locNote" hidden></p>
+          </div>
         </div>
         <div class="fld" data-f="fNotes">
           <label for="fNotes">ملاحظات <span class="opt">(اختياري)</span></label>
@@ -1682,6 +1724,37 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
       if(!d.bldg)bad('fBldg','اكتب رقم العمارة أو الفيلا');
     }
     return {ok:ok,first:first};
+  }
+  /* optional location pin */
+  var loc=null;
+  var locBtn=document.getElementById('locBtn'),locBox=document.getElementById('locBox'),
+      locMap=document.getElementById('locMap'),locCoords=document.getElementById('locCoords'),
+      locNote=document.getElementById('locNote'),locRm=document.getElementById('locRm');
+  function locMsg(t,bad){if(!locNote)return;locNote.textContent=t;locNote.hidden=!t;locNote.classList.toggle('bad',!!bad);}
+  function renderLoc(){
+    if(!locBtn||!locBox)return;
+    if(!loc){locBox.hidden=true;locBtn.hidden=false;locCoords.textContent='';locMap.removeAttribute('src');return;}
+    locBox.hidden=false;locBtn.hidden=true;
+    locCoords.textContent=loc.lat.toFixed(6)+', '+loc.lng.toFixed(6);
+    var d=0.004;
+    locMap.src='https://www.openstreetmap.org/export/embed.html?bbox='+
+      (loc.lng-d)+'%2C'+(loc.lat-d)+'%2C'+(loc.lng+d)+'%2C'+(loc.lat+d)+
+      '&layer=mapnik&marker='+loc.lat+'%2C'+loc.lng;
+  }
+  if(locBtn){
+    locBtn.addEventListener('click',function(){
+      if(!navigator.geolocation){locMsg('\u0627\u0644\u0645\u062a\u0635\u0641\u062d \u0645\u0634 \u0628\u064a\u062f\u0639\u0645 \u062a\u062d\u062f\u064a\u062f \u0627\u0644\u0645\u0648\u0642\u0639\u060c \u0643\u0645\u0651\u0644 \u0639\u0627\u062f\u064a.',true);return;}
+      locMsg('\u0628\u0646\u062c\u064a\u0628 \u0645\u0648\u0642\u0639\u0643\u2026');
+      navigator.geolocation.getCurrentPosition(function(p){
+        loc={lat:p.coords.latitude,lng:p.coords.longitude};
+        locMsg('\u062a\u0645 \u062a\u062d\u062f\u064a\u062f \u0645\u0648\u0642\u0639\u0643. \u0627\u0644\u0641\u0631\u0639 \u0647\u064a\u0634\u0648\u0641\u0647 \u0645\u0639 \u0627\u0644\u0637\u0644\u0628.');
+        renderLoc();
+      },function(){
+        loc=null;renderLoc();
+        locMsg('\u0645\u0634 \u0642\u0627\u062f\u0631\u064a\u0646 \u0646\u062d\u062f\u062f \u0645\u0648\u0642\u0639\u0643\u060c \u0643\u0645\u0651\u0644 \u0639\u0627\u062f\u064a \u2014 \u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0644\u064a \u0643\u062a\u0628\u062a\u0647 \u0643\u0641\u0627\u064a\u0629.',true);
+      },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+    });
+    locRm.addEventListener('click',function(){loc=null;renderLoc();locMsg('\u062a\u0645 \u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0645\u0648\u0642\u0639.');});
   }
   function orderText(d){
     var L=[];

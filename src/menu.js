@@ -312,6 +312,37 @@
     }
     return {ok:ok,first:first};
   }
+  /* optional location pin */
+  var loc=null;
+  var locBtn=document.getElementById('locBtn'),locBox=document.getElementById('locBox'),
+      locMap=document.getElementById('locMap'),locCoords=document.getElementById('locCoords'),
+      locNote=document.getElementById('locNote'),locRm=document.getElementById('locRm');
+  function locMsg(t,bad){if(!locNote)return;locNote.textContent=t;locNote.hidden=!t;locNote.classList.toggle('bad',!!bad);}
+  function renderLoc(){
+    if(!locBtn||!locBox)return;
+    if(!loc){locBox.hidden=true;locBtn.hidden=false;locCoords.textContent='';locMap.removeAttribute('src');return;}
+    locBox.hidden=false;locBtn.hidden=true;
+    locCoords.textContent=loc.lat.toFixed(6)+', '+loc.lng.toFixed(6);
+    var d=0.004;
+    locMap.src='https://www.openstreetmap.org/export/embed.html?bbox='+
+      (loc.lng-d)+'%2C'+(loc.lat-d)+'%2C'+(loc.lng+d)+'%2C'+(loc.lat+d)+
+      '&layer=mapnik&marker='+loc.lat+'%2C'+loc.lng;
+  }
+  if(locBtn){
+    locBtn.addEventListener('click',function(){
+      if(!navigator.geolocation){locMsg('\u0627\u0644\u0645\u062a\u0635\u0641\u062d \u0645\u0634 \u0628\u064a\u062f\u0639\u0645 \u062a\u062d\u062f\u064a\u062f \u0627\u0644\u0645\u0648\u0642\u0639\u060c \u0643\u0645\u0651\u0644 \u0639\u0627\u062f\u064a.',true);return;}
+      locMsg('\u0628\u0646\u062c\u064a\u0628 \u0645\u0648\u0642\u0639\u0643\u2026');
+      navigator.geolocation.getCurrentPosition(function(p){
+        loc={lat:p.coords.latitude,lng:p.coords.longitude};
+        locMsg('\u062a\u0645 \u062a\u062d\u062f\u064a\u062f \u0645\u0648\u0642\u0639\u0643. \u0627\u0644\u0641\u0631\u0639 \u0647\u064a\u0634\u0648\u0641\u0647 \u0645\u0639 \u0627\u0644\u0637\u0644\u0628.');
+        renderLoc();
+      },function(){
+        loc=null;renderLoc();
+        locMsg('\u0645\u0634 \u0642\u0627\u062f\u0631\u064a\u0646 \u0646\u062d\u062f\u062f \u0645\u0648\u0642\u0639\u0643\u060c \u0643\u0645\u0651\u0644 \u0639\u0627\u062f\u064a \u2014 \u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0644\u064a \u0643\u062a\u0628\u062a\u0647 \u0643\u0641\u0627\u064a\u0629.',true);
+      },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+    });
+    locRm.addEventListener('click',function(){loc=null;renderLoc();locMsg('\u062a\u0645 \u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0645\u0648\u0642\u0639.');});
+  }
   function orderText(d){
     var L=[];
     L.push('طلب جديد من منيو مخبوزات النادي');
