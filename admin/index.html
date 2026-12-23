@@ -116,6 +116,12 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
   color:#3f7a44;font:inherit;font-size:12.5px;font-weight:700;
 }
 .sw.off{border-color:rgba(168,50,42,.4);background:rgba(168,50,42,.1);color:#a8322a}
+.fixedh{
+  font-size:12px;font-weight:700;color:var(--gold-dk);
+  background:rgba(194,150,60,.1);border-radius:9px;padding:8px 10px;margin:0 0 8px;text-align:center;
+}
+.brow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid rgba(194,150,60,.18)}
+.brow .bn{font-size:13px;font-weight:700}
 .drow{padding:9px 0;border-top:1px solid rgba(194,150,60,.18)}
 .dh{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .dh .dn{font-size:13px;font-weight:700}
@@ -186,12 +192,13 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
   <section id="stepList" hidden>
     <div class="card" id="dlvCard">
       <h2>مواعيد الدليفري</h2>
-      <p class="hint">لو الدليفري مقفول، الزبون يقدر يطلب استلام من الفرع بس.</p>
+      <p class="hint">المواعيد ثابتة لكل الفروع، واللي بيتحكم فيه هو فتح أو قفل الدليفري لكل فرع.</p>
       <div class="dlvm">
         <span class="lbl">الدليفري بشكل عام</span>
         <button type="button" class="sw" id="masterSw" aria-pressed="true">شغال</button>
       </div>
-      <div id="days"></div>
+      <div class="fixedh">المواعيد: من 12:15 م لـ 11:45 م</div>
+      <div id="branches"></div>
     </div>
 
     <div class="bar">
@@ -216,13 +223,12 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
       PATH='data/availability.json', API='https://api.github.com';
   var K_TOKEN='cb_av_token', K_PW='cb_av_pw';
   var token='', pwHash='', sha=null, offSet={}, sections=[], saving=false, updated='';
-  var DAYS_ORDER=[6,0,1,2,3,4,5];
-  var DAY_NAMES={6:'السبت',0:'الأحد',1:'الاثنين',2:'الثلاثاء',3:'الأربعاء',4:'الخميس',5:'الجمعة'};
-  var DEF={open:true,from:'10:00',to:'22:00'};
-  var delivery={on:true,days:{}};
+  var BRANCHES=['العبور','حلمية الزيتون'];
+  var HOURS={from:'12:15',to:'23:45'};
+  var delivery={on:true,hours:HOURS,branches:{}};
   function defaultDelivery(){
-    var d={on:true,days:{}};
-    for(var i=0;i<7;i++)d.days[String(i)]={open:DEF.open,from:DEF.from,to:DEF.to};
+    var d={on:true,hours:HOURS,branches:{}};
+    BRANCHES.forEach(function(b){d.branches[b]=true;});
     return d;
   }
   delivery=defaultDelivery();
@@ -277,14 +283,10 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
         (json.off||[]).forEach(function(k){offSet[k]=true;});
         updated=json.updated||'';
         var d=json.delivery;
-        if(d&&d.days){
-          delivery={on:d.on!==false,days:{}};
-          for(var i=0;i<7;i++){
-            var r=d.days[String(i)]||DEF;
-            delivery.days[String(i)]={open:r.open!==false,from:r.from||DEF.from,to:r.to||DEF.to};
-          }
-        }else{
-          delivery=defaultDelivery();
+        delivery=defaultDelivery();
+        if(d){
+          delivery.on=(d.on!==false);
+          if(d.branches)BRANCHES.forEach(function(b){delivery.branches[b]=(d.branches[b]!==false);});
         }
       });
   }
@@ -294,7 +296,8 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
       .then(function(d){sections=d.sections||[];});
   }
   function save(){
-    var payload={v:2,updated:new Date().toISOString(),off:Object.keys(offSet).sort(),delivery:delivery};
+    var payload={v:2,updated:new Date().toISOString(),off:Object.keys(offSet).sort(),
+      delivery:{on:delivery.on,hours:HOURS,branches:delivery.branches}};
     var body={message:'Availability: '+payload.off.length+' off',content:b64enc(JSON.stringify(payload)),branch:BRANCH};
     if(sha)body.sha=sha;
     return gh('/repos/'+OWNER+'/'+REPO+'/contents/'+PATH,{method:'PUT',body:JSON.stringify(body)})
@@ -326,19 +329,14 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
     m.classList.toggle('off',!delivery.on);
     m.setAttribute('aria-pressed',delivery.on?'true':'false');
     var h='';
-    DAYS_ORDER.forEach(function(i){
-      var r=delivery.days[String(i)]||DEF;
-      h+='<div class="drow'+(r.open?'':' closed')+'" data-d="'+i+'">'
-        +'<div class="dh"><span class="dn">'+DAY_NAMES[i]+'</span>'
-        +'<button type="button" class="sw daySw'+(r.open?'':' off')+'" aria-pressed="'+(r.open?'true':'false')+'">'+(r.open?'متاح':'مقفول')+'</button></div>'
-        +'<div class="dt2"><span class="tl">من</span>'
-        +'<input type="time" class="dt" data-k="from" value="'+esc(r.from)+'" aria-label="من">'
-        +'<span class="tl">إلى</span>'
-        +'<input type="time" class="dt" data-k="to" value="'+esc(r.to)+'" aria-label="إلى">'
-        +'</div>'
+    BRANCHES.forEach(function(b){
+      var open=delivery.branches[b]!==false;
+      h+='<div class="brow" data-b="'+esc(b)+'">'
+        +'<span class="bn">فرع '+esc(b)+'</span>'
+        +'<button type="button" class="sw brSw'+(open?'':' off')+'" aria-pressed="'+(open?'true':'false')+'">'+(open?'متاح':'مقفول')+'</button>'
         +'</div>';
     });
-    $('days').innerHTML=h;
+    $('branches').innerHTML=h;
   }
   function renderList(){
     var h='',off=0;
@@ -495,24 +493,13 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
     renderDelivery();
     saveDelivery(delivery.on?'الدليفري شغال ✓':'الدليفري مقفول ✓');
   });
-  $('days').addEventListener('click',function(e){
-    var b=e.target.closest?e.target.closest('.daySw'):null;
+  $('branches').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.brSw'):null;
     if(!b)return;
-    var row=b.closest('.drow'),i=row.getAttribute('data-d'),r=delivery.days[i]||DEF;
-    r.open=!r.open;
-    delivery.days[i]=r;
+    var row=b.closest('.brow'),name=row.getAttribute('data-b');
+    delivery.branches[name]=(delivery.branches[name]===false);
     renderDelivery();
-    saveDelivery(r.open?'اليوم ده متاح ✓':'اليوم ده مقفول ✓');
-  });
-  $('days').addEventListener('change',function(e){
-    var inp=e.target;
-    if(!inp.classList||!inp.classList.contains('dt'))return;
-    var row=inp.closest('.drow'),i=row.getAttribute('data-d'),k=inp.getAttribute('data-k');
-    var r=delivery.days[i]||{open:true,from:DEF.from,to:DEF.to};
-    r[k]=inp.value||DEF[k];
-    delivery.days[i]=r;
-    clearTimeout(dTimer);
-    dTimer=setTimeout(function(){saveDelivery('تم حفظ المواعيد ✓');},350);
+    saveDelivery('تم حفظ '+name+' ✓');
   });
   $('refreshBtn').addEventListener('click',function(){
     setMsg('listMsg','بيحدّث…');

@@ -287,7 +287,7 @@
           setErr('fMode','');
           if(!delivery)clearAddrErr();
           deliveryNote();
-        }else{setErr('fBranch','');}
+        }else{setErr('fBranch','');deliveryNote();}
       });
     });
   }
@@ -305,7 +305,7 @@
     else if(!/^(?:\+?20|0)?1[0-9]{9}$/.test(ph))bad('fPhone','رقم غير صحيح، مثال 01012345678');
     if(!d.branch)bad('fBranch','اختر الفرع');
     if(!d.mode)bad('fMode','اختر توصيل أو استلام');
-    if(d.mode==='\u062a\u0648\u0635\u064a\u0644'&&!openNow())bad('fMode','الدليفري مقفول دلوقتي، اختار استلام من الفرع');
+    if(d.mode==='\u062a\u0648\u0635\u064a\u0644'&&!branchOpen(d.branch))bad('fMode','الدليفري مقفول دلوقتي، اختار استلام من الفرع');
     if(d.mode==='توصيل'){
       if(!d.area)bad('fArea','اكتب الحي أو الشارع أو الكمبوند');
       if(!d.bldg)bad('fBldg','اكتب رقم العمارة أو الفيلا');
@@ -326,10 +326,11 @@
     L.push('الموبايل: '+d.phone);
     L.push('الفرع: فرع '+d.branch);
     L.push('طريقة الاستلام: '+d.mode);
-    var dc=dayCfg();
+    var dc=dlvCfg();
+    var win='من '+fmtTime(dc.from)+' لـ '+fmtTime(dc.to);
     if(!dc.master)L.push('الدليفري: مقفول حالياً');
-    else if(!dc.open)L.push('الدليفري: مقفول النهاردة');
-    else L.push('الدليفري: '+(openNow()?'مفتوح':'مقفول دلوقتي')+' \u2014 النهاردة من '+fmtTime(dc.from)+' لـ '+fmtTime(dc.to));
+    else if(dc.branches[d.branch]===false)L.push('الدليفري في فرع '+d.branch+': مقفول');
+    else L.push('الدليفري في فرع '+d.branch+': '+(inHours(dc)?'مفتوح':'مقفول دلوقتي')+' — '+win);
     if(d.mode==='توصيل'){
       L.push('العنوان:');
       L.push('الحي / الشارع / الكمبوند: '+(d.area||'-'));
@@ -382,44 +383,54 @@
     if(dropped)renderAll();
     deliveryNote();
   }
-  /* delivery hours */
+  /* delivery: fixed hours, per branch */
   var DELIVERY=null;
-  var DAY_DEF={open:true,from:'10:00',to:'22:00'};
+  var DLV_HOURS={from:'12:15',to:'23:45'};
   function hm(t){var p=String(t||'').split(':');return {h:parseInt(p[0],10)||0,m:parseInt(p[1],10)||0};}
   function fmtTime(t){
     var x=hm(t),h=x.h%12;if(h===0)h=12;
     return (x.m?(h+':'+('0'+x.m).slice(-2)):String(h))+(x.h<12?'ص':'م');
   }
-  function dayCfg(){
-    var d=DELIVERY||{},days=d.days||{},row=days[String(new Date().getDay())]||DAY_DEF;
-    return {master:d.on!==false,open:row.open!==false,from:row.from||DAY_DEF.from,to:row.to||DAY_DEF.to};
+  function dlvCfg(){
+    var d=DELIVERY||{},h=d.hours||{};
+    return {master:d.on!==false,from:h.from||DLV_HOURS.from,to:h.to||DLV_HOURS.to,branches:d.branches||{}};
   }
   function nowMins(){var n=new Date();return n.getHours()*60+n.getMinutes();}
-  function openNow(){
-    var c=dayCfg();
-    if(!c.master||!c.open)return false;
+  function inHours(c){
     var f=hm(c.from),t=hm(c.to),a=f.h*60+f.m,b=t.h*60+t.m,x=nowMins();
     if(b<=a)return x>=a||x<b;
     return x>=a&&x<b;
   }
+  function branchOpen(branch){
+    var c=dlvCfg();
+    if(!c.master||!branch)return false;
+    if(c.branches[branch]===false)return false;
+    return inHours(c);
+  }
+  function selectedBranch(){
+    var el=document.querySelector('input[name="branch"]:checked');
+    return el?el.value:'';
+  }
   function deliveryNote(){
     var el=document.getElementById('dlvNote');
     if(!el)return;
-    var c=dayCfg(),txt,shut;
+    var c=dlvCfg(),branch=selectedBranch(),txt,shut;
+    var win='من '+fmtTime(c.from)+' لـ '+fmtTime(c.to);
     if(!c.master){txt='الدليفري مقفول دلوقتي — اختار استلام من الفرع.';shut=true;}
-    else if(!c.open){txt='مفيش دليفري النهاردة — اختار استلام من الفرع.';shut=true;}
-    else if(!openNow()){txt='الدليفري النهاردة من '+fmtTime(c.from)+' لـ '+fmtTime(c.to)+' — مقفول دلوقتي، اختار استلام من الفرع.';shut=true;}
-    else {txt='الدليفري النهاردة من '+fmtTime(c.from)+' لـ '+fmtTime(c.to)+'.';shut=false;}
+    else if(!branch){txt='اختار الفرع الأول عشان تعرف الدليفري متاح ولا لأ.';shut=true;}
+    else if(c.branches[branch]===false){txt='الدليفري مقفول في فرع '+branch+' دلوقتي — اختار استلام من الفرع.';shut=true;}
+    else if(!inHours(c)){txt='الدليفري '+win+' — مقفول دلوقتي، اختار استلام من الفرع.';shut=true;}
+    else {txt='الدليفري في فرع '+branch+' '+win+'.';shut=false;}
     el.textContent=txt;
     el.hidden=false;
     el.classList.toggle('shut',shut);
-    var inp=document.querySelector('input[name="mode"][value="\u062a\u0648\u0635\u064a\u0644"]');
+    var inp=document.querySelector('input[name="mode"][value="توصيل"]');
     if(!inp)return;
     var lab=inp.closest?inp.closest('label'):null;
     inp.disabled=shut;
     if(lab)lab.classList.toggle('dis',shut);
     if(shut&&inp.checked){
-      var col=document.querySelector('input[name="mode"][value="\u0627\u0633\u062a\u0644\u0627\u0645 \u0645\u0646 \u0627\u0644\u0641\u0631\u0639"]');
+      var col=document.querySelector('input[name="mode"][value="استلام من الفرع"]');
       if(col){col.checked=true;col.dispatchEvent(new Event('change',{bubbles:true}));}
     }
   }
