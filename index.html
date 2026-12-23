@@ -2242,6 +2242,7 @@ h1{
     cartSheet.focus({preventScroll:true});
   }
   function closeCart(){
+    pendingOrd=null;
     if(!cartEl.classList.contains('on'))return;
     cartEl.classList.remove('on');
     cartEl.setAttribute('aria-hidden','true');
@@ -2249,15 +2250,20 @@ h1{
     fab.focus({preventScroll:true});
   }
   /* previous orders: this device only */
-  var ORD_KEY='cb_orders_v1',ORD_SEQ='cb_orders_seq',ORD_MAX=20;
+  var ORD_KEY='cb_orders_v1',ORD_DAY='cb_orders_day',ORD_MAX=20;
   function ordLoad(){
     try{var a=JSON.parse(localStorage.getItem(ORD_KEY)||'[]');return Object.prototype.toString.call(a)==='[object Array]'?a:[];}catch(e){return [];}
   }
   function ordPut(a){try{localStorage.setItem(ORD_KEY,JSON.stringify(a));}catch(e){}}
-  function ordNext(){
-    var n=0;try{n=parseInt(localStorage.getItem(ORD_SEQ)||'0',10)||0;}catch(e){}
-    n++;try{localStorage.setItem(ORD_SEQ,String(n));}catch(e){}
-    return n;
+  var pendingOrd=null;
+  /* order reference: day+month, then the count for that day on this device.
+     e.g. 2312-01 = 23 December, first order that day. Short enough to say out loud. */
+  function ordNo(){
+    var d=new Date(),dd=('0'+d.getDate()).slice(-2),mm=('0'+(d.getMonth()+1)).slice(-2),day=dd+mm,n=0;
+    try{var st=JSON.parse(localStorage.getItem(ORD_DAY)||'{}');if(st&&st.d===day)n=parseInt(st.n,10)||0;}catch(e){}
+    n++;
+    try{localStorage.setItem(ORD_DAY,JSON.stringify({d:day,n:n}));}catch(e){}
+    return day+'-'+('0'+n).slice(-2);
   }
   function ordWhen(ts){
     try{
@@ -2267,10 +2273,14 @@ h1{
   }
   function saveOrder(d){
     var a=ordLoad();
+    var no=d.no||ordNo();
     var items=cart.map(function(l){return {k:l.k,o:l.o,q:l.qty,l:lineLabel(l)};});
-    a.unshift({n:ordNext(),ts:Date.now(),branch:'\u0641\u0631\u0639 '+d.branch,mode:d.mode,total:total(),items:items});
+    var rec={no:no,ts:Date.now(),branch:'\u0641\u0631\u0639 '+d.branch,mode:d.mode,total:total(),items:items};
+    /* re-opening WhatsApp for the same order keeps its number and its one card */
+    if(a.length&&a[0].no===no)a[0]=rec;else a.unshift(rec);
     if(a.length>ORD_MAX)a=a.slice(0,ORD_MAX);
     ordPut(a);renderOrders(false);
+    return no;
   }
   var moreBtn=document.getElementById('sentBarMore');
   function renderOrders(keepOpen){
@@ -2288,7 +2298,7 @@ h1{
     var h='';
     a.forEach(function(o,i){
       h+='<div class="ord">'
-        +'<div class="ord-h"><b>#'+o.n+'</b><span>'+esc(ordWhen(o.ts))+'</span></div>'
+        +'<div class="ord-h"><b>#'+esc(o.no||String(o.n))+'</b><span>'+esc(ordWhen(o.ts))+'</span></div>'
         +'<div class="ord-m">'+esc(o.branch||'')+' \u00b7 '+esc(o.mode||'')+'</div>'
         +'<div class="ord-t">\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a '+o.total+' \u062c.\u0645</div>'
         +'<div class="ord-i">'+esc((o.items||[]).map(function(it){return it.l+' \u00d7 '+it.q;}).join(' \u00b7 '))+'</div>'
@@ -2496,7 +2506,7 @@ h1{
   }
   function orderText(d){
     var L=[];
-    L.push('طلب جديد من منيو مخبوزات النادي');
+    L.push('طلب جديد من منيو مخبوزات النادي — رقم '+d.no);
     L.push('');
     cart.forEach(function(l){
       L.push('\u2022 '+lineLabel(l)+' \u00d7 '+l.qty+' = '+linePrice(l));
@@ -2538,6 +2548,9 @@ h1{
     markStep(3);
     cartTitle.textContent=STEP_TITLES['3'];
     primary.textContent='\u0641\u062a\u062d \u0648\u0627\u062a\u0633\u0627\u0628 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649';
+    var sig=JSON.stringify(cart.map(function(l){return [l.k,l.o,l.qty];}).concat([d.branch,d.mode,d.name,d.phone]));
+    if(pendingOrd&&pendingOrd.sig===sig){d.no=pendingOrd.no;}
+    else{d.no=ordNo();pendingOrd={no:d.no,sig:sig};}
     var url='https://wa.me/'+PHONES[d.branch]+'?text='+encodeURIComponent(orderText(d));
     saveOrder(d);
     var win=window.open(url,'_blank');
