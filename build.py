@@ -178,10 +178,11 @@ def checkout_fields():
             field("fFloor", "الدور", "text", False),
             field("fFlat", "رقم الشقة", "text", False),
         ]) + '\n'
+        '          <div class="fld" data-f="fLoc">\n'
         '          <div class="locwrap">\n'
         '            <button type="button" class="locbtn" id="locBtn">\n'
         '              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>\n'
-        '              <span>حدد موقعك</span><em>(اختياري)</em>\n'
+        '              <span>حدد موقعك</span><em class="req">*</em>\n'
         '            </button>\n'
         '            <div class="locbox" id="locBox" hidden>\n'
         '              <div class="locmap" aria-hidden="true">\n'
@@ -204,6 +205,8 @@ def checkout_fields():
         '              <button type="button" class="locrm" id="locRm">إزالة الموقع</button>\n'
         '            </div>\n'
         '            <p class="locnote" id="locNote" hidden></p>\n'
+        '          </div>\n'
+        '          <span class="msg"></span>\n'
         '          </div>\n'
         '        </div>\n'
         '        <div class="fld" data-f="fNotes">\n'

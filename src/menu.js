@@ -304,7 +304,7 @@
   }
   function validate(d){
     var ok=true,first=null;
-    ['fName','fPhone','fBranch','fMode','fArea','fBldg','fFloor','fFlat'].forEach(function(f){setErr(f,'');});
+    ['fName','fPhone','fBranch','fMode','fLoc','fArea','fBldg','fFloor','fFlat'].forEach(function(f){setErr(f,'');});
     function bad(fid,msg){ok=false;setErr(fid,msg);if(!first)first=fid;}
     if(d.name.length<2)bad('fName','اكتب الاسم');
     var ph=d.phone.replace(/[\s-]/g,'');
@@ -314,13 +314,14 @@
     if(!d.mode)bad('fMode','اختر توصيل أو استلام');
     if(d.mode==='\u062a\u0648\u0635\u064a\u0644'&&!branchOpen(d.branch))bad('fMode','الدليفري مقفول دلوقتي، اختار استلام من الفرع');
     if(d.mode==='توصيل'){
+      if(!loc&&!locGivenUp)bad('fLoc','حدد موقعك للتوصيل — اضغط على «حدد موقعك»');
       if(!d.area)bad('fArea','اكتب الحي أو الشارع أو الكمبوند');
       if(!d.bldg)bad('fBldg','اكتب رقم العمارة أو الفيلا');
     }
     return {ok:ok,first:first};
   }
   /* optional location pin */
-  var loc=null;
+  var loc=null,locTries=0,locGivenUp=false;
   var locBtn=document.getElementById('locBtn'),locBox=document.getElementById('locBox'),
       locCoords=document.getElementById('locCoords'),locOpen=document.getElementById('locOpen'),
       locNote=document.getElementById('locNote'),locRm=document.getElementById('locRm');
@@ -337,12 +338,17 @@
       if(!navigator.geolocation){locMsg('\u0627\u0644\u0645\u062a\u0635\u0641\u062d \u0645\u0634 \u0628\u064a\u062f\u0639\u0645 \u062a\u062d\u062f\u064a\u062f \u0627\u0644\u0645\u0648\u0642\u0639\u060c \u0643\u0645\u0651\u0644 \u0639\u0627\u062f\u064a.',true);return;}
       locMsg('\u0628\u0646\u062c\u064a\u0628 \u0645\u0648\u0642\u0639\u0643\u2026');
       navigator.geolocation.getCurrentPosition(function(p){
-        loc={lat:p.coords.latitude,lng:p.coords.longitude};
+        loc={lat:p.coords.latitude,lng:p.coords.longitude};locGivenUp=false;
         locMsg('\u062a\u0645 \u062a\u062d\u062f\u064a\u062f \u0645\u0648\u0642\u0639\u0643. \u0627\u0644\u0641\u0631\u0639 \u0647\u064a\u0634\u0648\u0641\u0647 \u0645\u0639 \u0627\u0644\u0637\u0644\u0628.');
         renderLoc();
       },function(){
-        loc=null;renderLoc();
-        locMsg('\u0645\u0634 \u0642\u0627\u062f\u0631\u064a\u0646 \u0646\u062d\u062f\u062f \u0645\u0648\u0642\u0639\u0643\u060c \u0643\u0645\u0651\u0644 \u0639\u0627\u062f\u064a \u2014 \u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0644\u064a \u0643\u062a\u0628\u062a\u0647 \u0643\u0641\u0627\u064a\u0629.',true);
+        loc=null;renderLoc();locTries++;
+        if(locTries<2){
+          locMsg('لازم تسمح بالوصول لموقعك عشان الدليفري. دوس على «حدد موقعك» وجرّب تاني.',true);
+        }else{
+          locGivenUp=true;
+          locMsg('مش قادرين نحدد موقعك. هنكمّل بالعنوان المكتوب، والفرع هيتصل بيك.',true);
+        }
       },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
     });
     locRm.addEventListener('click',function(){loc=null;renderLoc();locMsg('\u062a\u0645 \u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0645\u0648\u0642\u0639.');});
@@ -374,6 +380,7 @@
       L.push('الدور: '+(d.floor||'-'));
       L.push('رقم الشقة: '+(d.flat||'-'));
       if(loc)L.push('الموقع: https://maps.google.com/?q='+loc.lat.toFixed(6)+','+loc.lng.toFixed(6));
+      else L.push('الموقع: مش متاح — اتصل بالعميل');
     }
     if(d.notes)L.push('ملاحظات: '+d.notes);
     return L.join('\n');
