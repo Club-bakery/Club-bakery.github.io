@@ -752,16 +752,6 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
   margin:14px 4px 8px;font-size:11.5px;font-weight:700;
   color:var(--gold-dk);letter-spacing:.02em;
 }
-.dsecs{display:flex;flex-direction:column;gap:6px}
-.dsec{
-  display:flex;align-items:center;gap:8px;width:100%;
-  min-height:44px;padding:8px 12px;border-radius:11px;
-  border:1px solid rgba(194,150,60,.38);background:rgba(255,250,240,.7);
-  font:inherit;font-size:14px;font-weight:600;color:var(--brown);
-  text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent;
-}
-.dsec:active{background:#fffaf0;border-color:rgba(194,150,60,.7)}
-.dsec .ct{margin-inline-start:auto;font-size:11px;font-weight:600;color:var(--gold-dk);opacity:.85}
 .dacc{
   margin:0 0 8px;border:1px solid rgba(194,150,60,.34);border-radius:12px;
   background:rgba(255,250,240,.62);overflow:hidden;
@@ -978,22 +968,7 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
       <button type="button" class="drawer-x" id="drawerClose" aria-label="إغلاق القائمة">&times;</button>
     </div>
     <div class="drawer-body">
-      <p class="drawer-h">الأقسام</p>
-      <nav class="dsecs" id="drawerSecs" aria-label="أقسام المنيو">
-        <!-- drawer:start -->
-          <button type="button" class="dsec" data-sec="pate-fater"><span>الباتيه - الفطير</span><span class="ct">10 أصناف</span></button>
-          <button type="button" class="dsec" data-sec="qors"><span>القرص</span><span class="ct">3 أصناف</span></button>
-          <button type="button" class="dsec" data-sec="dessert"><span>الديزرت</span><span class="ct">11 صنفاً</span></button>
-          <button type="button" class="dsec" data-sec="whole-grains"><span>قسم الحبوب الكاملة</span><span class="ct">21 صنفاً</span></button>
-          <button type="button" class="dsec" data-sec="boxes"><span>بوكسات مخبوزات النادي</span><span class="ct">3 أصناف</span></button>
-          <button type="button" class="dsec" data-sec="pastries"><span>المعجنات</span><span class="ct">21 صنفاً</span></button>
-          <button type="button" class="dsec" data-sec="baqsmat"><span>البقسماط</span><span class="ct">13 صنفاً</span></button>
-          <button type="button" class="dsec" data-sec="biscuits"><span>البسكويت</span><span class="ct">19 صنفاً</span></button>
-          <button type="button" class="dsec" data-sec="cake"><span>الكيك</span><span class="ct">5 أصناف</span></button>
-        <!-- drawer:end -->
-      </nav>
-
-      <p class="drawer-h">المخبز</p>
+      <!-- العروض goes here as the first block, once he has an offer to show -->
 
       <details class="dacc">
         <summary><span>من نحن</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -1764,7 +1739,7 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
   /* side menu */
   var drawerEl=document.getElementById('drawer'),dSheet=document.getElementById('drawerSheet'),
       dBtn=document.getElementById('navBtn'),dBg=document.getElementById('drawerBg'),
-      dClose=document.getElementById('drawerClose'),dSecs=document.getElementById('drawerSecs');
+      dClose=document.getElementById('drawerClose');
   function openDrawer(){
     drawerEl.classList.add('on');
     drawerEl.setAttribute('aria-hidden','false');
@@ -1783,14 +1758,6 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
   if(dBtn)dBtn.addEventListener('click',openDrawer);
   if(dClose)dClose.addEventListener('click',closeDrawer);
   if(dBg)dBg.addEventListener('click',closeDrawer);
-  if(dSecs)dSecs.addEventListener('click',function(e){
-    var b=e.target.closest?e.target.closest('.dsec'):null;
-    if(!b)return;
-    var id=b.getAttribute('data-sec');
-    var t=document.querySelector('.tile[data-target="p-'+id+'"]');
-    closeDrawer();
-    if(t)t.click();
-  });
 
   /* cart */
   function lineOf(k,o){

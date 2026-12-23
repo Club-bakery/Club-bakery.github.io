@@ -86,7 +86,7 @@
   /* side menu */
   var drawerEl=document.getElementById('drawer'),dSheet=document.getElementById('drawerSheet'),
       dBtn=document.getElementById('navBtn'),dBg=document.getElementById('drawerBg'),
-      dClose=document.getElementById('drawerClose'),dSecs=document.getElementById('drawerSecs');
+      dClose=document.getElementById('drawerClose');
   function openDrawer(){
     drawerEl.classList.add('on');
     drawerEl.setAttribute('aria-hidden','false');
@@ -105,14 +105,6 @@
   if(dBtn)dBtn.addEventListener('click',openDrawer);
   if(dClose)dClose.addEventListener('click',closeDrawer);
   if(dBg)dBg.addEventListener('click',closeDrawer);
-  if(dSecs)dSecs.addEventListener('click',function(e){
-    var b=e.target.closest?e.target.closest('.dsec'):null;
-    if(!b)return;
-    var id=b.getAttribute('data-sec');
-    var t=document.querySelector('.tile[data-target="p-'+id+'"]');
-    closeDrawer();
-    if(t)t.click();
-  });
 
   /* cart */
   function lineOf(k,o){
