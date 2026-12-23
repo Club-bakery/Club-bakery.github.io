@@ -90,6 +90,13 @@ def photo_html(sec_id, idx, item):
                 ' width="144" height="144"></span>' % (rel, esc(item["name"])))
     return '<span class="ph ph-empty" aria-hidden="true"></span>'
 
+def desc_html(item):
+    """Short description, when the item has one. Never generated: absent means no line."""
+    d = (item.get("desc") or "").strip()
+    if not d:
+        return ""
+    return '<span class="ds">%s</span>' % esc(d)
+
 def row_html(sec, idx, item):
     key = "%s:%d" % (sec["id"], idx)
     mark = UNIT_MARK.get(unit_of(item), "")
@@ -104,10 +111,10 @@ def row_html(sec, idx, item):
         '            <li class="it" data-k="%s" data-av="%s">\n'
         '              %s\n'
         '              <span class="body"><span class="nw"><span class="nm">%s</span>'
-        '<span class="sold">\u063a\u064a\u0631 \u0645\u062a\u0648\u0641\u0631</span></span>'
+        '<span class="sold">\u063a\u064a\u0631 \u0645\u062a\u0648\u0641\u0631</span></span>%s'
         '<span class="row2"><span class="prg"><span class="pr">%s</span><span class="un">%s</span></span>'
         '%s</span></span>\n'
-        '            </li>' % (key, esc(av), photo_html(sec["id"], idx, item), esc(item["name"]), price_of(item), mark, ctl)
+        '            </li>' % (key, esc(av), photo_html(sec["id"], idx, item), esc(item["name"]), desc_html(item), price_of(item), mark, ctl)
     )
 
 
