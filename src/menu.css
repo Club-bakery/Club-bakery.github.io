@@ -323,11 +323,13 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
 .stepview.anim{animation:stepIn .2s ease-out}
 @keyframes stepIn{from{opacity:.35;transform:translateX(-12px)}to{opacity:1;transform:none}}
 .cart-foot{
-  flex:0 0 auto;display:flex;align-items:center;gap:12px;
+  flex:0 0 auto;display:flex;flex-direction:column;gap:8px;
   padding:10px 16px calc(12px + env(safe-area-inset-bottom));
   background:rgba(255,250,240,.97);
   border-top:1px solid rgba(194,150,60,.3);
 }
+.foot-note{margin:0;font-size:11px;line-height:1.6;color:var(--gold-dk);opacity:.95}
+.footrow{display:flex;align-items:center;gap:12px}
 .cart-foot .ft{flex:0 0 auto;display:flex;flex-direction:column;line-height:1.15}
 .cart-foot .ft span{font-size:10.5px;font-weight:700;color:var(--gold-dk)}
 .cart-foot .ft b{font-size:17px;font-weight:800;color:var(--brown);direction:ltr;font-variant-numeric:tabular-nums}

@@ -613,11 +613,13 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
 .stepview.anim{animation:stepIn .2s ease-out}
 @keyframes stepIn{from{opacity:.35;transform:translateX(-12px)}to{opacity:1;transform:none}}
 .cart-foot{
-  flex:0 0 auto;display:flex;align-items:center;gap:12px;
+  flex:0 0 auto;display:flex;flex-direction:column;gap:8px;
   padding:10px 16px calc(12px + env(safe-area-inset-bottom));
   background:rgba(255,250,240,.97);
   border-top:1px solid rgba(194,150,60,.3);
 }
+.foot-note{margin:0;font-size:11px;line-height:1.6;color:var(--gold-dk);opacity:.95}
+.footrow{display:flex;align-items:center;gap:12px}
 .cart-foot .ft{flex:0 0 auto;display:flex;flex-direction:column;line-height:1.15}
 .cart-foot .ft span{font-size:10.5px;font-weight:700;color:var(--gold-dk)}
 .cart-foot .ft b{font-size:17px;font-weight:800;color:var(--brown);direction:ltr;font-variant-numeric:tabular-nums}
@@ -1321,7 +1323,6 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
     <div class="panel-body cart-body" id="cartBody">
       <div class="stepview" id="step1">
         <div id="cartLines"></div>
-        <p class="cart-note">لا يتم الدفع على الموقع. الفرع يؤكد الطلب والسعر على واتساب.</p>
       </div>
       <div class="stepview" id="step2" hidden>
         <p class="form-hint">الحقول المعلّمة بـ * مطلوبة.</p>
@@ -1411,8 +1412,11 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
       </div>
     </div>
     <div class="cart-foot">
-      <div class="ft"><span>الإجمالي</span><b id="cartTotal">0</b></div>
-      <button type="button" class="primary" id="primaryBtn">متابعة الطلب</button>
+      <p class="foot-note">الإجمالي غير شامل خدمة التوصيل، بتتحسب حسب المكان. الدفع مش على الموقع — الفرع بيأكد الطلب والسعر على واتساب.</p>
+      <div class="footrow">
+        <div class="ft"><span>الإجمالي</span><b id="cartTotal">0</b></div>
+        <button type="button" class="primary" id="primaryBtn">متابعة الطلب</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1793,6 +1797,9 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
     });
     L.push('');
     L.push('الإجمالي: '+total());
+    L.push('الإجمالي غير شامل خدمة التوصيل.');
+    if(d.branch==='حلمية الزيتون')L.push('خدمة التوصيل في فرع حلمية الزيتون بتتحسب حسب المكان.');
+    else L.push('خدمة التوصيل بتتحسب حسب المكان.');
     L.push('');
     L.push('الاسم: '+d.name);
     L.push('الموبايل: '+d.phone);
