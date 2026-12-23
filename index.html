@@ -2520,17 +2520,11 @@ h1{
     });
     L.push('');
     L.push('الإجمالي: '+total());
-    L.push('إجمالي المنتجات غير شامل خدمة التوصيل، والفرع هو اللي بيحددها حسب المكان.');
     L.push('');
     L.push('الاسم: '+d.name);
     L.push('الموبايل: '+d.phone);
     L.push('الفرع: فرع '+d.branch);
     L.push('طريقة الاستلام: '+d.mode);
-    var dc=dlvCfg();
-    var win='من '+fmtTime(dc.from)+' لـ '+fmtTime(dc.to);
-    if(!dc.master)L.push('الدليفري: مقفول حالياً');
-    else if(dc.branches[d.branch]===false)L.push('الدليفري في فرع '+d.branch+': مقفول');
-    else L.push('الدليفري في فرع '+d.branch+': '+(inHours(dc)?'مفتوح':'مقفول دلوقتي')+' — '+win);
     if(d.mode==='توصيل'){
       L.push('العنوان:');
       L.push('الحي / الشارع / الكمبوند: '+(d.area||'-'));
