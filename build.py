@@ -137,8 +137,10 @@ def panel_html(sec):
 
 
 def menu_block(sections, featured=None):
+    total = len(sections) + (1 if featured else 0)
     last = len(sections) - 1
-    tiles = "\n".join(tile_html(s, i == last) for i, s in enumerate(sections))
+    # the last tile spans both columns only when the grid would otherwise end with a hole
+    tiles = "\n".join(tile_html(s, i == last and total % 2 == 1) for i, s in enumerate(sections))
     if featured:
         tiles = featured_tile_html(featured) + "\n" + tiles
     return (
@@ -197,7 +199,7 @@ FLAME = (
 
 def featured_tile_html(f):
     return (
-        '      <button type="button" class="tile tile-wide tile-hot" data-target="p-%s" aria-haspopup="dialog">\n'
+        '      <button type="button" class="tile" data-target="p-%s" aria-haspopup="dialog">\n'
         '        <span class="tile-nm">%s%s</span>\n'
         '        <span class="tile-ct">%s</span>\n'
         '      </button>' % (f["id"], esc(f["name"]), FLAME, count_label(len(f["rows"])))
