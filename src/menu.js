@@ -477,34 +477,38 @@
     return JSON.parse(new TextDecoder().decode(u));
   }
   var AVAIL_AT=0;
+  function applyAvailData(d){
+    if(!d||!d.off)return false;
+    var m={};
+    d.off.forEach(function(k){m[k]=true;});
+    AVAIL=m;
+    if(d.delivery)DELIVERY=d.delivery;
+    applyAvail();deliveryNote();
+    return true;
+  }
   function loadAvail(force){
     var now=Date.now();
     if(!force&&now-AVAIL_AT<30000)return;
     AVAIL_AT=now;
     var t=now;
-    var srcs=[
-      {u:'https://api.github.com/repos/Club-bakery/Club-bakery.github.io/contents/data/availability.json?ref=main&cb='+t,api:true},
-      {u:'data/availability.json?cb='+t},
-      {u:'https://raw.githubusercontent.com/Club-bakery/Club-bakery.github.io/main/data/availability.json?cb='+t}
-    ];
-    function apply(d){
-      if(!d||!d.off)return false;
-      var m={};
-      d.off.forEach(function(k){m[k]=true;});
-      AVAIL=m;
-      if(d.delivery)DELIVERY=d.delivery;
-      applyAvail();deliveryNote();
-      return true;
+    function apiRefresh(){
+      fetch('https://api.github.com/repos/Club-bakery/Club-bakery.github.io/contents/data/availability.json?ref=main&cb='+t,{cache:'no-store'})
+        .then(function(r){return r.ok?r.json():null;})
+        .then(function(d){
+          if(!d||!d.content)return;
+          try{applyAvailData(b64json(d.content));}catch(e){}
+        }).catch(function(){});
     }
-    function tryNext(i){
-      if(i>=srcs.length)return;
-      fetch(srcs[i].u,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
-        var ok=false;
-        try{ok=srcs[i].api?apply(d&&d.content?b64json(d.content):null):apply(d);}catch(e){ok=false;}
-        if(!ok)tryNext(i+1);
-      }).catch(function(){tryNext(i+1);});
-    }
-    tryNext(0);
+    fetch('data/availability.json?cb='+t,{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(d){
+        if(applyAvailData(d)){apiRefresh();return;}
+        fetch('https://raw.githubusercontent.com/Club-bakery/Club-bakery.github.io/main/data/availability.json?cb='+t,{cache:'no-store'})
+          .then(function(r){return r.ok?r.json():null;})
+          .then(function(x){applyAvailData(x);apiRefresh();})
+          .catch(function(){apiRefresh();});
+      })
+      .catch(function(){apiRefresh();});
   }
   loadAvail(true);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)loadAvail(true);});
