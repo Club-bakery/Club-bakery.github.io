@@ -160,6 +160,7 @@
       fabN.classList.remove('pop');void fabN.offsetWidth;fabN.classList.add('pop');
     }
     lastN=n;
+    fab.classList.toggle('on',n>0);
   }
   function renderAll(){
     [].forEach.call(document.querySelectorAll('.it[data-k]'),function(li){

@@ -40,6 +40,7 @@
   border:1.5px solid rgba(150,112,42,.26);
 }
 .it.is-off .ph{opacity:.55}
+.it .ph{order:2}
 .body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
 .ds{
   font-size:12.5px;font-weight:500;line-height:1.5;color:#8d7a60;
@@ -104,7 +105,7 @@
 .panel-bg{position:absolute;inset:0;background:rgba(24,14,7,.55)}
 .panel-sheet{
   position:absolute;inset:0;display:flex;flex-direction:column;
-  padding-top:calc(56px + env(safe-area-inset-top));
+  padding-top:env(safe-area-inset-top);
   outline:none;
   background:var(--cream);
   padding-bottom:env(safe-area-inset-bottom);
@@ -144,17 +145,19 @@
 
 /* cart */
 .cartbar{
-  position:fixed;top:0;left:0;right:0;z-index:61;
-  border-bottom:3px solid #e8c887;
-  display:flex;align-items:center;gap:9px;
-  min-height:56px;
-  padding:calc(8px + env(safe-area-inset-top)) 16px 8px;
+  position:fixed;left:0;right:0;bottom:0;z-index:61;
+  border-top:3px solid #e8c887;
+  display:flex;align-items:center;gap:10px;
+  min-height:60px;
+  padding:8px 16px calc(8px + env(safe-area-inset-bottom));
   background:var(--brown);color:#fdf3e2;
-  box-shadow:0 3px 14px rgba(61,36,19,.28);
-  font:inherit;font-size:14px;font-weight:700;
+  box-shadow:0 -6px 18px rgba(61,36,19,.24);
+  font:inherit;font-size:15px;font-weight:700;
   cursor:pointer;-webkit-tap-highlight-color:transparent;
-  border-bottom:1px solid rgba(232,200,135,.45);
+  transform:translateY(130%);opacity:0;pointer-events:none;
+  transition:transform .3s cubic-bezier(.2,.9,.3,1),opacity .18s ease;
 }
+.cartbar.on{transform:none;opacity:1;pointer-events:auto}
 .cartbar .cw{flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#f0c96a}
 .cartbar svg.ci{width:30px;height:30px;display:block;flex:0 0 auto;filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
 .cartbar .cw.pop{animation:popW .42s cubic-bezier(.2,1.5,.4,1)}
@@ -162,13 +165,13 @@
 @keyframes popW{0%{transform:scale(1)}35%{transform:scale(1.28) rotate(-6deg)}70%{transform:scale(.96)}100%{transform:scale(1)}}
 @keyframes popN{0%{transform:scale(1)}35%{transform:scale(1.45)}70%{transform:scale(.95)}100%{transform:scale(1)}}
 .cartbar .cl{flex:1 1 auto;min-width:0;font-size:15px}
-.cartbar .cn{
+.cartbar .cn{order:-1;
   min-width:28px;height:28px;padding:0 7px;border-radius:999px;
   display:flex;align-items:center;justify-content:center;
   background:#e8c887;color:var(--brown);
   font-size:12.5px;font-weight:800;
 }
-.cartbar .ct{
+.cartbar .ct{margin-inline-start:auto;
   font-size:15px;font-weight:800;color:#e8c887;direction:ltr;
   font-variant-numeric:tabular-nums;
 }
@@ -321,9 +324,9 @@
 }
 
 /* the fixed ticker sits under the cart bar; page and panels clear both */
-.ticker{top:calc(56px + env(safe-area-inset-top))}
+.ticker{top:env(safe-area-inset-top)}
 body{padding-top:calc(90px + env(safe-area-inset-top))}
-.panel-sheet{padding-top:calc(56px + env(safe-area-inset-top))}
+.panel-sheet{padding-top:env(safe-area-inset-top)}
 .panel-cart .panel-sheet{padding-top:0}
 .panel-top{padding:10px 14px}
 .panel-cart .panel-top{padding:calc(10px + env(safe-area-inset-top)) 14px 10px}

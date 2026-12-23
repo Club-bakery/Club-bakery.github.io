@@ -330,6 +330,7 @@ h1{
   border:1.5px solid rgba(150,112,42,.26);
 }
 .it.is-off .ph{opacity:.55}
+.it .ph{order:2}
 .body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
 .ds{
   font-size:12.5px;font-weight:500;line-height:1.5;color:#8d7a60;
@@ -394,7 +395,7 @@ h1{
 .panel-bg{position:absolute;inset:0;background:rgba(24,14,7,.55)}
 .panel-sheet{
   position:absolute;inset:0;display:flex;flex-direction:column;
-  padding-top:calc(56px + env(safe-area-inset-top));
+  padding-top:env(safe-area-inset-top);
   outline:none;
   background:var(--cream);
   padding-bottom:env(safe-area-inset-bottom);
@@ -434,17 +435,19 @@ h1{
 
 /* cart */
 .cartbar{
-  position:fixed;top:0;left:0;right:0;z-index:61;
-  border-bottom:3px solid #e8c887;
-  display:flex;align-items:center;gap:9px;
-  min-height:56px;
-  padding:calc(8px + env(safe-area-inset-top)) 16px 8px;
+  position:fixed;left:0;right:0;bottom:0;z-index:61;
+  border-top:3px solid #e8c887;
+  display:flex;align-items:center;gap:10px;
+  min-height:60px;
+  padding:8px 16px calc(8px + env(safe-area-inset-bottom));
   background:var(--brown);color:#fdf3e2;
-  box-shadow:0 3px 14px rgba(61,36,19,.28);
-  font:inherit;font-size:14px;font-weight:700;
+  box-shadow:0 -6px 18px rgba(61,36,19,.24);
+  font:inherit;font-size:15px;font-weight:700;
   cursor:pointer;-webkit-tap-highlight-color:transparent;
-  border-bottom:1px solid rgba(232,200,135,.45);
+  transform:translateY(130%);opacity:0;pointer-events:none;
+  transition:transform .3s cubic-bezier(.2,.9,.3,1),opacity .18s ease;
 }
+.cartbar.on{transform:none;opacity:1;pointer-events:auto}
 .cartbar .cw{flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#f0c96a}
 .cartbar svg.ci{width:30px;height:30px;display:block;flex:0 0 auto;filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
 .cartbar .cw.pop{animation:popW .42s cubic-bezier(.2,1.5,.4,1)}
@@ -452,13 +455,13 @@ h1{
 @keyframes popW{0%{transform:scale(1)}35%{transform:scale(1.28) rotate(-6deg)}70%{transform:scale(.96)}100%{transform:scale(1)}}
 @keyframes popN{0%{transform:scale(1)}35%{transform:scale(1.45)}70%{transform:scale(.95)}100%{transform:scale(1)}}
 .cartbar .cl{flex:1 1 auto;min-width:0;font-size:15px}
-.cartbar .cn{
+.cartbar .cn{order:-1;
   min-width:28px;height:28px;padding:0 7px;border-radius:999px;
   display:flex;align-items:center;justify-content:center;
   background:#e8c887;color:var(--brown);
   font-size:12.5px;font-weight:800;
 }
-.cartbar .ct{
+.cartbar .ct{margin-inline-start:auto;
   font-size:15px;font-weight:800;color:#e8c887;direction:ltr;
   font-variant-numeric:tabular-nums;
 }
@@ -611,9 +614,9 @@ h1{
 }
 
 /* the fixed ticker sits under the cart bar; page and panels clear both */
-.ticker{top:calc(56px + env(safe-area-inset-top))}
+.ticker{top:env(safe-area-inset-top)}
 body{padding-top:calc(90px + env(safe-area-inset-top))}
-.panel-sheet{padding-top:calc(56px + env(safe-area-inset-top))}
+.panel-sheet{padding-top:env(safe-area-inset-top)}
 .panel-cart .panel-sheet{padding-top:0}
 .panel-top{padding:10px 14px}
 .panel-cart .panel-top{padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
@@ -1320,11 +1323,11 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
   </div>
 </div>
 
-<button type="button" class="cartbar" id="cartBar" aria-haspopup="dialog" aria-label="افتح السلة">
-  <span class="cw"><svg class="ci" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6.2 6.1 3.4A1 1 0 0 0 5.2 2.8H2.6a1 1 0 1 0 0 2h1.7l3.4 8.6-1.3 2.9A2.4 2.4 0 0 0 8.6 20h10.2a1 1 0 1 0 0-2H8.6a.4.4 0 0 1-.4-.6l.9-2h8.1a2.2 2.2 0 0 0 2.1-1.5l2-6.1a1 1 0 0 0-1-1.3H7.9a1 1 0 0 1 0-2h11.3a3 3 0 0 1 2.8 3.9l-2 6.1a4.2 4.2 0 0 1-4 2.9H9.9z"/><circle cx="9.6" cy="21" r="1.6"/><circle cx="18.4" cy="21" r="1.6"/></svg></span>
-  <span class="cl">السلة</span>
+<button type="button" class="cartbar" id="cartBar" aria-haspopup="dialog" aria-label="اطلع على سلتك">
   <span class="cn" id="cartN">0</span>
+  <span class="cl">اطلع على سلتك</span>
   <span class="ct" id="cartT"></span>
+  <span class="cw"><svg class="ci" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6.2 6.1 3.4A1 1 0 0 0 5.2 2.8H2.6a1 1 0 1 0 0 2h1.7l3.4 8.6-1.3 2.9A2.4 2.4 0 0 0 8.6 20h10.2a1 1 0 1 0 0-2H8.6a.4.4 0 0 1-.4-.6l.9-2h8.1a2.2 2.2 0 0 0 2.1-1.5l2-6.1a1 1 0 0 0-1-1.3H7.9a1 1 0 0 1 0-2h11.3a3 3 0 0 1 2.8 3.9l-2 6.1a4.2 4.2 0 0 1-4 2.9H9.9z"/><circle cx="9.6" cy="21" r="1.6"/><circle cx="18.4" cy="21" r="1.6"/></svg></span>
 </button>
 
 <div class="panel panel-cart" id="cart" aria-hidden="true">
@@ -1628,6 +1631,7 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
       fabN.classList.remove('pop');void fabN.offsetWidth;fabN.classList.add('pop');
     }
     lastN=n;
+    fab.classList.toggle('on',n>0);
   }
   function renderAll(){
     [].forEach.call(document.querySelectorAll('.it[data-k]'),function(li){
