@@ -6,7 +6,7 @@
       pBg=document.getElementById('panelBg'),pSheet=document.getElementById('panelSheet');
   var cartEl=document.getElementById('cart'),cartBack=document.getElementById('cartBack'),
       cartBg=document.getElementById('cartBg'),cartSheet=document.getElementById('cartSheet');
-  var fab=document.getElementById('cartFab'),fabN=document.getElementById('cartN'),fabT=document.getElementById('cartT');
+  var fab=document.getElementById('cartBar'),fabN=document.getElementById('cartN'),fabT=document.getElementById('cartT');
   var linesEl=document.getElementById('cartLines'),totalEl=document.getElementById('cartTotal');
 
   var DATA=JSON.parse(document.getElementById('menuData').textContent);
@@ -120,12 +120,8 @@
       if(cnt){cnt.textContent=n;cnt.hidden=(n===0);}
       return;
     }
-    var q=qtyOf(k,-1),box=li.querySelector('.qty'),
-        dec=li.querySelector('.qbtn.dec'),qn=li.querySelector('.qn');
-    box.setAttribute('data-q',q);
-    qn.textContent=q;
-    qn.classList.toggle('off',q===0);
-    dec.classList.toggle('off',q===0);
+    var q=qtyAll(k);
+    if(cnt){cnt.textContent=q;cnt.hidden=(q===0);}
   }
   function renderCart(){
     if(!cart.length){
@@ -151,10 +147,9 @@
     if(sb)sb.disabled=!cart.length;
   }
   function renderFab(){
-    var n=count();
-    fab.hidden=(n===0);
+    var n=count(),t=total();
     fabN.textContent=n;
-    fabT.textContent=n?total():'';
+    fabT.textContent=n?t:'';
   }
   function renderAll(){
     [].forEach.call(document.querySelectorAll('.it[data-k]'),function(li){
@@ -169,13 +164,13 @@
       setQty(hr.getAttribute('data-k'),Number(hr.getAttribute('data-o')),0);
       return;
     }
-    var b=e.target.closest?e.target.closest('.qbtn'):null;
+    var b=e.target.closest?e.target.closest('.qbtn, .addbtn'):null;
     if(!b)return;
     var host=b.closest('[data-k]');
     if(!host)return;
     var k=host.getAttribute('data-k'),oa=host.getAttribute('data-o'),
         o=(oa===null?-1:Number(oa));
-    if(b.classList.contains('plus')){
+    if(b.classList.contains('plus')||b.classList.contains('addbtn')){
       if(oa===null&&ITEMS[k]&&ITEMS[k].options){openOpts(k);return;}
       addItem(k,o);
     }else{
@@ -344,9 +339,8 @@
       var k=li.getAttribute('data-k'),off=isOff(k);
       li.classList.toggle('is-off',off);
       li.setAttribute('aria-disabled',off?'true':'false');
-      var plus=li.querySelector('.qbtn.plus'),dec=li.querySelector('.qbtn.dec');
-      if(plus)plus.disabled=off;
-      if(dec)dec.disabled=off;
+      var btn=li.querySelector('.addbtn');
+      if(btn)btn.disabled=off;
     });
     if(dropped)renderAll();
     deliveryNote();

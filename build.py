@@ -72,16 +72,12 @@ def row_html(sec, idx, item):
     key = "%s:%d" % (sec["id"], idx)
     opts = options_for(item)
     mark = UNIT_MARK.get(unit_of(item), "")
-    if opts:
-        ctl = ('<span class="cnt" hidden>0</span>\n'
-               '                <button type="button" class="qbtn plus" data-opt="1"'
-               ' aria-label="أضف %s إلى السلة">+</button>')
-        ctl = ctl % esc(item["name"])
-    else:
-        ctl = ('<button type="button" class="qbtn dec off" aria-label="إنقاص %s">&minus;</button>\n'
-               '                <span class="qn off">0</span>\n'
-               '                <button type="button" class="qbtn plus"'
-               ' aria-label="أضف %s إلى السلة">+</button>') % (esc(item["name"]), esc(item["name"]))
+    ctl = ('<span class="addw"><span class="cnt" hidden>0</span>'
+           '<button type="button" class="addbtn"'
+           ' aria-label="أضف %s إلى السلة">'
+           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"'
+           ' stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
+           '<span>أضف للسلة</span></button></span>') % esc(item["name"])
     av = "%s|%s" % (sec["id"], item["name"])
     return (
         '            <li class="it" data-k="%s" data-av="%s">\n'
@@ -89,9 +85,7 @@ def row_html(sec, idx, item):
         '<span class="sold">\u063a\u064a\u0631 \u0645\u062a\u0648\u0641\u0631</span></span>'
         '<span class="ld" aria-hidden="true"></span>'
         '<span class="pr">%s</span><span class="un">%s</span>\n'
-        '              <span class="qty" data-q="0">\n'
-        '                %s\n'
-        '              </span>\n'
+        '              %s\n'
         '            </li>' % (key, esc(av), esc(item["name"]), price_of(item), mark, ctl)
     )
 
@@ -212,9 +206,9 @@ def cart_block(sections):
         '  </div>\n'
         '</div>\n'
         '\n'
-        '<button type="button" class="cart-fab" id="cartFab" aria-haspopup="dialog" hidden>\n'
+        '<button type="button" class="cartbar" id="cartBar" aria-haspopup="dialog" aria-label="\u0627\u0641\u062a\u062d \u0627\u0644\u0633\u0644\u0629">\n'
         '  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1.2 12.1a2 2 0 0 1-2 1.9H9.2a2 2 0 0 1-2-1.9z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>\n'
-        '  <span>السلة</span>\n'
+        '  <span class="cl">\u0627\u0644\u0633\u0644\u0629</span>\n'
         '  <span class="cn" id="cartN">0</span>\n'
         '  <span class="ct" id="cartT"></span>\n'
         '</button>\n'
