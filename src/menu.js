@@ -322,18 +322,15 @@
   /* optional location pin */
   var loc=null;
   var locBtn=document.getElementById('locBtn'),locBox=document.getElementById('locBox'),
-      locMap=document.getElementById('locMap'),locCoords=document.getElementById('locCoords'),
+      locCoords=document.getElementById('locCoords'),locOpen=document.getElementById('locOpen'),
       locNote=document.getElementById('locNote'),locRm=document.getElementById('locRm');
   function locMsg(t,bad){if(!locNote)return;locNote.textContent=t;locNote.hidden=!t;locNote.classList.toggle('bad',!!bad);}
   function renderLoc(){
     if(!locBtn||!locBox)return;
-    if(!loc){locBox.hidden=true;locBtn.hidden=false;locCoords.textContent='';locMap.removeAttribute('src');return;}
+    if(!loc){locBox.hidden=true;locBtn.hidden=false;locCoords.textContent='';if(locOpen)locOpen.removeAttribute('href');return;}
     locBox.hidden=false;locBtn.hidden=true;
     locCoords.textContent=loc.lat.toFixed(6)+', '+loc.lng.toFixed(6);
-    var d=0.004;
-    locMap.src='https://www.openstreetmap.org/export/embed.html?bbox='+
-      (loc.lng-d)+'%2C'+(loc.lat-d)+'%2C'+(loc.lng+d)+'%2C'+(loc.lat+d)+
-      '&layer=mapnik&marker='+loc.lat+'%2C'+loc.lng;
+    if(locOpen)locOpen.href='https://maps.google.com/?q='+loc.lat.toFixed(6)+','+loc.lng.toFixed(6);
   }
   if(locBtn){
     locBtn.addEventListener('click',function(){

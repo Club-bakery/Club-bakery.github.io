@@ -645,8 +645,13 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
 .locbox{
   border:1px solid rgba(194,150,60,.45);border-radius:12px;overflow:hidden;background:#fffdf7;
 }
-.locmap{height:120px;background:rgba(194,150,60,.12)}
-.locmap iframe{width:100%;height:120px;border:0;display:block}
+.locmap{height:120px;background:#efe3cd}
+.locmap svg{width:100%;height:120px;display:block}
+.locopen{
+  display:block;text-align:center;padding:9px 11px;border-top:1px solid rgba(194,150,60,.25);
+  color:var(--gold-dk);font-size:12.5px;font-weight:700;text-decoration:none;
+}
+.locopen:active{background:rgba(194,150,60,.12)}
 .locinfo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;font-size:12px;color:var(--brown)}
 .locinfo b{font-size:12.5px}
 .locinfo span{direction:ltr;font-size:11px;color:var(--gold-dk);font-variant-numeric:tabular-nums}
@@ -1375,11 +1380,23 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
               <span>حدد موقعك</span><em>(اختياري)</em>
             </button>
             <div class="locbox" id="locBox" hidden>
-              <div class="locmap"><iframe id="locMap" title="خريطة الموقع" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+              <div class="locmap" aria-hidden="true">
+                <svg viewBox="0 0 320 120" preserveAspectRatio="none">
+                  <rect width="320" height="120" fill="#efe3cd"/>
+                  <path d="M-10 88 L110 66 L200 84 L330 58" stroke="#e2d2b4" stroke-width="14" fill="none"/>
+                  <path d="M-10 30 L90 44 L210 22 L330 40" stroke="#e7d9bf" stroke-width="9" fill="none"/>
+                  <path d="M70 -10 L92 60 L76 130" stroke="#e7d9bf" stroke-width="7" fill="none"/>
+                  <path d="M232 -10 L214 52 L236 130" stroke="#e2d2b4" stroke-width="10" fill="none"/>
+                  <circle cx="160" cy="58" r="26" fill="#c2963c" opacity=".16"/>
+                  <path d="M160 34c-8.8 0-16 7-16 15.6 0 11.2 16 26.4 16 26.4s16-15.2 16-26.4C176 41 168.8 34 160 34z" fill="#3d2413"/>
+                  <circle cx="160" cy="49.6" r="5.6" fill="#f7eddd"/>
+                </svg>
+              </div>
               <div class="locinfo">
                 <b>تم تحديد موقعك</b>
                 <span id="locCoords"></span>
               </div>
+              <a class="locopen" id="locOpen" href="#" target="_blank" rel="noopener">افتح في خرائط جوجل</a>
               <button type="button" class="locrm" id="locRm">إزالة الموقع</button>
             </div>
             <p class="locnote" id="locNote" hidden></p>
@@ -1742,18 +1759,15 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
   /* optional location pin */
   var loc=null;
   var locBtn=document.getElementById('locBtn'),locBox=document.getElementById('locBox'),
-      locMap=document.getElementById('locMap'),locCoords=document.getElementById('locCoords'),
+      locCoords=document.getElementById('locCoords'),locOpen=document.getElementById('locOpen'),
       locNote=document.getElementById('locNote'),locRm=document.getElementById('locRm');
   function locMsg(t,bad){if(!locNote)return;locNote.textContent=t;locNote.hidden=!t;locNote.classList.toggle('bad',!!bad);}
   function renderLoc(){
     if(!locBtn||!locBox)return;
-    if(!loc){locBox.hidden=true;locBtn.hidden=false;locCoords.textContent='';locMap.removeAttribute('src');return;}
+    if(!loc){locBox.hidden=true;locBtn.hidden=false;locCoords.textContent='';if(locOpen)locOpen.removeAttribute('href');return;}
     locBox.hidden=false;locBtn.hidden=true;
     locCoords.textContent=loc.lat.toFixed(6)+', '+loc.lng.toFixed(6);
-    var d=0.004;
-    locMap.src='https://www.openstreetmap.org/export/embed.html?bbox='+
-      (loc.lng-d)+'%2C'+(loc.lat-d)+'%2C'+(loc.lng+d)+'%2C'+(loc.lat+d)+
-      '&layer=mapnik&marker='+loc.lat+'%2C'+loc.lng;
+    if(locOpen)locOpen.href='https://maps.google.com/?q='+loc.lat.toFixed(6)+','+loc.lng.toFixed(6);
   }
   if(locBtn){
     locBtn.addEventListener('click',function(){
