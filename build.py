@@ -112,7 +112,7 @@ def row_html(sec, idx, item):
         '              %s\n'
         '              <span class="body"><span class="nw"><span class="nm">%s</span>'
         '<span class="sold">\u063a\u064a\u0631 \u0645\u062a\u0648\u0641\u0631</span></span>%s'
-        '<span class="row2"><span class="prg"><span class="pr">%s</span><span class="un">%s</span></span>'
+        '<span class="row2"><span class="prg"><span class="pr">%s</span><span class="cur">\u062c.\u0645</span><span class="un">%s</span></span>'
         '%s</span></span>\n'
         '            </li>' % (key, esc(av), photo_html(sec["id"], idx, item), esc(item["name"]), desc_html(item), price_of(item), mark, ctl)
     )

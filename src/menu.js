@@ -140,20 +140,20 @@
           +'<span class="qn">'+l.qty+'</span>'
           +'<button type="button" class="qbtn plus" aria-label="زيادة">+</button>'
           +'</span>'
-          +'<span class="lp">'+linePrice(l)+'</span>'
+          +'<span class="lp">'+linePrice(l)+' \u062c.\u0645</span>'
           +'<button type="button" class="rm" aria-label="حذف">\u00d7</button>'
           +'</div>';
       });
       linesEl.innerHTML=h;
     }
-    totalEl.textContent=total();
+    totalEl.textContent=total()+' \u062c.\u0645';
     if(primary)primary.disabled=(curStep===1&&!cart.length);
   }
   var lastN=0;
   function renderFab(){
     var n=count(),t=total();
     fabN.textContent=n;
-    fabT.textContent=n?t:'';
+    fabT.textContent=n?(t+' \u062c.\u0645'):'';
     if(n>lastN){
       var w=fab.querySelector('.cw');
       w.classList.remove('pop');void w.offsetWidth;w.classList.add('pop');
