@@ -215,8 +215,10 @@ def data_json(sections):
                     dict(
                         [("n", it["name"]), ("p", str(it["price"])), ("u", unit_of(it))]
                         + ([("o", options_for(it))] if options_for(it) else [])
+                        + ([("d", it["desc"].strip())] if (it.get("desc") or "").strip() else [])
+                        + ([("ph", photo_path(s["id"], i, it))] if photo_path(s["id"], i, it) else [])
                     )
-                    for it in s["items"]
+                    for i, it in enumerate(s["items"])
                 ],
             }
             for s in sections

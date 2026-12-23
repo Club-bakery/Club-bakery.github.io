@@ -28,169 +28,161 @@
 <link rel="preload" href="fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cairo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{
-  font-family:'Cairo';
-  font-style:normal;
-  font-weight:200 900;
-  font-display:swap;
-  src:url('fonts/cairo-arabic.woff2') format('woff2');
-  unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;
-}
-@font-face{
-  font-family:'Cairo';
-  font-style:normal;
-  font-weight:200 900;
-  font-display:swap;
-  src:url('fonts/cairo-latin.woff2') format('woff2');
-  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
+
 :root{
   --cream:#f7eddd;
   --cream-2:#efe0c8;
+  --paper:#fffdf8;
   --brown:#3d2413;
   --brown-2:#5b3a22;
   --gold:#c2963c;
   --gold-lt:#e8c887;
   --gold-dk:#96702a;
+  --line:rgba(150,112,42,.16);
+  --line-2:rgba(150,112,42,.28);
+  --r-lg:18px;
+  --r:14px;
+  --r-sm:10px;
+  --sh-1:0 1px 2px rgba(61,36,19,.05);
+  --sh-2:0 6px 18px rgba(61,36,19,.09);
+  --sh-3:0 14px 34px rgba(61,36,19,.15);
+  --bar:48px;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;
-  background:
-    radial-gradient(120% 60% at 50% 0%, #fdf7ea 0%, rgba(253,247,234,0) 62%),
-    radial-gradient(90% 50% at 50% 100%, #eeddc2 0%, rgba(238,221,194,0) 70%),
-    var(--cream);
+  background:var(--cream);
   color:var(--brown);
   font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-weight:500;
   -webkit-font-smoothing:antialiased;
   min-height:100vh;
-  padding-top:34px;
+  padding-top:calc(var(--bar) + env(safe-area-inset-top));
 }
-/* ornate frame, like the printed menu */
-/* top ticker */
-.ticker{
-  position:fixed;top:0;left:0;right:0;height:34px;z-index:50;
-  background:#3d2413;
-  border-bottom:1px solid rgba(232,200,135,.38);
-  overflow:hidden;
+
+/* app bar */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:40;
+  height:calc(var(--bar) + env(safe-area-inset-top));
+  padding:env(safe-area-inset-top) 12px 0;
+  display:flex;align-items:center;gap:10px;
+  background:rgba(247,237,221,.94);
+  -webkit-backdrop-filter:saturate(1.4) blur(12px);
+  backdrop-filter:saturate(1.4) blur(12px);
+  border-bottom:1px solid var(--line-2);
 }
-.ticker-track{
-  position:absolute;top:0;right:0;height:34px;
-  display:flex;align-items:center;
-  width:max-content;
-  animation:tickerScroll 44s linear infinite;
+.navbtn{
+  flex:0 0 auto;width:40px;height:40px;padding:0;
+  display:flex;align-items:center;justify-content:center;
+  border:0;border-radius:var(--r-sm);background:transparent;
+  color:var(--brown);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .15s ease;
 }
-.ticker-item{
-  display:block;white-space:nowrap;
-  padding-inline-start:2.6em;
-  font-size:12px;font-weight:600;line-height:34px;
-  color:#f7eddc;
+.navbtn svg{width:21px;height:21px;display:block}
+.navbtn:hover{background:rgba(150,112,42,.10)}
+.navbtn:active{background:rgba(150,112,42,.18)}
+.navbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tb-brand{
+  display:flex;align-items:center;gap:8px;
+  margin-inline-start:2px;text-decoration:none;color:var(--brown);
+  font-size:13.5px;font-weight:700;letter-spacing:.01em;
 }
-.ticker-item::before{content:"\2022";margin-inline-end:.85em;color:#e8c887;opacity:.75}
-@keyframes tickerScroll{
-  from{transform:translateX(0)}
-  to{transform:translateX(50%)}
+.tb-brand img{width:24px;height:24px;display:block;border-radius:50%}
+.tb-right{margin-inline-start:auto;display:flex;align-items:center;gap:6px}
+.tb-cart{
+  display:none;align-items:center;gap:6px;
+  min-height:34px;padding:0 11px;border-radius:999px;
+  border:1px solid var(--line-2);background:var(--paper);
+  color:var(--brown);font-size:12.5px;font-weight:800;
+  text-decoration:none;direction:ltr;
 }
-@media (prefers-reduced-motion:reduce){
-  .ticker{height:auto;min-height:34px}
-  .ticker-track{position:static;width:auto;height:auto;animation:none;transform:none;display:block}
-  .ticker-item{display:none}
-  .ticker-item:first-child{display:block;white-space:normal;text-align:center;line-height:1.6;padding:7px 16px}
-  .ticker-item:first-child::before{content:none}
-}
-.frame,.frame::after{position:fixed;pointer-events:none;border-radius:18px}
-.frame{inset:9px;top:43px;border:1.5px solid rgba(194,150,60,.55);z-index:3}
-.frame::after{content:"";inset:5px;border:1px solid rgba(194,150,60,.22)}
-.orn{position:fixed;width:46px;height:46px;z-index:3;pointer-events:none;opacity:.75}
-.orn svg{width:100%;height:100%;display:block}
-.orn.tr{top:43px;right:9px}
-.orn.tl{top:9px;left:9px;transform:scaleX(-1)}
-.orn.br{bottom:9px;right:9px;transform:scaleY(-1)}
-.orn.bl{bottom:9px;left:9px;transform:scale(-1,-1)}
-.wrap{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:34px 20px 40px}
-header{text-align:center}
-.logo{
-  width:92px;height:92px;display:block;margin:0 auto;
-  filter:drop-shadow(0 3px 5px rgba(61,36,19,.22));
-}
+.tb-cart.on{display:flex}
+.tb-cart svg{width:16px;height:16px;display:block;color:var(--gold-dk)}
+.tb-cart b{font-variant-numeric:tabular-nums}
+
+/* hero */
+.hero{max-width:460px;margin:0 auto}
+.hero-img{display:block;width:100%;height:auto}
+.brand{max-width:460px;margin:0 auto;padding:0 22px;text-align:center}
 h1{
-  margin:14px 0 0;
-  font-size:clamp(25px,7.6vw,31px);
-  font-weight:700;
-  line-height:1.25;
+  margin:0;
+  font-size:clamp(27px,7.4vw,33px);
+  font-weight:800;
+  line-height:1.2;
+  letter-spacing:-.01em;
   color:var(--brown);
 }
 .en{
-  margin:2px 0 0;
-  font-size:13px;
-  font-weight:600;
-  letter-spacing:.3em;
+  margin:7px 0 0;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.42em;
   color:var(--gold-dk);
   direction:ltr;
   text-transform:uppercase;
 }
-.rule{
-  position:relative;width:132px;height:1px;margin:18px auto 0;
-  background:linear-gradient(90deg,rgba(194,150,60,0),var(--gold),rgba(194,150,60,0));
-}
-.rule::after{
-  content:"";position:absolute;top:-3.5px;left:50%;width:7px;height:7px;
-  margin-left:-3.5px;transform:rotate(45deg);
-  background:var(--gold);border-radius:1px;
-}
-.bio{
-  margin:14px auto 0;max-width:318px;
-  font-size:13.5px;line-height:1.85;font-weight:500;
-  color:var(--brown);
+.hero-line{
+  margin:11px auto 0;max-width:330px;
+  font-size:13px;line-height:1.7;font-weight:600;
+  color:var(--brown-2);
   text-wrap:pretty;
 }
-.actions{display:grid;gap:12px;margin:28px 0 0}
+.wrap{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:24px 20px 40px}
+
+/* action buttons */
+.actions{display:grid;gap:10px;margin:22px 0 0}
 .btn{
   display:flex;align-items:center;gap:12px;
-  min-height:62px;padding:11px 14px;
-  border-radius:14px;
+  min-height:60px;padding:11px 14px;
+  border-radius:var(--r);
   text-decoration:none;
   -webkit-tap-highlight-color:transparent;
-  transition:transform .08s ease, box-shadow .12s ease;
+  transition:transform .12s ease, box-shadow .18s ease, background .15s ease;
 }
-.btn:active{transform:scale(.985)}
+.btn:active{transform:scale(.992)}
 .btn-call{
   background:linear-gradient(180deg,#4b2d18,#3a2111);
   border:1px solid #2b170a;
   color:#f7e8ca;
-  box-shadow:0 2px 0 rgba(43,23,10,.35),inset 0 1px 0 rgba(255,255,255,.08);
+  box-shadow:var(--sh-1);
 }
 .branch{
   display:flex;align-items:center;gap:10px;
-  padding:11px 14px;border-radius:14px;
+  padding:11px 14px;border-radius:var(--r);
   background:linear-gradient(180deg,#4b2d18,#3a2111);
   border:1px solid #2b170a;
-  box-shadow:0 2px 0 rgba(43,23,10,.35),inset 0 1px 0 rgba(255,255,255,.08);
+  box-shadow:var(--sh-1);
+  transition:box-shadow .18s ease;
 }
+.branch:hover{box-shadow:var(--sh-2)}
 .branch .btn-call{flex:1 1 auto;min-width:0;min-height:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;color:#f7e8ca}
 .side{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px}
 .side .num{display:block;color:var(--gold-lt);text-decoration:none}
 .btn-map{
   display:flex;align-items:center;justify-content:center;gap:4px;
-  width:100%;min-height:38px;padding:6px;
-  border-radius:9px;
-  background:rgba(232,200,135,.13);
-  border:1px solid rgba(232,200,135,.42);
+  width:100%;min-height:36px;padding:6px;
+  border-radius:var(--r-sm);
+  background:rgba(232,200,135,.12);
+  border:1px solid rgba(232,200,135,.38);
   color:#f2dfbc;text-decoration:none;
   font-size:11.5px;font-weight:700;
   -webkit-tap-highlight-color:transparent;
+  transition:background .15s ease;
 }
 .btn-map svg{width:13px;height:13px;flex:0 0 auto;display:block}
-.btn-map:active{background:rgba(232,200,135,.22)}
+.btn-map:hover{background:rgba(232,200,135,.2)}
+.btn-map:active{background:rgba(232,200,135,.28)}
 .btn-social{
   position:relative;
-  background:#fbf4e6;
-  border:1px solid rgba(194,150,60,.55);
+  background:var(--paper);
+  border:1px solid var(--line-2);
   color:var(--brown);
   font-weight:600;font-size:16px;
-  box-shadow:0 1px 2px rgba(61,36,19,.07);
+  box-shadow:var(--sh-1);
 }
+.btn-social:hover{box-shadow:var(--sh-2);border-color:rgba(150,112,42,.42)}
 .btn-social .lbl{flex:1;text-align:center;padding-inline-start:38px}
 .ico{
   flex:0 0 auto;width:38px;height:38px;border-radius:50%;
@@ -198,54 +190,45 @@ h1{
 }
 .ico svg{width:20px;height:20px;display:block}
 .btn-call .ico{background:rgba(232,200,135,.14);color:var(--gold-lt)}
-.btn-social .ico{position:absolute;top:50%;right:14px;transform:translateY(-50%);background:rgba(194,150,60,.16);color:var(--brown)}
-.btn-social .out{position:absolute;top:50%;left:16px;transform:translateY(-50%);color:rgba(150,112,42,.55)}
+.btn-social .ico{position:absolute;top:50%;right:14px;transform:translateY(-50%);background:rgba(194,150,60,.14);color:var(--brown)}
+.btn-social .out{position:absolute;top:50%;left:16px;transform:translateY(-50%);color:rgba(150,112,42,.5)}
 .btn-social .out svg{width:15px;height:15px;display:block}
 .txt{flex:1;min-width:0;text-align:right}
 .name{display:block;font-size:16.5px;font-weight:700;line-height:1.3}
-.addr{display:block;font-size:11.5px;line-height:1.4;margin-top:2px;opacity:.62}
+.addr{display:block;font-size:11.5px;line-height:1.45;margin-top:2px;opacity:.62}
 .num{
   flex:0 0 auto;font-size:15px;font-weight:700;letter-spacing:.04em;
   color:var(--gold-lt);direction:ltr;font-variant-numeric:tabular-nums;
 }
 .sec{
-  display:flex;align-items:center;gap:12px;
-  margin:34px 0 16px;
-  color:var(--gold-dk);font-size:15px;font-weight:700;
+  margin:34px 0 14px;
+  font-size:17.5px;font-weight:800;letter-spacing:-.005em;
+  color:var(--brown);text-align:start;
 }
-.sec::before,.sec::after{
-  content:"";flex:1;height:1px;
-  background:linear-gradient(90deg,rgba(194,150,60,0),var(--gold),rgba(194,150,60,0));
-}
-.sec span{padding:0 2px}
 .card{
   margin:0 0 16px;padding:6px;
-  background:#fffaf0;
-  border:1px solid rgba(194,150,60,.55);
-  border-radius:16px;
-  box-shadow:0 3px 10px rgba(61,36,19,.09);
+  background:var(--paper);
+  border:1px solid var(--line-2);
+  border-radius:var(--r);
+  box-shadow:var(--sh-1);
 }
 .card img{
   display:block;width:100%;height:auto;
-  border-radius:11px;cursor:zoom-in;
+  border-radius:var(--r-sm);cursor:zoom-in;
 }
 /* footer contact */
 .contact{margin:38px 0 0}
 .contact-h{
-  margin:0 0 14px;text-align:center;
+  margin:0 0 12px;text-align:center;
   font-size:12.5px;font-weight:700;line-height:1.65;
   color:var(--gold-dk);
 }
-.contact-h::before{
-  content:"";display:block;width:120px;height:1px;margin:0 auto 14px;
-  background:linear-gradient(90deg,rgba(194,150,60,0),var(--gold),rgba(194,150,60,0));
-}
 .crow{
   display:flex;align-items:center;gap:8px;
-  margin:0 0 10px;padding:8px 12px;
-  border-radius:12px;
-  background:rgba(255,250,240,.72);
-  border:1px solid rgba(194,150,60,.32);
+  margin:0 0 8px;padding:8px 12px;
+  border-radius:var(--r-sm);
+  background:var(--paper);
+  border:1px solid var(--line);
 }
 .crow:last-child{margin-bottom:0}
 .cnum{
@@ -254,19 +237,20 @@ h1{
   color:var(--brown-2);font-variant-numeric:tabular-nums;
 }
 .cbtn{
-  flex:0 0 auto;width:42px;height:42px;border-radius:50%;
+  flex:0 0 auto;width:40px;height:40px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;
-  background:#fbf4e6;border:1px solid rgba(194,150,60,.5);
+  background:rgba(194,150,60,.08);border:1px solid var(--line-2);
   color:var(--brown-2);text-decoration:none;
   -webkit-tap-highlight-color:transparent;
+  transition:background .15s ease;
 }
-.cbtn svg{width:19px;height:19px;display:block}
-.cbtn:active{background:#f2e3c9}
-.cbtn.wa{color:#3f7a52;border-color:rgba(63,122,82,.42)}
+.cbtn svg{width:18px;height:18px;display:block}
+.cbtn:hover{background:rgba(194,150,60,.18)}
+.cbtn.wa{color:#3f7a52;border-color:rgba(63,122,82,.35)}
 /* full size view */
 .lb{
   position:fixed;inset:0;z-index:60;display:none;
-  background:rgba(24,14,7,.95);
+  background:rgba(24,14,7,.96);
   overflow:auto;-webkit-overflow-scrolling:touch;
   padding:58px 0 26px;
 }
@@ -284,9 +268,69 @@ h1{
   cursor:pointer;-webkit-tap-highlight-color:transparent;
 }
 @media (min-width:520px){
-  .wrap{padding-top:44px}
-  .logo{width:104px;height:104px}
+  .wrap{padding-top:28px}
 }
+/* search */
+.sbtn{width:40px}
+.search{position:fixed;inset:0;z-index:60;visibility:hidden;pointer-events:none}
+.search.on{visibility:visible;pointer-events:auto}
+.search-bg{position:absolute;inset:0;background:rgba(24,14,7,.5);opacity:0;transition:opacity .18s ease}
+.search.on .search-bg{opacity:1}
+.search-sheet{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  background:var(--cream);
+  padding-top:env(safe-area-inset-top);
+  opacity:0;transform:translateY(-6px);
+  transition:opacity .18s ease,transform .2s ease;
+  outline:none;
+}
+.search.on .search-sheet{opacity:1;transform:none}
+.search-top{
+  flex:0 0 auto;display:flex;align-items:center;gap:8px;
+  padding:9px 12px;border-bottom:1px solid var(--line-2);
+  background:rgba(247,237,221,.96);
+}
+.sico{flex:0 0 auto;width:20px;height:20px;display:flex;align-items:center;justify-content:center;color:var(--gold-dk)}
+.sico svg{width:19px;height:19px;display:block}
+.sinput{
+  flex:1 1 auto;min-width:0;border:0;background:transparent;outline:none;
+  font:inherit;font-size:15.5px;font-weight:600;color:var(--brown);padding:7px 2px;
+}
+.sinput::placeholder{color:rgba(150,112,42,.6);font-weight:500}
+.sclear{
+  flex:0 0 auto;width:30px;height:30px;padding:0;border:0;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(150,112,42,.14);color:var(--brown-2);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.sclear svg{width:13px;height:13px;display:block}
+.sclear:active{background:rgba(150,112,42,.24)}
+.scancel{
+  flex:0 0 auto;padding:6px 4px;border:0;background:transparent;
+  color:var(--gold-dk);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+}
+.search-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px 16px calc(96px + env(safe-area-inset-bottom))}
+.sr-hint{margin:2px 2px 12px;font-size:12px;font-weight:600;color:var(--gold-dk)}
+.sr-count{margin:2px 2px 10px;font-size:12px;font-weight:600;color:var(--gold-dk)}
+.sr-sec{display:block;margin-top:2px;font-size:11px;font-weight:600;color:var(--gold-dk);opacity:.9}
+.sr-empty{margin:22px 4px 0;text-align:center}
+.sr-empty b{display:block;font-size:15.5px;font-weight:800;color:var(--brown)}
+.sr-empty span{display:block;margin-top:7px;font-size:12.5px;line-height:1.7;color:var(--gold-dk)}
+.sr-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.sr-chip{
+  min-height:38px;padding:0 14px;border-radius:999px;
+  border:1px solid var(--line-2);background:var(--paper);
+  color:var(--brown);font:inherit;font-size:12.5px;font-weight:700;
+  cursor:pointer;box-shadow:var(--sh-1);
+  -webkit-tap-highlight-color:transparent;
+}
+.sr-chip:hover{border-color:rgba(150,112,42,.44)}
+.sr-chip:active{background:#fbf4e6}
+@media (prefers-reduced-motion:reduce){
+  .btn,.branch,.cbtn,.btn-map,.navbtn{transition:none}
+}
+
 /* menu:start */
 .menu{margin:0}
 .tiles{
@@ -294,14 +338,16 @@ h1{
 }
 .tile{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
-  min-height:134px;padding:14px 12px;
-  border:1px solid rgba(194,150,60,.45);border-radius:16px;
-  background:rgba(255,250,240,.75);
+  min-height:132px;padding:14px 12px;
+  border:1px solid var(--line-2);border-radius:var(--r);
+  background:var(--paper);
   font:inherit;color:var(--brown);text-align:center;cursor:pointer;
   -webkit-tap-highlight-color:transparent;
-  transition:background .15s ease,border-color .15s ease,transform .15s ease;
+  box-shadow:var(--sh-1);
+  transition:background .15s ease,border-color .15s ease,box-shadow .18s ease,transform .12s ease;
 }
-.tile:active{background:#fffaf0;border-color:rgba(194,150,60,.7);transform:scale(.985)}
+.tile:hover{border-color:rgba(150,112,42,.44);box-shadow:var(--sh-2)}
+.tile:active{background:#fbf4e6;border-color:rgba(150,112,42,.5);transform:scale(.994);box-shadow:var(--sh-1)}
 .tile:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .tile-nm{
   font-size:16px;font-weight:700;line-height:1.4;
@@ -314,12 +360,13 @@ h1{
 .items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
 .it{
   display:flex;align-items:stretch;gap:10px;
-  padding:9px;border-radius:14px;
-  background:#fffdf8;border:1px solid rgba(150,112,42,.18);
-  box-shadow:0 1px 0 rgba(90,62,27,.04);
+  padding:9px;border-radius:var(--r);
+  background:var(--paper);border:1px solid var(--line);
+  box-shadow:var(--sh-1);
+  transition:border-color .15s ease,box-shadow .18s ease;
 }
 .ph{
-  flex:0 0 auto;width:92px;height:92px;border-radius:12px;overflow:hidden;
+  flex:0 0 auto;width:92px;height:92px;border-radius:var(--r-sm);overflow:hidden;
   position:relative;display:block;background:#efe6d6;
 }
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
@@ -421,7 +468,7 @@ h1{
 .panel-back:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .panel-title{
   flex:1 1 auto;min-width:0;margin:0;
-  font-size:15.5px;font-weight:700;color:var(--brown);text-align:start;
+  font-size:16px;font-weight:800;letter-spacing:-.005em;color:var(--brown);text-align:start;
 }
 .panel-body{
   flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
@@ -451,10 +498,10 @@ h1{
 .cartbar.on{transform:none;opacity:1;pointer-events:auto}
 .cartbar .cw{flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#f0c96a}
 .cartbar svg.ci{width:30px;height:30px;display:block;flex:0 0 auto;filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
-.cartbar .cw.pop{animation:popW .42s cubic-bezier(.2,1.5,.4,1)}
-.cartbar .cn.pop{animation:popN .42s cubic-bezier(.2,1.5,.4,1)}
-@keyframes popW{0%{transform:scale(1)}35%{transform:scale(1.28) rotate(-6deg)}70%{transform:scale(.96)}100%{transform:scale(1)}}
-@keyframes popN{0%{transform:scale(1)}35%{transform:scale(1.45)}70%{transform:scale(.95)}100%{transform:scale(1)}}
+.cartbar .cw.pop{animation:popW .34s ease-out}
+.cartbar .cn.pop{animation:popN .34s ease-out}
+@keyframes popW{0%{transform:scale(1)}40%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes popN{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
 .cartbar .cl{flex:1 1 auto;min-width:0;font-size:15px}
 .cartbar .cn{order:-1;
   min-width:28px;height:28px;padding:0 7px;border-radius:999px;
@@ -614,9 +661,7 @@ h1{
   font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums;
 }
 
-/* the fixed ticker sits under the cart bar; page and panels clear both */
-.ticker{top:env(safe-area-inset-top)}
-body{padding-top:calc(102px + env(safe-area-inset-top))}
+/* page and panels clear the fixed app bar and the cart bar */
 .panel-sheet{padding-top:env(safe-area-inset-top)}
 .panel-cart .panel-sheet{padding-top:0}
 .panel-top{padding:10px 14px}
@@ -693,31 +738,12 @@ body{padding-top:calc(102px + env(safe-area-inset-top))}
 .locnote.bad{color:#a8322a}
 
 /* side menu (drawer) */
-.navbtn{
-  position:fixed;top:calc(env(safe-area-inset-top) + 48px);right:60px;z-index:45;
-  width:40px;height:40px;padding:0;border-radius:12px;
-  display:flex;align-items:center;justify-content:center;
-  background:var(--brown);
-  border:1.5px solid var(--gold);
-  color:var(--gold-lt);
-  box-shadow:0 3px 10px rgba(61,36,19,.38),0 0 0 3px rgba(247,237,221,.95);
-  cursor:pointer;-webkit-tap-highlight-color:transparent;
-  transition:transform .22s ease,opacity .18s ease,background .15s ease;
-}
-.navbtn svg{width:20px;height:20px;display:block}
-.navbtn:active{background:#2c1a0d}
-.navbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-/* it slides out of the way while reading, so it never sits on the content you are looking at */
-.navbtn.away{transform:translateY(-150%);opacity:0;pointer-events:none}
 .flame{
   display:inline-block;flex:0 0 auto;
   width:18px;height:18px;vertical-align:-3px;color:var(--gold-dk);
 }
 .tile-nm .flame{width:17px;height:17px;margin-inline-start:5px}
 .panel-title .flame{width:16px;height:16px;margin-inline-start:6px;vertical-align:-2px}
-@media (min-width:520px){
-  .navbtn{right:calc(50% - 230px + 16px)}
-}
 .drawer{position:fixed;inset:0;z-index:59;visibility:hidden;pointer-events:none}
 .drawer.on{visibility:visible;pointer-events:auto}
 .drawer-bg{
@@ -811,48 +837,27 @@ body{padding-top:calc(102px + env(safe-area-inset-top))}
 </head>
 <body>
 
-<!-- two identical runs of the same line: the animation shifts exactly one run, so the loop has no seam -->
-<div class="ticker" role="note" aria-label="مخبوزات النادي الطعم اللي بيجمعنا">
-  <div class="ticker-track" aria-hidden="true">
-    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
-    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
-    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
-    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
-    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
-    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
-    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
-    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
-    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
-    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
-    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
-    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
-    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
-    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
-    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
-    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
-    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
-    <span class="ticker-item">مخبوزات النادي الطعم اللي بيجمعنا</span>
-  </div>
+<div class="topbar">
+  <button type="button" class="navbtn" id="navBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="drawer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <button type="button" class="navbtn sbtn" id="searchBtn" aria-label="ابحث في المنيو" aria-controls="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+  </button>
+  <a class="tb-brand" href="#top" aria-label="مخبوزات النادي"><img src="img/logo.png?v=3" width="26" height="26" alt=""></a>
 </div>
 
-<div class="frame" aria-hidden="true"></div>
-<div class="orn tr" aria-hidden="true"><svg viewBox="0 0 46 46" fill="none" stroke="#c2963c" stroke-width="1.4"><path d="M18 0A28 28 0 0 0 46 28"/><path d="M8 0A38 38 0 0 0 46 38" stroke-opacity=".45"/><circle cx="14" cy="14" r="1.5" fill="#c2963c" stroke="none" stroke-opacity="1"/></svg></div>
-<div class="orn tl" aria-hidden="true"><svg viewBox="0 0 46 46" fill="none" stroke="#c2963c" stroke-width="1.4"><path d="M18 0A28 28 0 0 0 46 28"/><path d="M8 0A38 38 0 0 0 46 38" stroke-opacity=".45"/><circle cx="14" cy="14" r="1.5" fill="#c2963c" stroke="none" stroke-opacity="1"/></svg></div>
-<div class="orn br" aria-hidden="true"><svg viewBox="0 0 46 46" fill="none" stroke="#c2963c" stroke-width="1.4"><path d="M18 0A28 28 0 0 0 46 28"/><path d="M8 0A38 38 0 0 0 46 38" stroke-opacity=".45"/><circle cx="14" cy="14" r="1.5" fill="#c2963c" stroke="none" stroke-opacity="1"/></svg></div>
-<div class="orn bl" aria-hidden="true"><svg viewBox="0 0 46 46" fill="none" stroke="#c2963c" stroke-width="1.4"><path d="M18 0A28 28 0 0 0 46 28"/><path d="M8 0A38 38 0 0 0 46 38" stroke-opacity=".45"/><circle cx="14" cy="14" r="1.5" fill="#c2963c" stroke="none" stroke-opacity="1"/></svg></div>
+<header class="hero" id="top">
+  <img class="hero-img" src="img/hero.jpg?v=1" width="900" height="680" alt="فطيرة طازجة من مخبوزات النادي" fetchpriority="high" decoding="async">
+</header>
+
+<div class="brand">
+  <h1>مخبوزات النادي</h1>
+  <p class="en">Club Bakery</p>
+  <p class="hero-line">طازج كل يوم من فرعي العبور وحلمية الزيتون</p>
+</div>
 
 <main class="wrap">
-  <button type="button" class="navbtn" id="navBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="drawer">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-  </button>
-
-  <header>
-    <img class="logo" src="img/logo.png?v=3" width="92" height="92" alt="مخبوزات النادي">
-    <h1>مخبوزات النادي</h1>
-    <p class="en">Club Bakery</p>
-    <div class="rule" aria-hidden="true"></div>
-    <p class="bio">نقدم تجربة متكاملة من المخبوزات، بتنوع يناسب مختلف الأذواق، واهتمام بكل تفصيلة من اختيار المكونات حتى جودة المنتج</p>
-  </header>
 
   <nav class="actions">
     <div class="branch">
@@ -1041,6 +1046,21 @@ body{padding-top:calc(102px + env(safe-area-inset-top))}
         </div>
       </details>
     </div>
+  </div>
+</div>
+
+<div class="search" id="search" aria-hidden="true">
+  <div class="search-bg" id="searchBg"></div>
+  <div class="search-sheet" role="dialog" aria-modal="true" aria-label="البحث في المنيو" tabindex="-1" id="searchSheet">
+    <div class="search-top">
+      <span class="sico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></span>
+      <input id="searchInput" class="sinput" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="دوّر على صنف: باتيه، فطير، كوكيز…" aria-label="ابحث في المنيو">
+      <button type="button" class="sclear" id="searchClear" aria-label="مسح البحث" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <button type="button" class="scancel" id="searchClose">إلغاء</button>
+    </div>
+    <div class="search-body" id="searchBody"></div>
   </div>
 </div>
 
@@ -1689,7 +1709,7 @@ body{padding-top:calc(102px + env(safe-area-inset-top))}
   </div>
 </div>
 
-<script type="application/json" id="menuData">{"sections":[{"id":"pate-fater","name":"الباتيه - الفطير","items":[{"n":"باتيه (جبنة-رومي)","p":"20","u":"قطعة"},{"n":"باتيه (جبنة وزيتون-شيكولاتة)","p":"20","u":"قطعة"},{"n":"كرواسون (سادة-رومي-هوت دوج)","p":"20","u":"قطعة"},{"n":"رول مكس (جبن وبسطرمة)","p":"40","u":"قطعة"},{"n":"رول (جبن وسوسيس)","p":"40","u":"قطعة"},{"n":"رول (جبن وخضار)","p":"30","u":"قطعة"},{"n":"فطيرة صغيرة","p":"15","u":"قطعة"},{"n":"فطيرة وسط","p":"40","u":"قطعة"},{"n":"فطيرة كبيرة","p":"60","u":"قطعة"},{"n":"فطيرة كبيرة سمن بلدي","p":"140","u":"قطعة"}]},{"id":"qors","name":"القرص","items":[{"n":"قرص (عجوة-سكر وقرفة)","p":"8","u":"قطعة"},{"n":"قرص (مضفر-سميط)","p":"8","u":"قطعة"},{"n":"قرص بالزبدة (سادة-شمر ووينسون)","p":"8","u":"قطعة"}]},{"id":"dessert","name":"الديزرت","items":[{"n":"ميني دوناتس","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ميني دونت بامبوليني","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ميني اكلير (كاستر-نوتيلا)","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ميني سينابون صوصات","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ميني سينابون قرفه وسكر","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ميني دنش","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ميني كرواسون نوتيلا","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ميني كرواسون شوكلت شيبس","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"اكلير","p":"25","u":"قطعة"},{"n":"قطعة دوناتس","p":"20","u":"قطعة"},{"n":"قطعة دونت محشي كبير","p":"30","u":"قطعة"}]},{"id":"whole-grains","name":"قسم الحبوب الكاملة","items":[{"n":"ميني باتيه سوسيس","p":"250","u":"كيلو","o":[{"l":"كيلو","p":250},{"l":"نص كيلو","p":125},{"l":"ربع كيلو","p":63}]},{"n":"ميني باتيه جبنة كيري وبسطرمة","p":"250","u":"كيلو","o":[{"l":"كيلو","p":250},{"l":"نص كيلو","p":125},{"l":"ربع كيلو","p":63}]},{"n":"ميني باتيه مكس جبن","p":"250","u":"كيلو","o":[{"l":"كيلو","p":250},{"l":"نص كيلو","p":125},{"l":"ربع كيلو","p":63}]},{"n":"ميني بيتزا مكس جبن","p":"250","u":"كيلو","o":[{"l":"كيلو","p":250},{"l":"نص كيلو","p":125},{"l":"ربع كيلو","p":63}]},{"n":"ميني باتيه سادة","p":"250","u":"كيلو","o":[{"l":"كيلو","p":250},{"l":"نص كيلو","p":125},{"l":"ربع كيلو","p":63}]},{"n":"بوريك جبنة بيضاء","p":"250","u":"كيلو","o":[{"l":"كيلو","p":250},{"l":"نص كيلو","p":125},{"l":"ربع كيلو","p":63}]},{"n":"بوريك جبنه رومي","p":"250","u":"كيلو","o":[{"l":"كيلو","p":250},{"l":"نص كيلو","p":125},{"l":"ربع كيلو","p":63}]},{"n":"ميني ساندوتش جبن","p":"250","u":"كيلو","o":[{"l":"كيلو","p":250},{"l":"نص كيلو","p":125},{"l":"ربع كيلو","p":63}]},{"n":"منين سادة حبوب كاملة","p":"190","u":"كيلو","o":[{"l":"كيلو","p":190},{"l":"نص كيلو","p":95},{"l":"ربع كيلو","p":48}]},{"n":"منين شوفان-منين تمر","p":"190","u":"كيلو","o":[{"l":"كيلو","p":190},{"l":"نص كيلو","p":95},{"l":"ربع كيلو","p":48}]},{"n":"ملفوف تمر","p":"190","u":"كيلو","o":[{"l":"كيلو","p":190},{"l":"نص كيلو","p":95},{"l":"ربع كيلو","p":48}]},{"n":"شرايح حبة كاملة سادة","p":"190","u":"كيلو","o":[{"l":"كيلو","p":190},{"l":"نص كيلو","p":95},{"l":"ربع كيلو","p":48}]},{"n":"شرايح كتان-شرايح شعير","p":"190","u":"كيلو","o":[{"l":"كيلو","p":190},{"l":"نص كيلو","p":95},{"l":"ربع كيلو","p":48}]},{"n":"شرايح حبوب كاملة (السبع حبات)","p":"190","u":"كيلو","o":[{"l":"كيلو","p":190},{"l":"نص كيلو","p":95},{"l":"ربع كيلو","p":48}]},{"n":"شرايح سن","p":"190","u":"كيلو","o":[{"l":"كيلو","p":190},{"l":"نص كيلو","p":95},{"l":"ربع كيلو","p":48}]},{"n":"بسكويت العيد حبة كاملة","p":"250","u":"كيلو","o":[{"l":"كيلو","p":250},{"l":"نص كيلو","p":125},{"l":"ربع كيلو","p":63}]},{"n":"كوكيز حبة كاملة شوكليت شيبس","p":"250","u":"كيلو","o":[{"l":"كيلو","p":250},{"l":"نص كيلو","p":125},{"l":"ربع كيلو","p":63}]},{"n":"مكس دايت طبق (مشكل بسكويت)","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"باتون حبة كاملة-باتون شوفان","p":"140","u":"كيلو","o":[{"l":"كيلو","p":140},{"l":"نص كيلو","p":70},{"l":"ربع كيلو","p":35}]},{"n":"بقسماط شوفان","p":"170","u":"كيلو","o":[{"l":"كيلو","p":170},{"l":"نص كيلو","p":85},{"l":"ربع كيلو","p":43}]},{"n":"بقسماط سادة حبة كاملة","p":"170","u":"كيلو","o":[{"l":"كيلو","p":170},{"l":"نص كيلو","p":85},{"l":"ربع كيلو","p":43}]}]},{"id":"boxes","name":"بوكسات مخبوزات النادي","items":[{"n":"ميكس حادق 1 كجم","p":"220","u":"بوكس"},{"n":"ميكس حلو 1 كجم","p":"220","u":"بوكس"},{"n":"ميكس حلو وحادق 1,5 كجم","p":"330","u":"بوكس"}]},{"id":"pastries","name":"المعجنات","items":[{"n":"ساليزون مكس جبن","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ساليزون لانشون وجبنة","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ساليزون تونة - شاورما","p":"450","u":"كيلو","o":[{"l":"كيلو","p":450},{"l":"نص كيلو","p":225},{"l":"ربع كيلو","p":113}]},{"n":"ساليزون روز بيف-ستربس","p":"450","u":"كيلو","o":[{"l":"كيلو","p":450},{"l":"نص كيلو","p":225},{"l":"ربع كيلو","p":113}]},{"n":"ساليزون تركي مدخن","p":"450","u":"كيلو","o":[{"l":"كيلو","p":450},{"l":"نص كيلو","p":225},{"l":"ربع كيلو","p":113}]},{"n":"مناقيش لحوم (بسطرمة-سوسيس)","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"بوريك رومي-شيدر","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"بوريك جبنة بيضاء","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ميني باتيه جبنة-جبنة وزيتون","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ميني باتيه جبنة وزعتر","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ميني باتيه سوسيس","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ميني بيتزا جبن وخضار","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ميني باتيه حشو أطراف","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"سنفورة كيري","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"سنفورة لحوم (ستربس-سوسيس)","p":"380","u":"كيلو","o":[{"l":"كيلو","p":380},{"l":"نص كيلو","p":190},{"l":"ربع كيلو","p":95}]},{"n":"سنفورة لحوم بسطرمة","p":"380","u":"كيلو","o":[{"l":"كيلو","p":380},{"l":"نص كيلو","p":190},{"l":"ربع كيلو","p":95}]},{"n":"بيتزا صاج تونة-ستربس","p":"360","u":"كيلو","o":[{"l":"كيلو","p":360},{"l":"نص كيلو","p":180},{"l":"ربع كيلو","p":90}]},{"n":"بيتزا صاج سوسيس- بسطرمة","p":"360","u":"كيلو","o":[{"l":"كيلو","p":360},{"l":"نص كيلو","p":180},{"l":"ربع كيلو","p":90}]},{"n":"لبنة شاورما-سوسيس-بسطرمة","p":"40","u":"قطعة"},{"n":"قشطلة سادة-عجوة","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"قشطلة ملبن - جبنة","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]}]},{"id":"baqsmat","name":"البقسماط","items":[{"n":"بقسماط سمسم","p":"140","u":"كيلو","o":[{"l":"كيلو","p":140},{"l":"نص كيلو","p":70},{"l":"ربع كيلو","p":35}]},{"n":"بقسماط سادة","p":"140","u":"كيلو","o":[{"l":"كيلو","p":140},{"l":"نص كيلو","p":70},{"l":"ربع كيلو","p":35}]},{"n":"بقسماط حبة البركة","p":"140","u":"كيلو","o":[{"l":"كيلو","p":140},{"l":"نص كيلو","p":70},{"l":"ربع كيلو","p":35}]},{"n":"بقسماط حرف (s)","p":"160","u":"كيلو","o":[{"l":"كيلو","p":160},{"l":"نص كيلو","p":80},{"l":"ربع كيلو","p":40}]},{"n":"باتون ساليه","p":"160","u":"كيلو","o":[{"l":"كيلو","p":160},{"l":"نص كيلو","p":80},{"l":"ربع كيلو","p":40}]},{"n":"باتون قرفةوسكر","p":"160","u":"كيلو","o":[{"l":"كيلو","p":160},{"l":"نص كيلو","p":80},{"l":"ربع كيلو","p":40}]},{"n":"باتون رومي","p":"180","u":"كيلو","o":[{"l":"كيلو","p":180},{"l":"نص كيلو","p":90},{"l":"ربع كيلو","p":45}]},{"n":"باتون ساليه حلواني","p":"180","u":"كيلو","o":[{"l":"كيلو","p":180},{"l":"نص كيلو","p":90},{"l":"ربع كيلو","p":45}]},{"n":"شرائح رومي-بركة-سبايسي","p":"170","u":"كيلو","o":[{"l":"كيلو","p":170},{"l":"نص كيلو","p":85},{"l":"ربع كيلو","p":43}]},{"n":"فايش شامي صعيدي","p":"170","u":"كيلو","o":[{"l":"كيلو","p":170},{"l":"نص كيلو","p":85},{"l":"ربع كيلو","p":43}]},{"n":"برزيانة","p":"140","u":"كيلو","o":[{"l":"كيلو","p":140},{"l":"نص كيلو","p":70},{"l":"ربع كيلو","p":35}]},{"n":"محلب","p":"140","u":"كيلو","o":[{"l":"كيلو","p":140},{"l":"نص كيلو","p":70},{"l":"ربع كيلو","p":35}]},{"n":"بلمية (سكر-سكر وقرفة)","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]}]},{"id":"biscuits","name":"البسكويت","items":[{"n":"بسكويت فانيليا-برتقال","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"بسكويت نشادر-شيكولاتة","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"بسكويت برازق - تمر","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"كوكيز","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"كوكيز ألماني","p":"260","u":"كيلو","o":[{"l":"كيلو","p":260},{"l":"نص كيلو","p":130},{"l":"ربع كيلو","p":65}]},{"n":"معمول تمر","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"بسكويت شطرنج","p":"260","u":"كيلو","o":[{"l":"كيلو","p":260},{"l":"نص كيلو","p":130},{"l":"ربع كيلو","p":65}]},{"n":"بسكويت قهوة-قرفة","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"بسكويت لوكس","p":"270","u":"كيلو","o":[{"l":"كيلو","p":270},{"l":"نص كيلو","p":135},{"l":"ربع كيلو","p":68}]},{"n":"سابليه-تارت","p":"360","u":"كيلو","o":[{"l":"كيلو","p":360},{"l":"نص كيلو","p":180},{"l":"ربع كيلو","p":90}]},{"n":"بتي فور","p":"300","u":"كيلو","o":[{"l":"كيلو","p":300},{"l":"نص كيلو","p":150},{"l":"ربع كيلو","p":75}]},{"n":"كحك العيد","p":"240","u":"كيلو","o":[{"l":"كيلو","p":240},{"l":"نص كيلو","p":120},{"l":"ربع كيلو","p":60}]},{"n":"غريبة سادة","p":"270","u":"كيلو","o":[{"l":"كيلو","p":270},{"l":"نص كيلو","p":135},{"l":"ربع كيلو","p":68}]},{"n":"غريبة مكسرات","p":"300","u":"كيلو","o":[{"l":"كيلو","p":300},{"l":"نص كيلو","p":150},{"l":"ربع كيلو","p":75}]},{"n":"قراقيش (سادة-شمر-ينسون)","p":"190","u":"كيلو","o":[{"l":"كيلو","p":190},{"l":"نص كيلو","p":95},{"l":"ربع كيلو","p":48}]},{"n":"كعب غزال (ملبن-عجوة)","p":"180","u":"كيلو","o":[{"l":"كيلو","p":180},{"l":"نص كيلو","p":90},{"l":"ربع كيلو","p":45}]},{"n":"منين (ملبن-عجوة)","p":"180","u":"كيلو","o":[{"l":"كيلو","p":180},{"l":"نص كيلو","p":90},{"l":"ربع كيلو","p":45}]},{"n":"قراقيش سمنة بلدي سادة","p":"240","u":"كيلو","o":[{"l":"كيلو","p":240},{"l":"نص كيلو","p":120},{"l":"ربع كيلو","p":60}]},{"n":"قراقيش سمنة بلدي شمر وينسون","p":"240","u":"كيلو","o":[{"l":"كيلو","p":240},{"l":"نص كيلو","p":120},{"l":"ربع كيلو","p":60}]}]},{"id":"cake","name":"الكيك","items":[{"n":"كيك فانيليا-برتقال-شيكولاتة","p":"180","u":"كيلو","o":[{"l":"كيلو","p":180},{"l":"نص كيلو","p":90},{"l":"ربع كيلو","p":45}]},{"n":"كيك ذرة-هوهوز","p":"180","u":"كيلو","o":[{"l":"كيلو","p":180},{"l":"نص كيلو","p":90},{"l":"ربع كيلو","p":45}]},{"n":"كب كيك شيكولاتة-توت","p":"15","u":"قطعة"},{"n":"كب كيك فانيليا-ريد فيليت","p":"15","u":"قطعة"},{"n":"انجلش كيك","p":"70","u":"قطعة"}]}]}</script>
+<script type="application/json" id="menuData">{"sections":[{"id":"pate-fater","name":"الباتيه - الفطير","items":[{"n":"باتيه (جبنة-رومي)","p":"20","u":"قطعة","ph":"img/items/patie.jpg"},{"n":"باتيه (جبنة وزيتون-شيكولاتة)","p":"20","u":"قطعة","ph":"img/items/patie.jpg"},{"n":"كرواسون (سادة-رومي-هوت دوج)","p":"20","u":"قطعة","ph":"img/items/pate-fater-3.jpg"},{"n":"رول مكس (جبن وبسطرمة)","p":"40","u":"قطعة","ph":"img/items/roll.jpg"},{"n":"رول (جبن وسوسيس)","p":"40","u":"قطعة","ph":"img/items/roll.jpg"},{"n":"رول (جبن وخضار)","p":"30","u":"قطعة","ph":"img/items/roll.jpg"},{"n":"فطيرة صغيرة","p":"15","u":"قطعة","ph":"img/items/fatera-1.jpg"},{"n":"فطيرة وسط","p":"40","u":"قطعة","ph":"img/items/fatera-2.jpg"},{"n":"فطيرة كبيرة","p":"60","u":"قطعة","ph":"img/items/fatera-3.jpg"},{"n":"فطيرة كبيرة سمن بلدي","p":"140","u":"قطعة","ph":"img/items/fatera-3.jpg"}]},{"id":"qors","name":"القرص","items":[{"n":"قرص (عجوة-سكر وقرفة)","p":"8","u":"قطعة"},{"n":"قرص (مضفر-سميط)","p":"8","u":"قطعة"},{"n":"قرص بالزبدة (سادة-شمر ووينسون)","p":"8","u":"قطعة"}]},{"id":"dessert","name":"الديزرت","items":[{"n":"ميني دوناتس","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ميني دونت بامبوليني","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ميني اكلير (كاستر-نوتيلا)","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}],"ph":"img/items/dessert-3.jpg"},{"n":"ميني سينابون صوصات","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ميني سينابون قرفه وسكر","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}],"ph":"img/items/dessert-5.jpg"},{"n":"ميني دنش","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}],"ph":"img/items/dessert-6.jpg"},{"n":"ميني كرواسون نوتيلا","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ميني كرواسون شوكلت شيبس","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"اكلير","p":"25","u":"قطعة","ph":"img/items/dessert-9.jpg"},{"n":"قطعة دوناتس","p":"20","u":"قطعة","ph":"img/items/dessert-10.jpg"},{"n":"قطعة دونت محشي كبير","p":"30","u":"قطعة"}]},{"id":"whole-grains","name":"قسم الحبوب الكاملة","items":[{"n":"ميني باتيه سوسيس","p":"250","u":"كيلو","o":[{"l":"كيلو","p":250},{"l":"نص كيلو","p":125},{"l":"ربع كيلو","p":63}]},{"n":"ميني باتيه جبنة كيري وبسطرمة","p":"250","u":"كيلو","o":[{"l":"كيلو","p":250},{"l":"نص كيلو","p":125},{"l":"ربع كيلو","p":63}]},{"n":"ميني باتيه مكس جبن","p":"250","u":"كيلو","o":[{"l":"كيلو","p":250},{"l":"نص كيلو","p":125},{"l":"ربع كيلو","p":63}]},{"n":"ميني بيتزا مكس جبن","p":"250","u":"كيلو","o":[{"l":"كيلو","p":250},{"l":"نص كيلو","p":125},{"l":"ربع كيلو","p":63}]},{"n":"ميني باتيه سادة","p":"250","u":"كيلو","o":[{"l":"كيلو","p":250},{"l":"نص كيلو","p":125},{"l":"ربع كيلو","p":63}]},{"n":"بوريك جبنة بيضاء","p":"250","u":"كيلو","o":[{"l":"كيلو","p":250},{"l":"نص كيلو","p":125},{"l":"ربع كيلو","p":63}]},{"n":"بوريك جبنه رومي","p":"250","u":"كيلو","o":[{"l":"كيلو","p":250},{"l":"نص كيلو","p":125},{"l":"ربع كيلو","p":63}]},{"n":"ميني ساندوتش جبن","p":"250","u":"كيلو","o":[{"l":"كيلو","p":250},{"l":"نص كيلو","p":125},{"l":"ربع كيلو","p":63}]},{"n":"منين سادة حبوب كاملة","p":"190","u":"كيلو","o":[{"l":"كيلو","p":190},{"l":"نص كيلو","p":95},{"l":"ربع كيلو","p":48}]},{"n":"منين شوفان-منين تمر","p":"190","u":"كيلو","o":[{"l":"كيلو","p":190},{"l":"نص كيلو","p":95},{"l":"ربع كيلو","p":48}]},{"n":"ملفوف تمر","p":"190","u":"كيلو","o":[{"l":"كيلو","p":190},{"l":"نص كيلو","p":95},{"l":"ربع كيلو","p":48}]},{"n":"شرايح حبة كاملة سادة","p":"190","u":"كيلو","o":[{"l":"كيلو","p":190},{"l":"نص كيلو","p":95},{"l":"ربع كيلو","p":48}],"ph":"img/items/whole-grains-12.jpg"},{"n":"شرايح كتان-شرايح شعير","p":"190","u":"كيلو","o":[{"l":"كيلو","p":190},{"l":"نص كيلو","p":95},{"l":"ربع كيلو","p":48}]},{"n":"شرايح حبوب كاملة (السبع حبات)","p":"190","u":"كيلو","o":[{"l":"كيلو","p":190},{"l":"نص كيلو","p":95},{"l":"ربع كيلو","p":48}]},{"n":"شرايح سن","p":"190","u":"كيلو","o":[{"l":"كيلو","p":190},{"l":"نص كيلو","p":95},{"l":"ربع كيلو","p":48}]},{"n":"بسكويت العيد حبة كاملة","p":"250","u":"كيلو","o":[{"l":"كيلو","p":250},{"l":"نص كيلو","p":125},{"l":"ربع كيلو","p":63}]},{"n":"كوكيز حبة كاملة شوكليت شيبس","p":"250","u":"كيلو","o":[{"l":"كيلو","p":250},{"l":"نص كيلو","p":125},{"l":"ربع كيلو","p":63}]},{"n":"مكس دايت طبق (مشكل بسكويت)","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"باتون حبة كاملة-باتون شوفان","p":"140","u":"كيلو","o":[{"l":"كيلو","p":140},{"l":"نص كيلو","p":70},{"l":"ربع كيلو","p":35}],"ph":"img/items/whole-grains-19.jpg"},{"n":"بقسماط شوفان","p":"170","u":"كيلو","o":[{"l":"كيلو","p":170},{"l":"نص كيلو","p":85},{"l":"ربع كيلو","p":43}]},{"n":"بقسماط سادة حبة كاملة","p":"170","u":"كيلو","o":[{"l":"كيلو","p":170},{"l":"نص كيلو","p":85},{"l":"ربع كيلو","p":43}]}]},{"id":"boxes","name":"بوكسات مخبوزات النادي","items":[{"n":"ميكس حادق 1 كجم","p":"220","u":"بوكس"},{"n":"ميكس حلو 1 كجم","p":"220","u":"بوكس"},{"n":"ميكس حلو وحادق 1,5 كجم","p":"330","u":"بوكس"}]},{"id":"pastries","name":"المعجنات","items":[{"n":"ساليزون مكس جبن","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ساليزون لانشون وجبنة","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ساليزون تونة - شاورما","p":"450","u":"كيلو","o":[{"l":"كيلو","p":450},{"l":"نص كيلو","p":225},{"l":"ربع كيلو","p":113}]},{"n":"ساليزون روز بيف-ستربس","p":"450","u":"كيلو","o":[{"l":"كيلو","p":450},{"l":"نص كيلو","p":225},{"l":"ربع كيلو","p":113}]},{"n":"ساليزون تركي مدخن","p":"450","u":"كيلو","o":[{"l":"كيلو","p":450},{"l":"نص كيلو","p":225},{"l":"ربع كيلو","p":113}]},{"n":"مناقيش لحوم (بسطرمة-سوسيس)","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"بوريك رومي-شيدر","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"بوريك جبنة بيضاء","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ميني باتيه جبنة-جبنة وزيتون","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ميني باتيه جبنة وزعتر","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ميني باتيه سوسيس","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ميني بيتزا جبن وخضار","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"ميني باتيه حشو أطراف","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"سنفورة كيري","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"سنفورة لحوم (ستربس-سوسيس)","p":"380","u":"كيلو","o":[{"l":"كيلو","p":380},{"l":"نص كيلو","p":190},{"l":"ربع كيلو","p":95}]},{"n":"سنفورة لحوم بسطرمة","p":"380","u":"كيلو","o":[{"l":"كيلو","p":380},{"l":"نص كيلو","p":190},{"l":"ربع كيلو","p":95}]},{"n":"بيتزا صاج تونة-ستربس","p":"360","u":"كيلو","o":[{"l":"كيلو","p":360},{"l":"نص كيلو","p":180},{"l":"ربع كيلو","p":90}]},{"n":"بيتزا صاج سوسيس- بسطرمة","p":"360","u":"كيلو","o":[{"l":"كيلو","p":360},{"l":"نص كيلو","p":180},{"l":"ربع كيلو","p":90}]},{"n":"لبنة شاورما-سوسيس-بسطرمة","p":"40","u":"قطعة"},{"n":"قشطلة سادة-عجوة","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"قشطلة ملبن - جبنة","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]}]},{"id":"baqsmat","name":"البقسماط","items":[{"n":"بقسماط سمسم","p":"140","u":"كيلو","o":[{"l":"كيلو","p":140},{"l":"نص كيلو","p":70},{"l":"ربع كيلو","p":35}]},{"n":"بقسماط سادة","p":"140","u":"كيلو","o":[{"l":"كيلو","p":140},{"l":"نص كيلو","p":70},{"l":"ربع كيلو","p":35}]},{"n":"بقسماط حبة البركة","p":"140","u":"كيلو","o":[{"l":"كيلو","p":140},{"l":"نص كيلو","p":70},{"l":"ربع كيلو","p":35}]},{"n":"بقسماط حرف (s)","p":"160","u":"كيلو","o":[{"l":"كيلو","p":160},{"l":"نص كيلو","p":80},{"l":"ربع كيلو","p":40}]},{"n":"باتون ساليه","p":"160","u":"كيلو","o":[{"l":"كيلو","p":160},{"l":"نص كيلو","p":80},{"l":"ربع كيلو","p":40}]},{"n":"باتون قرفةوسكر","p":"160","u":"كيلو","o":[{"l":"كيلو","p":160},{"l":"نص كيلو","p":80},{"l":"ربع كيلو","p":40}]},{"n":"باتون رومي","p":"180","u":"كيلو","o":[{"l":"كيلو","p":180},{"l":"نص كيلو","p":90},{"l":"ربع كيلو","p":45}]},{"n":"باتون ساليه حلواني","p":"180","u":"كيلو","o":[{"l":"كيلو","p":180},{"l":"نص كيلو","p":90},{"l":"ربع كيلو","p":45}]},{"n":"شرائح رومي-بركة-سبايسي","p":"170","u":"كيلو","o":[{"l":"كيلو","p":170},{"l":"نص كيلو","p":85},{"l":"ربع كيلو","p":43}]},{"n":"فايش شامي صعيدي","p":"170","u":"كيلو","o":[{"l":"كيلو","p":170},{"l":"نص كيلو","p":85},{"l":"ربع كيلو","p":43}]},{"n":"برزيانة","p":"140","u":"كيلو","o":[{"l":"كيلو","p":140},{"l":"نص كيلو","p":70},{"l":"ربع كيلو","p":35}]},{"n":"محلب","p":"140","u":"كيلو","o":[{"l":"كيلو","p":140},{"l":"نص كيلو","p":70},{"l":"ربع كيلو","p":35}]},{"n":"بلمية (سكر-سكر وقرفة)","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]}]},{"id":"biscuits","name":"البسكويت","items":[{"n":"بسكويت فانيليا-برتقال","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"بسكويت نشادر-شيكولاتة","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"بسكويت برازق - تمر","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"كوكيز","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}],"d":"مزيج فاخر من الكوكيز المتنوع بنكهات متعددة.","ph":"img/items/biscuits-4.jpg"},{"n":"كوكيز ألماني","p":"260","u":"كيلو","o":[{"l":"كيلو","p":260},{"l":"نص كيلو","p":130},{"l":"ربع كيلو","p":65}]},{"n":"معمول تمر","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"بسكويت شطرنج","p":"260","u":"كيلو","o":[{"l":"كيلو","p":260},{"l":"نص كيلو","p":130},{"l":"ربع كيلو","p":65}]},{"n":"بسكويت قهوة-قرفة","p":"220","u":"كيلو","o":[{"l":"كيلو","p":220},{"l":"نص كيلو","p":110},{"l":"ربع كيلو","p":55}]},{"n":"بسكويت لوكس","p":"270","u":"كيلو","o":[{"l":"كيلو","p":270},{"l":"نص كيلو","p":135},{"l":"ربع كيلو","p":68}]},{"n":"سابليه-تارت","p":"360","u":"كيلو","o":[{"l":"كيلو","p":360},{"l":"نص كيلو","p":180},{"l":"ربع كيلو","p":90}]},{"n":"بتي فور","p":"300","u":"كيلو","o":[{"l":"كيلو","p":300},{"l":"نص كيلو","p":150},{"l":"ربع كيلو","p":75}]},{"n":"كحك العيد","p":"240","u":"كيلو","o":[{"l":"كيلو","p":240},{"l":"نص كيلو","p":120},{"l":"ربع كيلو","p":60}]},{"n":"غريبة سادة","p":"270","u":"كيلو","o":[{"l":"كيلو","p":270},{"l":"نص كيلو","p":135},{"l":"ربع كيلو","p":68}]},{"n":"غريبة مكسرات","p":"300","u":"كيلو","o":[{"l":"كيلو","p":300},{"l":"نص كيلو","p":150},{"l":"ربع كيلو","p":75}]},{"n":"قراقيش (سادة-شمر-ينسون)","p":"190","u":"كيلو","o":[{"l":"كيلو","p":190},{"l":"نص كيلو","p":95},{"l":"ربع كيلو","p":48}]},{"n":"كعب غزال (ملبن-عجوة)","p":"180","u":"كيلو","o":[{"l":"كيلو","p":180},{"l":"نص كيلو","p":90},{"l":"ربع كيلو","p":45}]},{"n":"منين (ملبن-عجوة)","p":"180","u":"كيلو","o":[{"l":"كيلو","p":180},{"l":"نص كيلو","p":90},{"l":"ربع كيلو","p":45}]},{"n":"قراقيش سمنة بلدي سادة","p":"240","u":"كيلو","o":[{"l":"كيلو","p":240},{"l":"نص كيلو","p":120},{"l":"ربع كيلو","p":60}]},{"n":"قراقيش سمنة بلدي شمر وينسون","p":"240","u":"كيلو","o":[{"l":"كيلو","p":240},{"l":"نص كيلو","p":120},{"l":"ربع كيلو","p":60}]}]},{"id":"cake","name":"الكيك","items":[{"n":"كيك فانيليا-برتقال-شيكولاتة","p":"180","u":"كيلو","o":[{"l":"كيلو","p":180},{"l":"نص كيلو","p":90},{"l":"ربع كيلو","p":45}]},{"n":"كيك ذرة-هوهوز","p":"180","u":"كيلو","o":[{"l":"كيلو","p":180},{"l":"نص كيلو","p":90},{"l":"ربع كيلو","p":45}]},{"n":"كب كيك شيكولاتة-توت","p":"15","u":"قطعة"},{"n":"كب كيك فانيليا-ريد فيليت","p":"15","u":"قطعة","ph":"img/items/cake-4.jpg"},{"n":"انجلش كيك","p":"70","u":"قطعة"}]}]}</script>
 <!-- panel:end -->
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="المنيو المطبوع">
@@ -1717,14 +1737,14 @@ body{padding-top:calc(102px + env(safe-area-inset-top))}
   var ITEMS={};
   DATA.sections.forEach(function(s){
     s.items.forEach(function(it,i){
-      ITEMS[s.id+':'+i]={name:it.n,price:Number(it.p),unit:it.u,section:s.name,secId:s.id,options:it.o||null};
+      ITEMS[s.id+':'+i]={name:it.n,price:Number(it.p),unit:it.u,section:s.name,secId:s.id,options:it.o||null,ph:it.ph||'',ds:it.d||''};
     });
   });
   var cart=[];
 
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function syncLock(){
-    var any=document.querySelector('.panel.on, .opts.on, .drawer.on')||lb.classList.contains('on');
+    var any=document.querySelector('.panel.on, .opts.on, .drawer.on, .search.on')||lb.classList.contains('on');
     document.body.style.overflow=any?'hidden':'';
   }
   function qtyOf(k){for(var i=0;i<cart.length;i++){if(cart[i].k===k)return cart[i].qty;}return 0;}
@@ -1790,7 +1810,6 @@ body{padding-top:calc(102px + env(safe-area-inset-top))}
       dBtn=document.getElementById('navBtn'),dBg=document.getElementById('drawerBg'),
       dClose=document.getElementById('drawerClose');
   function openDrawer(){
-    if(dBtn)dBtn.classList.remove('away');
     drawerEl.classList.add('on');
     drawerEl.setAttribute('aria-hidden','false');
     if(dBtn)dBtn.setAttribute('aria-expanded','true');
@@ -1805,14 +1824,119 @@ body{padding-top:calc(102px + env(safe-area-inset-top))}
     syncLock();
     if(dBtn)dBtn.focus({preventScroll:true});
   }
-  var lastY=0;
-  window.addEventListener('scroll',function(){
-    if(!dBtn||drawerEl.classList.contains('on'))return;
-    var y=window.pageYOffset||document.documentElement.scrollTop;
-    if(y<80||y<lastY-8)dBtn.classList.remove('away');
-    else if(y>lastY+8)dBtn.classList.add('away');
-    lastY=y;
-  },{passive:true});
+
+  /* search */
+  var searchEl=document.getElementById('search'),sSheet=document.getElementById('searchSheet'),
+      sBtn=document.getElementById('searchBtn'),sBg=document.getElementById('searchBg'),
+      sClose=document.getElementById('searchClose'),sInput=document.getElementById('searchInput'),
+      sClear=document.getElementById('searchClear'),sBody=document.getElementById('searchBody');
+  var UNIT_MARK={'قطعة':'/قطعة','بوكس':'/بوكس','كيلو':'/كجم'};
+
+  /* people type the same Arabic word four different ways; fold them together */
+  function norm(x){
+    return String(x||'')
+      .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+      .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627')
+      .replace(/\u0649/g,'\u064A')
+      .replace(/\u0626/g,'\u064A')
+      .replace(/\u0624/g,'\u0648')
+      .replace(/\u0629/g,'\u0647')
+      .replace(/[\u200C-\u200F]/g,'')
+      .replace(/\s+/g,' ')
+      .trim()
+      .toLowerCase();
+  }
+  var SIDX=[];
+  DATA.sections.forEach(function(s){
+    s.items.forEach(function(it,i){
+      SIDX.push({k:s.id+':'+i,secId:s.id,ns:norm(s.name),n:norm(it.n)});
+    });
+  });
+  function chipsHtml(){
+    return '<div class="sr-chips">'+DATA.sections.map(function(s){
+      return '<button type="button" class="sr-chip" data-sec="'+s.id+'">'+esc(s.name)+'</button>';
+    }).join('')+'</div>';
+  }
+  function srow(k){
+    var it=ITEMS[k],mark=UNIT_MARK[it.unit]||'',off=isOff(k),n=qtyAll(k);
+    var ph=it.ph
+      ? '<span class="ph"><img src="'+it.ph+'" alt="'+esc(it.name)+'" loading="lazy" decoding="async" width="144" height="144"></span>'
+      : '<span class="ph ph-empty" aria-hidden="true"></span>';
+    return '<li class="it'+(off?' is-off':'')+'" data-k="'+k+'">'
+      +ph
+      +'<span class="body"><span class="nw"><span class="nm">'+esc(it.name)+'</span><span class="sold">غير متوفر</span></span>'
+      +'<span class="sr-sec">'+esc(it.section)+'</span>'
+      +'<span class="row2"><span class="prg"><span class="pr">'+it.price+'</span><span class="cur">ج.م</span><span class="un">'+mark+'</span></span>'
+      +'<span class="addw"><span class="cnt"'+(n?'':' hidden')+'>'+n+'</span>'
+      +'<button type="button" class="addbtn" aria-label="أضف '+esc(it.name)+' إلى السلة"'+(off?' disabled':'')+'>'
+      +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
+      +'<span>أضف للسلة</span></button></span></span></span></li>';
+  }
+  function renderSearch(raw){
+    if(!sBody)return;
+    var q=norm(raw),i,hits=[];
+    if(!q){
+      sBody.innerHTML='<p class="sr-hint">اكتب اسم الصنف، أو اختار قسم:</p>'+chipsHtml();
+      return;
+    }
+    for(i=0;i<SIDX.length;i++){
+      if(SIDX[i].n.indexOf(q)>-1)hits.push(SIDX[i]);
+    }
+    if(!hits.length){
+      var near=[],rest=[];
+      DATA.sections.forEach(function(s){
+        (norm(s.name).indexOf(q)>-1?near:rest).push(s);
+      });
+      sBody.innerHTML='<div class="sr-empty"><b>مفيش نتائج لـ «'+esc(String(raw).trim())+'»</b>'
+        +'<span>'+(near.length
+          ? 'الكلمة دي اسم قسم، ادخل عليه من هنا:'
+          : 'جرّب كلمة تانية، أو ادخل على القسم من هنا:')+'</span></div>'
+        +'<div class="sr-chips">'+near.concat(rest).map(function(s){
+          return '<button type="button" class="sr-chip" data-sec="'+s.id+'">'+esc(s.name)+'</button>';
+        }).join('')+'</div>';
+      return;
+    }
+    var out='<p class="sr-count">'+hits.length+' نتيجة</p><ul class="items">';
+    for(i=0;i<hits.length&&i<40;i++)out+=srow(hits[i].k);
+    out+='</ul>';
+    sBody.innerHTML=out;
+    sBody.scrollTop=0;
+  }
+  function openSearch(){
+    if(!searchEl)return;
+    searchEl.classList.add('on');
+    searchEl.setAttribute('aria-hidden','false');
+    sInput.value='';
+    if(sClear)sClear.hidden=true;
+    renderSearch('');
+    syncLock();
+    setTimeout(function(){try{sInput.focus();}catch(e){}},80);
+  }
+  function closeSearch(){
+    if(!searchEl||!searchEl.classList.contains('on'))return;
+    searchEl.classList.remove('on');
+    searchEl.setAttribute('aria-hidden','true');
+    syncLock();
+    if(sBtn)sBtn.focus({preventScroll:true});
+  }
+  if(sBtn)sBtn.addEventListener('click',openSearch);
+  if(sClose)sClose.addEventListener('click',closeSearch);
+  if(sBg)sBg.addEventListener('click',closeSearch);
+  if(sClear)sClear.addEventListener('click',function(){
+    sInput.value='';sClear.hidden=true;renderSearch('');sInput.focus();
+  });
+  if(sInput)sInput.addEventListener('input',function(){
+    if(sClear)sClear.hidden=!sInput.value;
+    renderSearch(sInput.value);
+  });
+  if(sBody)sBody.addEventListener('click',function(e){
+    var c=e.target.closest?e.target.closest('.sr-chip'):null;
+    if(!c)return;
+    var id=c.getAttribute('data-sec');
+    var tile=document.querySelector('.tile[data-target="p-'+id+'"]');
+    closeSearch();
+    if(tile)tile.click();
+  });
   if(dBtn)dBtn.addEventListener('click',openDrawer);
   if(dClose)dClose.addEventListener('click',closeDrawer);
   if(dBg)dBg.addEventListener('click',closeDrawer);
@@ -2259,6 +2383,7 @@ body{padding-top:calc(102px + env(safe-area-inset-top))}
     if(lb.classList.contains('on')){closeLb();return;}
     if(cartEl.classList.contains('on')){closeCart();return;}
     if(optsEl.classList.contains('on')){closeOpts();return;}
+    if(searchEl&&searchEl.classList.contains('on')){closeSearch();return;}
     if(drawerEl.classList.contains('on')){closeDrawer();return;}
     closePanel();
   });
