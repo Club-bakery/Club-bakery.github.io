@@ -24,7 +24,7 @@
 
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function syncLock(){
-    var any=document.querySelector('.panel.on, .opts.on')||lb.classList.contains('on');
+    var any=document.querySelector('.panel.on, .opts.on, .drawer.on')||lb.classList.contains('on');
     document.body.style.overflow=any?'hidden':'';
   }
   function qtyOf(k){for(var i=0;i<cart.length;i++){if(cart[i].k===k)return cart[i].qty;}return 0;}
@@ -82,6 +82,37 @@
   });
   pBack.addEventListener('click',closePanel);
   pBg.addEventListener('click',closePanel);
+
+  /* side menu */
+  var drawerEl=document.getElementById('drawer'),dSheet=document.getElementById('drawerSheet'),
+      dBtn=document.getElementById('navBtn'),dBg=document.getElementById('drawerBg'),
+      dClose=document.getElementById('drawerClose'),dSecs=document.getElementById('drawerSecs');
+  function openDrawer(){
+    drawerEl.classList.add('on');
+    drawerEl.setAttribute('aria-hidden','false');
+    if(dBtn)dBtn.setAttribute('aria-expanded','true');
+    syncLock();
+    if(dSheet)dSheet.focus({preventScroll:true});
+  }
+  function closeDrawer(){
+    if(!drawerEl.classList.contains('on'))return;
+    drawerEl.classList.remove('on');
+    drawerEl.setAttribute('aria-hidden','true');
+    if(dBtn)dBtn.setAttribute('aria-expanded','false');
+    syncLock();
+    if(dBtn)dBtn.focus({preventScroll:true});
+  }
+  if(dBtn)dBtn.addEventListener('click',openDrawer);
+  if(dClose)dClose.addEventListener('click',closeDrawer);
+  if(dBg)dBg.addEventListener('click',closeDrawer);
+  if(dSecs)dSecs.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.dsec'):null;
+    if(!b)return;
+    var id=b.getAttribute('data-sec');
+    var t=document.querySelector('.tile[data-target="p-'+id+'"]');
+    closeDrawer();
+    if(t)t.click();
+  });
 
   /* cart */
   function lineOf(k,o){
@@ -526,6 +557,7 @@
     if(lb.classList.contains('on')){closeLb();return;}
     if(cartEl.classList.contains('on')){closeCart();return;}
     if(optsEl.classList.contains('on')){closeOpts();return;}
+    if(drawerEl.classList.contains('on')){closeDrawer();return;}
     closePanel();
   });
 })();

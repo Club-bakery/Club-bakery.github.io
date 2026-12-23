@@ -152,6 +152,16 @@ def menu_block(sections):
     )
 
 
+
+def drawer_nav_html(sections):
+    """The side menu's section list. Regenerated from menu.json so it never drifts."""
+    rows = "\n".join(
+        '          <button type="button" class="dsec" data-sec="%s"><span>%s</span>'
+        '<span class="ct">%s</span></button>' % (s["id"], esc(s["name"]), count_label(len(s["items"])))
+        for s in sections
+    )
+    return "<!-- drawer:start -->\n%s\n        <!-- drawer:end -->" % rows
+
 def data_json(sections):
     payload = {
         "sections": [
@@ -366,6 +376,7 @@ def main():
     doc = INDEX.read_text(encoding="utf-8")
     doc = replace_between(doc, "/* menu:start */", "/* menu:end */", css)
     doc = replace_between(doc, "<!-- menu:start -->", "<!-- menu:end -->", menu_block(sections))
+    doc = replace_between(doc, "<!-- drawer:start -->", "<!-- drawer:end -->", drawer_nav_html(sections))
     doc = replace_between(doc, "<!-- panel:start -->", "<!-- panel:end -->", cart_block(sections))
     doc = replace_between(doc, "<script>", "</script>", js)
     INDEX.write_text(doc, encoding="utf-8")
