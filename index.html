@@ -622,7 +622,7 @@ h1{
 
 /* the fixed ticker sits under the cart bar; page and panels clear both */
 .ticker{top:env(safe-area-inset-top)}
-body{padding-top:calc(90px + env(safe-area-inset-top))}
+body{padding-top:calc(102px + env(safe-area-inset-top))}
 .panel-sheet{padding-top:env(safe-area-inset-top)}
 .panel-cart .panel-sheet{padding-top:0}
 .panel-top{padding:10px 14px}
@@ -700,16 +700,27 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
 
 /* side menu (drawer) */
 .navbtn{
-  position:fixed;top:calc(env(safe-area-inset-top) + 50px);right:60px;z-index:45;
+  position:fixed;top:calc(env(safe-area-inset-top) + 48px);right:60px;z-index:45;
   width:40px;height:40px;padding:0;border-radius:12px;
   display:flex;align-items:center;justify-content:center;
-  background:#fffaf0;border:1px solid rgba(194,150,60,.55);
-  color:var(--brown);box-shadow:0 2px 6px rgba(61,36,19,.12);
+  background:var(--brown);
+  border:1.5px solid var(--gold);
+  color:var(--gold-lt);
+  box-shadow:0 3px 10px rgba(61,36,19,.38),0 0 0 3px rgba(247,237,221,.95);
   cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .22s ease,opacity .18s ease,background .15s ease;
 }
 .navbtn svg{width:20px;height:20px;display:block}
-.navbtn:active{background:rgba(194,150,60,.18)}
+.navbtn:active{background:#2c1a0d}
 .navbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* it slides out of the way while reading, so it never sits on the content you are looking at */
+.navbtn.away{transform:translateY(-150%);opacity:0;pointer-events:none}
+.flame{
+  display:inline-block;flex:0 0 auto;
+  width:18px;height:18px;vertical-align:-3px;color:var(--gold-dk);
+}
+.tile-nm .flame{width:19px;height:19px;margin-inline-start:6px}
+.panel-title .flame{width:16px;height:16px;margin-inline-start:6px;vertical-align:-2px}
 @media (min-width:520px){
   .navbtn{right:calc(50% - 230px + 16px)}
 }
@@ -909,7 +920,7 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
     <p class="menu-hint">اضغط على قسم، ثم على + لإضافة ما تريد إلى السلة</p>
     <div class="tiles">
       <button type="button" class="tile tile-wide tile-hot" data-target="p-featured" aria-haspopup="dialog">
-        <span class="tile-nm">الأكثر مبيعاً 🔥</span>
+        <span class="tile-nm">الأكثر مبيعاً<svg class="flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
         <span class="tile-ct">7 أصناف</span>
       </button>
       <button type="button" class="tile" data-target="p-pate-fater" aria-haspopup="dialog">
@@ -1754,6 +1765,8 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
     if(!target)return;
     [].forEach.call(document.querySelectorAll('.panel-sec'),function(s){s.hidden=(s!==target);});
     pTitle.textContent=name;
+    var fl=document.querySelector('.tile[data-target="p-'+id+'"] .tile-nm .flame');
+    if(fl)pTitle.appendChild(fl.cloneNode(true));
     panel.classList.add('on');
     panel.setAttribute('aria-hidden','false');
     pBody.scrollTop=0;
@@ -1783,6 +1796,7 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
       dBtn=document.getElementById('navBtn'),dBg=document.getElementById('drawerBg'),
       dClose=document.getElementById('drawerClose');
   function openDrawer(){
+    if(dBtn)dBtn.classList.remove('away');
     drawerEl.classList.add('on');
     drawerEl.setAttribute('aria-hidden','false');
     if(dBtn)dBtn.setAttribute('aria-expanded','true');
@@ -1797,6 +1811,14 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
     syncLock();
     if(dBtn)dBtn.focus({preventScroll:true});
   }
+  var lastY=0;
+  window.addEventListener('scroll',function(){
+    if(!dBtn||drawerEl.classList.contains('on'))return;
+    var y=window.pageYOffset||document.documentElement.scrollTop;
+    if(y<80||y<lastY-8)dBtn.classList.remove('away');
+    else if(y>lastY+8)dBtn.classList.add('away');
+    lastY=y;
+  },{passive:true});
   if(dBtn)dBtn.addEventListener('click',openDrawer);
   if(dClose)dClose.addEventListener('click',closeDrawer);
   if(dBg)dBg.addEventListener('click',closeDrawer);
