@@ -181,30 +181,29 @@
      "name": "ميني باتيه سوسيس",
      "price": "250",
      "unit": "كيلو",
-     "photo": "patie"
+     "photo": "mini-patie-sausage"
     },
     {
      "name": "ميني باتيه جبنة كيري وبسطرمة",
      "price": "250",
-     "unit": "كيلو",
-     "photo": "patie"
+     "unit": "كيلو"
     },
     {
      "name": "ميني باتيه مكس جبن",
      "price": "250",
      "unit": "كيلو",
-     "photo": "patie"
+     "photo": "mini-patie-white-cheese"
     },
     {
      "name": "ميني بيتزا مكس جبن",
      "price": "250",
-     "unit": "كيلو"
+     "unit": "كيلو",
+     "photo": "mini-pizza"
     },
     {
      "name": "ميني باتيه سادة",
      "price": "250",
-     "unit": "كيلو",
-     "photo": "patie"
+     "unit": "كيلو"
     },
     {
      "name": "بوريك جبنة بيضاء",
@@ -375,8 +374,7 @@
     {
      "name": "ميني باتيه جبنة وزعتر",
      "price": "220",
-     "unit": "كيلو",
-     "photo": "patie"
+     "unit": "كيلو"
     },
     {
      "name": "ميني باتيه سوسيس",
@@ -394,7 +392,7 @@
      "name": "ميني باتيه حشو أطراف",
      "price": "220",
      "unit": "كيلو",
-     "photo": "patie"
+     "photo": "mini-patie-stuffed"
     },
     {
      "name": "سنفورة كيري",
