@@ -400,6 +400,161 @@
     syncLock();
     fab.focus({preventScroll:true});
   }
+  /* previous orders: this device only */
+  var ORD_KEY='cb_orders_v1',ORD_SEQ='cb_orders_seq',ORD_MAX=20;
+  function ordLoad(){
+    try{var a=JSON.parse(localStorage.getItem(ORD_KEY)||'[]');return Object.prototype.toString.call(a)==='[object Array]'?a:[];}catch(e){return [];}
+  }
+  function ordPut(a){try{localStorage.setItem(ORD_KEY,JSON.stringify(a));}catch(e){}}
+  function ordNext(){
+    var n=0;try{n=parseInt(localStorage.getItem(ORD_SEQ)||'0',10)||0;}catch(e){}
+    n++;try{localStorage.setItem(ORD_SEQ,String(n));}catch(e){}
+    return n;
+  }
+  function ordWhen(ts){
+    try{
+      var d=new Date(ts),L='ar-EG-u-nu-latn';
+      return d.toLocaleDateString(L,{day:'numeric',month:'long',year:'numeric'})+' \u2014 '+d.toLocaleTimeString(L,{hour:'numeric',minute:'2-digit'});
+    }catch(e){return '';}
+  }
+  function saveOrder(d){
+    var a=ordLoad();
+    var items=cart.map(function(l){return {k:l.k,o:l.o,q:l.qty,l:lineLabel(l)};});
+    a.unshift({n:ordNext(),ts:Date.now(),branch:'\u0641\u0631\u0639 '+d.branch,mode:d.mode,total:total(),items:items});
+    if(a.length>ORD_MAX)a=a.slice(0,ORD_MAX);
+    ordPut(a);renderOrders(false);
+  }
+  var moreBtn=document.getElementById('sentBarMore');
+  function renderOrders(keepOpen){
+    var acc=document.getElementById('ordersAcc'),list=document.getElementById('ordersList');
+    if(!acc||!list)return;
+    var a=ordLoad();
+    if(!a.length){
+      list.innerHTML=keepOpen?'<p class="ord-empty">\u0645\u0641\u064a\u0634 \u0637\u0644\u0628\u0627\u062a \u0645\u062d\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u0627\u0644\u062c\u0647\u0627\u0632.</p>':'';
+      if(!keepOpen)acc.hidden=true;
+      if(moreBtn)moreBtn.hidden=true;
+      return;
+    }
+    acc.hidden=false;
+    if(moreBtn)moreBtn.hidden=false;
+    var h='';
+    a.forEach(function(o,i){
+      h+='<div class="ord">'
+        +'<div class="ord-h"><b>#'+o.n+'</b><span>'+esc(ordWhen(o.ts))+'</span></div>'
+        +'<div class="ord-m">'+esc(o.branch||'')+' \u00b7 '+esc(o.mode||'')+'</div>'
+        +'<div class="ord-t">\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a '+o.total+' \u062c.\u0645</div>'
+        +'<div class="ord-i">'+esc((o.items||[]).map(function(it){return it.l+' \u00d7 '+it.q;}).join(' \u00b7 '))+'</div>'
+        +'<div class="ord-btns"><button type="button" class="ord-re" data-i="'+i+'">\u0627\u0637\u0644\u0628 \u062a\u0627\u0646\u064a</button></div>'
+        +'</div>';
+    });
+    list.innerHTML=h;
+  }
+  function fillFromOrder(idx,btn){
+    var a=ordLoad(),o=a[idx];
+    if(!o)return;
+    var lines=[],miss=0;
+    (o.items||[]).forEach(function(it){
+      if(!it||!it.k||!ITEMS[it.k]||isOff(it.k)){miss++;return;}
+      var opt=-1;
+      if(typeof it.o==='number'&&it.o>=0&&ITEMS[it.k].options&&ITEMS[it.k].options[it.o])opt=it.o;
+      lines.push({k:it.k,o:opt,qty:Math.max(1,parseInt(it.q,10)||1)});
+    });
+    if(!lines.length){
+      btn.textContent='\u0627\u0644\u0623\u0635\u0646\u0627\u0641 \u0645\u0634 \u0645\u062a\u0627\u062d\u0629 \u062f\u0644\u0648\u0642\u062a\u064a';
+      btn.disabled=true;
+      return;
+    }
+    cart.length=0;
+    lines.forEach(function(l){cart.push(l);});
+    renderAll();
+    closeDrawer();
+    hideSent(true);
+    setTimeout(openCart,120);
+  }
+  if(moreBtn){
+    moreBtn.addEventListener('click',function(){
+      hideSent(true);
+      if(drawerEl&&!drawerEl.classList.contains('on'))openDrawer();
+      setTimeout(function(){
+        var acc=document.getElementById('ordersAcc');
+        if(acc){acc.hidden=false;acc.open=true;acc.scrollIntoView({block:'center'});}
+      },240);
+    });
+  }
+  (function(){
+    var list=document.getElementById('ordersList'),clearBtn=document.getElementById('ordersClear');
+    if(list){
+      list.addEventListener('click',function(e){
+        var b=e.target.closest?e.target.closest('.ord-re'):null;
+        if(!b||b.disabled)return;
+        var idx=parseInt(b.getAttribute('data-i'),10);
+        if(cart.length&&!b.classList.contains('arm')){
+          b.classList.add('arm');
+          b.textContent='\u0627\u0633\u062a\u0628\u062f\u0627\u0644 \u0627\u0644\u0633\u0644\u0629\u061f';
+          setTimeout(function(){b.classList.remove('arm');b.textContent='\u0627\u0637\u0644\u0628 \u062a\u0627\u0646\u064a';},4000);
+          return;
+        }
+        fillFromOrder(idx,b);
+      });
+    }
+    if(clearBtn){
+      var armed=false,tmr=null;
+      clearBtn.addEventListener('click',function(){
+        if(!armed){
+          armed=true;clearBtn.classList.add('arm');clearBtn.textContent='\u0627\u0636\u063a\u0637 \u0645\u0631\u0629 \u062a\u0627\u0646\u064a\u0629 \u0644\u0644\u0645\u0633\u062d';
+          tmr=setTimeout(function(){armed=false;clearBtn.classList.remove('arm');clearBtn.textContent='\u0627\u0645\u0633\u062d \u0627\u0644\u0633\u062c\u0644';},4000);
+        }else{
+          clearTimeout(tmr);armed=false;clearBtn.classList.remove('arm');clearBtn.textContent='\u0627\u0645\u0633\u062d \u0627\u0644\u0633\u062c\u0644';
+          ordPut([]);try{localStorage.removeItem(ORD_SEQ);}catch(e){}
+          renderOrders(true);
+        }
+      });
+    }
+  })();
+  renderOrders(false);
+
+  /* order handed to WhatsApp */
+  var sentBar=document.getElementById('sentBar'),sentTimer=null,sentAt=0,sentBlocked=false,sentDismissed=false;
+  function paintSent(){
+    if(!sentBar)return;
+    var t=sentBar.querySelector('.sb-tx b'),m=sentBar.querySelector('.sb-tx span');
+    if(sentBlocked){
+      t.textContent='\u0637\u0644\u0628\u0643 \u062c\u0627\u0647\u0632';
+      m.textContent='\u0627\u0641\u062a\u062d \u0648\u0627\u062a\u0633\u0627\u0628 \u0645\u0646 \u0627\u0644\u0632\u0631\u0627\u0631 \u0648\u0627\u0628\u0639\u062a \u0627\u0644\u0631\u0633\u0627\u0644\u0629\u060c \u0648\u0627\u0644\u0641\u0631\u0639 \u0647\u064a\u0623\u0643\u062f \u0627\u0644\u0637\u0644\u0628 \u0648\u0627\u0644\u0633\u0639\u0631 \u0645\u0639\u0627\u0643.';
+    }else{
+      t.textContent='\u062a\u0645 \u062a\u062c\u0647\u064a\u0632 \u0637\u0644\u0628\u0643';
+      m.textContent='\u0641\u0627\u062a\u062d \u0644\u0643 \u0648\u0627\u062a\u0633\u0627\u0628 \u0628\u0631\u0633\u0627\u0644\u0629 \u0627\u0644\u0637\u0644\u0628 \u2014 \u0627\u0628\u0639\u062a \u0627\u0644\u0631\u0633\u0627\u0644\u0629\u060c \u0648\u0627\u0644\u0641\u0631\u0639 \u0647\u064a\u0623\u0643\u062f \u0627\u0644\u0637\u0644\u0628 \u0648\u0627\u0644\u0633\u0639\u0631 \u0645\u0639\u0627\u0643.';
+    }
+  }
+  function hideSent(byUser){
+    if(!sentBar)return;
+    if(byUser)sentDismissed=true;
+    clearTimeout(sentTimer);
+    sentBar.classList.remove('on');
+    setTimeout(function(){if(!sentBar.classList.contains('on'))sentBar.hidden=true;},260);
+  }
+  function notifySent(blocked){
+    if(!sentBar)return;
+    sentAt=Date.now();sentBlocked=!!blocked;sentDismissed=false;
+    paintSent();
+    sentBar.hidden=false;
+    requestAnimationFrame(function(){sentBar.classList.add('on');});
+    clearTimeout(sentTimer);
+    sentTimer=setTimeout(function(){hideSent(false);},15000);
+  }
+  if(sentBar){
+    var sbx=document.getElementById('sentBarX');
+    if(sbx)sbx.addEventListener('click',function(){hideSent(true);});
+    document.addEventListener('visibilitychange',function(){
+      if(document.visibilityState==='visible'&&sentAt&&!sentDismissed&&Date.now()-sentAt<180000&&sentBar.hidden){
+        paintSent();sentBar.hidden=false;
+        requestAnimationFrame(function(){sentBar.classList.add('on');});
+        clearTimeout(sentTimer);
+        sentTimer=setTimeout(function(){hideSent(false);},15000);
+      }
+    });
+  }
+
   fab.addEventListener('click',openCart);
   cartBack.addEventListener('click',function(){if(curStep===2){showStep(1);}else{closeCart();}});
   cartBg.addEventListener('click',closeCart);
@@ -536,7 +691,9 @@
     cartTitle.textContent=STEP_TITLES['3'];
     primary.textContent='\u0641\u062a\u062d \u0648\u0627\u062a\u0633\u0627\u0628 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649';
     var url='https://wa.me/'+PHONES[d.branch]+'?text='+encodeURIComponent(orderText(d));
-    window.open(url,'_blank');
+    saveOrder(d);
+    var win=window.open(url,'_blank');
+    if(win){closeCart();notifySent(false);}else{notifySent(true);}
   }
   primary.addEventListener('click',function(){
     if(curStep===1){if(!cart.length)return;showStep(2);return;}
