@@ -8,6 +8,7 @@ and regenerates data/menu.md.
 import html
 import json
 import math
+import os
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -68,25 +69,45 @@ def tile_html(sec, wide):
     )
 
 
+PHOTO_EXTS = (".jpg", ".jpeg", ".png", ".webp")
+PHOTO_DIR = "img/items"
+
+
+def photo_path(sec_id, idx):
+    """Photo for the item at position idx+1 in its section: img/items/<section>-<n>.jpg"""
+    stem = "%s-%d" % (sec_id, idx + 1)
+    for ext in PHOTO_EXTS:
+        rel = "%s/%s%s" % (PHOTO_DIR, stem, ext)
+        if os.path.exists(rel):
+            return rel
+    return None
+
+
+def photo_html(sec_id, idx, item):
+    rel = photo_path(sec_id, idx)
+    if rel:
+        return ('<span class="ph"><img src="%s" alt="%s" loading="lazy" decoding="async"'
+                ' width="144" height="144"></span>' % (rel, esc(item["name"])))
+    return '<span class="ph ph-empty" aria-hidden="true"></span>'
+
 def row_html(sec, idx, item):
     key = "%s:%d" % (sec["id"], idx)
-    opts = options_for(item)
     mark = UNIT_MARK.get(unit_of(item), "")
     ctl = ('<span class="addw"><span class="cnt" hidden>0</span>'
            '<button type="button" class="addbtn"'
-           ' aria-label="أضف %s إلى السلة">'
+           ' aria-label="\u0623\u0636\u0641 %s \u0625\u0644\u0649 \u0627\u0644\u0633\u0644\u0629">'
            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"'
            ' stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
-           '<span>أضف للسلة</span></button></span>') % esc(item["name"])
+           '<span>\u0623\u0636\u0641 \u0644\u0644\u0633\u0644\u0629</span></button></span>') % esc(item["name"])
     av = "%s|%s" % (sec["id"], item["name"])
     return (
         '            <li class="it" data-k="%s" data-av="%s">\n'
-        '              <span class="nw"><span class="nm">%s</span>'
-        '<span class="sold">\u063a\u064a\u0631 \u0645\u062a\u0648\u0641\u0631</span></span>'
-        '<span class="ld" aria-hidden="true"></span>'
-        '<span class="pr">%s</span><span class="un">%s</span>\n'
         '              %s\n'
-        '            </li>' % (key, esc(av), esc(item["name"]), price_of(item), mark, ctl)
+        '              <span class="body"><span class="nw"><span class="nm">%s</span>'
+        '<span class="sold">\u063a\u064a\u0631 \u0645\u062a\u0648\u0641\u0631</span></span>'
+        '<span class="row2"><span class="prg"><span class="pr">%s</span><span class="un">%s</span></span>'
+        '%s</span></span>\n'
+        '            </li>' % (key, esc(av), photo_html(sec["id"], idx, item), esc(item["name"]), price_of(item), mark, ctl)
     )
 
 
