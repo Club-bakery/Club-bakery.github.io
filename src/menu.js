@@ -8,6 +8,10 @@
       cartBg=document.getElementById('cartBg'),cartSheet=document.getElementById('cartSheet');
   var fab=document.getElementById('cartBar'),fabN=document.getElementById('cartN'),fabT=document.getElementById('cartT');
   var linesEl=document.getElementById('cartLines'),totalEl=document.getElementById('cartTotal');
+  var step1=document.getElementById('step1'),step2=document.getElementById('step2'),
+      stepper=document.getElementById('stepper'),primary=document.getElementById('primaryBtn'),
+      cartTitle=document.getElementById('cartTitle');
+  var curStep=1;
 
   var DATA=JSON.parse(document.getElementById('menuData').textContent);
   var ITEMS={};
@@ -143,8 +147,7 @@
       linesEl.innerHTML=h;
     }
     totalEl.textContent=total();
-    var sb=document.getElementById('submitBtn');
-    if(sb)sb.disabled=!cart.length;
+    if(primary)primary.disabled=(curStep===1&&!cart.length);
   }
   function renderFab(){
     var n=count(),t=total();
@@ -214,9 +217,31 @@
   optsCancel.addEventListener('click',closeOpts);
   optsBg.addEventListener('click',closeOpts);
 
+  var STEP_TITLES={'1':'\u0627\u0644\u0633\u0644\u0629','2':'\u0628\u064a\u0627\u0646\u0627\u062a\u0643','3':'\u0625\u062a\u0645\u0627\u0645 \u0627\u0644\u0637\u0644\u0628'};
+  var BTN_LABEL={'1':'\u0645\u062a\u0627\u0628\u0639\u0629 \u0627\u0644\u0637\u0644\u0628','2':'\u0625\u062a\u0645\u0627\u0645 \u0627\u0644\u0637\u0644\u0628'};
+  function markStep(n){
+    [].forEach.call(stepper.querySelectorAll('.stp'),function(el){
+      var i=Number(el.getAttribute('data-s'));
+      el.classList.toggle('on',i===n);
+      el.classList.toggle('done',i<n);
+    });
+  }
+  function showStep(n){
+    curStep=n;
+    step1.hidden=(n!==1);
+    step2.hidden=(n!==2);
+    cartTitle.textContent=STEP_TITLES[String(n)]||STEP_TITLES['1'];
+    markStep(n);
+    if(n<3)primary.textContent=BTN_LABEL[String(n)];
+    primary.disabled=(n===1&&!cart.length);
+    var v=(n===2)?step2:step1;
+    v.classList.remove('anim');void v.offsetWidth;v.classList.add('anim');
+    document.getElementById('cartBody').scrollTop=0;
+  }
   function openCart(){
     loadAvail(true);
     renderCart();
+    showStep(1);
     cartEl.classList.add('on');
     cartEl.setAttribute('aria-hidden','false');
     document.getElementById('cartBody').scrollTop=0;
@@ -231,7 +256,7 @@
     fab.focus({preventScroll:true});
   }
   fab.addEventListener('click',openCart);
-  cartBack.addEventListener('click',closeCart);
+  cartBack.addEventListener('click',function(){if(curStep===2){showStep(1);}else{closeCart();}});
   cartBg.addEventListener('click',closeCart);
 
 
@@ -313,18 +338,28 @@
     if(d.notes)L.push('ملاحظات: '+d.notes);
     return L.join('\n');
   }
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
+  function finishOrder(){
     for(var si=cart.length-1;si>=0;si--){if(isOff(cart[si].k))cart.splice(si,1);}
-    if(!cart.length){renderAll();return;}
+    if(!cart.length){renderAll();showStep(1);return;}
     var d=collect(),v=validate(d);
     if(!v.ok){
       var box=form.querySelector('.fld[data-f="'+v.first+'"]');
       if(box)box.scrollIntoView({block:'center'});
       return;
     }
+    markStep(3);
+    cartTitle.textContent=STEP_TITLES['3'];
+    primary.textContent='\u0641\u062a\u062d \u0648\u0627\u062a\u0633\u0627\u0628 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649';
     var url='https://wa.me/'+PHONES[d.branch]+'?text='+encodeURIComponent(orderText(d));
     window.open(url,'_blank');
+  }
+  primary.addEventListener('click',function(){
+    if(curStep===1){if(!cart.length)return;showStep(2);return;}
+    finishOrder();
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    finishOrder();
   });
   segInit('segBranch');segInit('segMode');
 
