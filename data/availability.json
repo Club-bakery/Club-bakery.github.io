@@ -1,1 +1,16 @@
-{"v": 2, "updated": "", "off": [], "delivery": {"on": true, "hours": {"from": "12:15", "to": "23:45"}, "branches": {"العبور": true, "حلمية الزيتون": true}}}
+{
+ "v": 2,
+ "updated": "",
+ "off": [],
+ "delivery": {
+  "on": true,
+  "hours": {
+   "from": "00:00",
+   "to": "23:59"
+  },
+  "branches": {
+   "العبور": true,
+   "حلمية الزيتون": true
+  }
+ }
+}

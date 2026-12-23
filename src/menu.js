@@ -375,6 +375,7 @@
       L.push('رقم العمارة أو الفيلا: '+(d.bldg||'-'));
       L.push('الدور: '+(d.floor||'-'));
       L.push('رقم الشقة: '+(d.flat||'-'));
+      if(loc)L.push('الموقع: https://maps.google.com/?q='+loc.lat.toFixed(6)+','+loc.lng.toFixed(6));
     }
     if(d.notes)L.push('ملاحظات: '+d.notes);
     return L.join('\n');
