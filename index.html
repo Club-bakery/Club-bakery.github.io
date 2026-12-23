@@ -22,8 +22,9 @@
 <meta name="twitter:image" content="https://club-bakery.github.io/img/og-cover.jpg">
 <meta name="twitter:image:alt" content="شعار مخبوزات النادي">
 <meta name="theme-color" content="#f7eddd">
-<link rel="icon" href="img/logo.png" type="image/png">
-<link rel="apple-touch-icon" href="img/logo.png">
+<link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cairo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -410,6 +411,7 @@ h1{
 /* cart */
 .cartbar{
   position:fixed;top:0;left:0;right:0;z-index:61;
+  border-bottom:3px solid #e8c887;
   display:flex;align-items:center;gap:9px;
   min-height:56px;
   padding:calc(8px + env(safe-area-inset-top)) 16px 8px;
@@ -419,10 +421,15 @@ h1{
   cursor:pointer;-webkit-tap-highlight-color:transparent;
   border-bottom:1px solid rgba(232,200,135,.45);
 }
-.cartbar svg{width:21px;height:21px;display:block;flex:0 0 auto;color:#e8c887}
+.cartbar .cw{flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#f0c96a}
+.cartbar svg.ci{width:30px;height:30px;display:block;flex:0 0 auto;filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
+.cartbar .cw.pop{animation:popW .42s cubic-bezier(.2,1.5,.4,1)}
+.cartbar .cn.pop{animation:popN .42s cubic-bezier(.2,1.5,.4,1)}
+@keyframes popW{0%{transform:scale(1)}35%{transform:scale(1.28) rotate(-6deg)}70%{transform:scale(.96)}100%{transform:scale(1)}}
+@keyframes popN{0%{transform:scale(1)}35%{transform:scale(1.45)}70%{transform:scale(.95)}100%{transform:scale(1)}}
 .cartbar .cl{flex:1 1 auto;min-width:0;font-size:15px}
 .cartbar .cn{
-  min-width:24px;height:24px;padding:0 6px;border-radius:999px;
+  min-width:28px;height:28px;padding:0 7px;border-radius:999px;
   display:flex;align-items:center;justify-content:center;
   background:#e8c887;color:var(--brown);
   font-size:12.5px;font-weight:800;
@@ -1283,7 +1290,7 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
 </div>
 
 <button type="button" class="cartbar" id="cartBar" aria-haspopup="dialog" aria-label="افتح السلة">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1.2 12.1a2 2 0 0 1-2 1.9H9.2a2 2 0 0 1-2-1.9z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+  <span class="cw"><svg class="ci" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6.2 6.1 3.4A1 1 0 0 0 5.2 2.8H2.6a1 1 0 1 0 0 2h1.7l3.4 8.6-1.3 2.9A2.4 2.4 0 0 0 8.6 20h10.2a1 1 0 1 0 0-2H8.6a.4.4 0 0 1-.4-.6l.9-2h8.1a2.2 2.2 0 0 0 2.1-1.5l2-6.1a1 1 0 0 0-1-1.3H7.9a1 1 0 0 1 0-2h11.3a3 3 0 0 1 2.8 3.9l-2 6.1a4.2 4.2 0 0 1-4 2.9H9.9z"/><circle cx="9.6" cy="21" r="1.6"/><circle cx="18.4" cy="21" r="1.6"/></svg></span>
   <span class="cl">السلة</span>
   <span class="cn" id="cartN">0</span>
   <span class="ct" id="cartT"></span>
@@ -1562,10 +1569,17 @@ body{padding-top:calc(90px + env(safe-area-inset-top))}
     totalEl.textContent=total();
     if(primary)primary.disabled=(curStep===1&&!cart.length);
   }
+  var lastN=0;
   function renderFab(){
     var n=count(),t=total();
     fabN.textContent=n;
     fabT.textContent=n?t:'';
+    if(n>lastN){
+      var w=fab.querySelector('.cw');
+      w.classList.remove('pop');void w.offsetWidth;w.classList.add('pop');
+      fabN.classList.remove('pop');void fabN.offsetWidth;fabN.classList.add('pop');
+    }
+    lastN=n;
   }
   function renderAll(){
     [].forEach.call(document.querySelectorAll('.it[data-k]'),function(li){

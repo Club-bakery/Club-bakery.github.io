@@ -149,10 +149,17 @@
     totalEl.textContent=total();
     if(primary)primary.disabled=(curStep===1&&!cart.length);
   }
+  var lastN=0;
   function renderFab(){
     var n=count(),t=total();
     fabN.textContent=n;
     fabT.textContent=n?t:'';
+    if(n>lastN){
+      var w=fab.querySelector('.cw');
+      w.classList.remove('pop');void w.offsetWidth;w.classList.add('pop');
+      fabN.classList.remove('pop');void fabN.offsetWidth;fabN.classList.add('pop');
+    }
+    lastN=n;
   }
   function renderAll(){
     [].forEach.call(document.querySelectorAll('.it[data-k]'),function(li){

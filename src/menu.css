@@ -121,6 +121,7 @@
 /* cart */
 .cartbar{
   position:fixed;top:0;left:0;right:0;z-index:61;
+  border-bottom:3px solid #e8c887;
   display:flex;align-items:center;gap:9px;
   min-height:56px;
   padding:calc(8px + env(safe-area-inset-top)) 16px 8px;
@@ -130,10 +131,15 @@
   cursor:pointer;-webkit-tap-highlight-color:transparent;
   border-bottom:1px solid rgba(232,200,135,.45);
 }
-.cartbar svg{width:21px;height:21px;display:block;flex:0 0 auto;color:#e8c887}
+.cartbar .cw{flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#f0c96a}
+.cartbar svg.ci{width:30px;height:30px;display:block;flex:0 0 auto;filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
+.cartbar .cw.pop{animation:popW .42s cubic-bezier(.2,1.5,.4,1)}
+.cartbar .cn.pop{animation:popN .42s cubic-bezier(.2,1.5,.4,1)}
+@keyframes popW{0%{transform:scale(1)}35%{transform:scale(1.28) rotate(-6deg)}70%{transform:scale(.96)}100%{transform:scale(1)}}
+@keyframes popN{0%{transform:scale(1)}35%{transform:scale(1.45)}70%{transform:scale(.95)}100%{transform:scale(1)}}
 .cartbar .cl{flex:1 1 auto;min-width:0;font-size:15px}
 .cartbar .cn{
-  min-width:24px;height:24px;padding:0 6px;border-radius:999px;
+  min-width:28px;height:28px;padding:0 7px;border-radius:999px;
   display:flex;align-items:center;justify-content:center;
   background:#e8c887;color:var(--brown);
   font-size:12.5px;font-weight:800;
