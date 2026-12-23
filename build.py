@@ -173,12 +173,10 @@ def checkout_fields():
         '        <p class="dlv" id="dlvNote" hidden></p>\n'
         '        <div class="addrbox" id="addrBlock" hidden>\n'
         + "\n".join([
-            field("fArea", "المنطقة / الحي", "text", True),
-            field("fStreet", "الشارع", "text", True),
-            '        <div class="row2">',
-            field("fBldg", "رقم العمارة", "text", True),
-            field("fFlat", "رقم الشقة", "text", True),
-            '        </div>',
+            field("fArea", "الحي / الشارع / الكمبوند", "text", True),
+            field("fBldg", "رقم العمارة أو الفيلا", "text", True),
+            field("fFloor", "الدور", "text", False),
+            field("fFlat", "رقم الشقة", "text", False),
         ]) + '\n'
         '        </div>\n'
         '        <div class="fld" data-f="fNotes">\n'

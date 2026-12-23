@@ -273,7 +273,7 @@
     if(msg){box.classList.add('bad');box.querySelector('.msg').textContent=msg;}
     else{box.classList.remove('bad');box.querySelector('.msg').textContent='';}
   }
-  function clearAddrErr(){['fArea','fStreet','fBldg','fFlat'].forEach(function(f){setErr(f,'');});}
+  function clearAddrErr(){['fArea','fBldg','fFloor','fFlat'].forEach(function(f){setErr(f,'');});}
   function segInit(id){
     var seg=document.getElementById(id);
     [].forEach.call(seg.querySelectorAll('input'),function(inp){
@@ -293,11 +293,11 @@
   }
   function collect(){
     return {name:fv('fName'),phone:fv('fPhone'),branch:val('branch'),mode:val('mode'),
-      area:fv('fArea'),street:fv('fStreet'),bldg:fv('fBldg'),flat:fv('fFlat'),notes:fv('fNotes')};
+      area:fv('fArea'),bldg:fv('fBldg'),floor:fv('fFloor'),flat:fv('fFlat'),notes:fv('fNotes')};
   }
   function validate(d){
     var ok=true,first=null;
-    ['fName','fPhone','fBranch','fMode','fArea','fStreet','fBldg','fFlat'].forEach(function(f){setErr(f,'');});
+    ['fName','fPhone','fBranch','fMode','fArea','fBldg','fFloor','fFlat'].forEach(function(f){setErr(f,'');});
     function bad(fid,msg){ok=false;setErr(fid,msg);if(!first)first=fid;}
     if(d.name.length<2)bad('fName','اكتب الاسم');
     var ph=d.phone.replace(/[\s-]/g,'');
@@ -307,10 +307,8 @@
     if(!d.mode)bad('fMode','اختر توصيل أو استلام');
     if(d.mode==='\u062a\u0648\u0635\u064a\u0644'&&!openNow())bad('fMode','الدليفري مقفول دلوقتي، اختار استلام من الفرع');
     if(d.mode==='توصيل'){
-      if(!d.area)bad('fArea','اكتب المنطقة أو الحي');
-      if(!d.street)bad('fStreet','اكتب الشارع');
-      if(!d.bldg)bad('fBldg','اكتب رقم العمارة');
-      if(!d.flat)bad('fFlat','اكتب رقم الشقة');
+      if(!d.area)bad('fArea','اكتب الحي أو الشارع أو الكمبوند');
+      if(!d.bldg)bad('fBldg','اكتب رقم العمارة أو الفيلا');
     }
     return {ok:ok,first:first};
   }
@@ -333,7 +331,11 @@
     else if(!dc.open)L.push('الدليفري: مقفول النهاردة');
     else L.push('الدليفري: '+(openNow()?'مفتوح':'مقفول دلوقتي')+' \u2014 النهاردة من '+fmtTime(dc.from)+' لـ '+fmtTime(dc.to));
     if(d.mode==='توصيل'){
-      L.push('العنوان: '+d.area+' - '+d.street+' - عمارة '+d.bldg+' - شقة '+d.flat);
+      L.push('العنوان:');
+      L.push('الحي / الشارع / الكمبوند: '+(d.area||'-'));
+      L.push('رقم العمارة أو الفيلا: '+(d.bldg||'-'));
+      L.push('الدور: '+(d.floor||'-'));
+      L.push('رقم الشقة: '+(d.flat||'-'));
     }
     if(d.notes)L.push('ملاحظات: '+d.notes);
     return L.join('\n');
