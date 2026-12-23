@@ -37,22 +37,26 @@
     {
      "name": "فطيرة صغيرة",
      "price": "15",
-     "unit": "قطعة"
+     "unit": "قطعة",
+     "photo": "fatera-1"
     },
     {
      "name": "فطيرة وسط",
      "price": "40",
-     "unit": "قطعة"
+     "unit": "قطعة",
+     "photo": "fatera-2"
     },
     {
      "name": "فطيرة كبيرة",
      "price": "60",
-     "unit": "قطعة"
+     "unit": "قطعة",
+     "photo": "fatera-3"
     },
     {
      "name": "فطيرة كبيرة سمن بلدي",
      "price": "140",
-     "unit": "قطعة"
+     "unit": "قطعة",
+     "photo": "fatera-3"
     }
    ]
   },
