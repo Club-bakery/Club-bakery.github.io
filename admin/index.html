@@ -224,16 +224,16 @@ details#ordSteps[open] summary::before{content:'\25B4'}
     <div class="card">
       <div class="tabs" id="entryTabs" role="tablist">
         <button type="button" class="tab" data-mode="owner" role="tab">صاحب المكان</button>
-        <button type="button" class="tab" data-mode="mgr" role="tab">مدير فرع</button>
+        <button type="button" class="tab" data-mode="mgr" role="tab">كود دخول</button>
       </div>
       <div id="mgrBox" hidden>
-        <h2>كود الفرع</h2>
+        <h2>كود الدخول</h2>
         <p>اكتب الكود اللي وصلك من صاحب المكان.</p>
-        <label for="mgrIn">كود الفرع</label>
+        <label for="mgrIn">كود الدخول</label>
         <input id="mgrIn" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="latin" placeholder="A7K2QP" style="text-align:center;letter-spacing:4px;font-weight:700">
         <button type="button" class="btn" id="mgrBtn">دخول</button>
         <p class="msg" id="mgrMsg"></p>
-        <p class="small">الكود بيفتح فرعك بس. مش بيديك أي وصول لحساب الموقع ولا بيخليك تعدّل غير فرعك.</p>
+        <p class="small">كود المدير بيفتح فرعه بس. كود الشريك بيفتح اللوحة كلها زي صاحب المكان. الاتنين مش بيدّوا أي وصول لحساب الموقع نفسه.</p>
       </div>
       <div id="ownerBox">
       <h2>الكود الطويل (مرة واحدة)</h2>
@@ -378,12 +378,12 @@ details#ordSteps[open] summary::before{content:'\25B4'}
     <div id="adminsView" hidden>
       <div class="card">
         <h2>دخول المديرين</h2>
-        <p class="hint">كل مدير له كود قصير باسمه. بيدخل بيه من «مدير فرع» في أول شاشة، بيشوف فرعه بس، وكل تعديل بيمر من الخدمة — من غير ما يشوف كود الموقع. تمسح كود أي حد لوحده من غير ما تأثر على الباقي.</p>
+        <p class="hint">كل مدير له كود قصير باسمه. بيدخل بيه من «كود دخول» في أول شاشة، بيشوف فرعه بس، وكل تعديل بيمر من الخدمة — من غير ما يشوف كود الموقع. وكود الشريك بيفتح كل الفروع والطلبات زي صاحب المكان. تمسح كود أي حد لوحده من غير ما تأثر على الباقي.</p>
         <p class="msg" id="codesReady"></p>
         <div id="codesList"></div>
         <button type="button" class="btn" id="codesEnable">تفعيل دخول المديرين</button>
         <p class="msg" id="codesMsg"></p>
-        <p class="small">«تفعيل» بيبعت كود جيت هَب للخدمة مرة واحدة عشان تقدر تعدّل التوفر بدل المديرين. لو غيّرت كود جيت هَب بعد كده، دوس «تفعيل» تاني. الكود الجديد بيقفل القديم على طول.</p>
+        <p class="small" id="codesNote">«تفعيل» بيبعت كود جيت هَب للخدمة مرة واحدة عشان تقدر تعدّل التوفر بدل المديرين. لو غيّرت كود جيت هَب بعد كده، دوس «تفعيل» تاني. الكود الجديد بيقفل القديم على طول.</p>
       </div>
     </div>
   </section>
@@ -397,7 +397,7 @@ details#ordSteps[open] summary::before{content:'\25B4'}
       PATH='data/availability.json', API='https://api.github.com';
   var K_TOKEN='cb_av_token', K_PW='cb_av_pw';
   var token='', pwHash='', sha=null, offSet={}, branchOff={}, activeBranch='', sections=[], saving=false, updated='', dataLoaded=false;
-  var mgrCode='', mgrBranch='', isMgr=false;
+  var mgrCode='', mgrBranch='', mgrRole='', isMgr=false;
   var BRANCHES=['العبور','حلمية الزيتون'];
   var HOURS={from:'12:15',to:'23:45'};
   BRANCHES.forEach(function(b){branchOff[b]={};});
@@ -759,7 +759,11 @@ details#ordSteps[open] summary::before{content:'\25B4'}
   });
   /* delivery controls */
   function persist(op,data){
-    if(isMgr)return mgrSet(op,data);
+    if(isMgr){
+      var d=data||{};
+      if(mgrRole==='owner')d.branch=activeBranch;
+      return mgrSet(op,d);
+    }
     return save();
   }
   var pendingHoursChange=false;
@@ -1070,7 +1074,7 @@ details#ordSteps[open] summary::before{content:'\25B4'}
   }
   function logoutMgr(){
     try{localStorage.removeItem(K_MGR);}catch(e){}
-    mgrCode='';mgrBranch='';isMgr=false;
+    mgrCode='';mgrBranch='';mgrRole='';isMgr=false;
     offSet={};branchOff={};BRANCHES.forEach(function(b){branchOff[b]={};});
     $('list').innerHTML='';
     $('lockBtn').textContent='قفل الشاشة';
@@ -1085,6 +1089,18 @@ details#ordSteps[open] summary::before{content:'\25B4'}
   }
   function applyMgrUi(){
     if(!isMgr)return;
+    if(mgrRole==='owner'){
+      document.querySelector('header .sub').textContent='دخول بصلاحية صاحب المكان';
+      $('lockBtn').textContent='خروج';
+      $('wipeBtn').hidden=true;
+      if($('codesEnable'))$('codesEnable').hidden=true;
+      if($('codesNote'))$('codesNote').hidden=true;
+      if($('ordSave')){
+        $('ordSave').disabled=true;
+        $('ordSave').textContent='الرابط بيتغير بكود صاحب المكان الأصلي';
+      }
+      return;
+    }
     var t=document.querySelector('#tabs .tab[data-tab="admins"]');
     if(t){t.hidden=true;if(t.classList.contains('on'))document.querySelector('#tabs .tab[data-tab="avail"]').click();}
     if($('ordSetup'))$('ordSetup').hidden=true;
@@ -1094,6 +1110,18 @@ details#ordSteps[open] summary::before{content:'\25B4'}
   }
   function mgrCall(payload){
     return ordPost(payload).catch(function(){return ordJsonp(payload);});
+  }
+  /* مين بيدير الأكواد: صاحب المكان بكود جيت هَب، أو حد داخل بكود شريك */
+  function ownerAuth(){
+    if(token)return {token:token};
+    if(isMgr&&mgrRole==='owner')return {k:mgrCode};
+    return null;
+  }
+  function ownerCall(payload){
+    var a=ownerAuth();
+    if(!a)return Promise.reject(new Error('auth'));
+    for(var k in a){if(a.hasOwnProperty(k))payload[k]=a[k];}
+    return mgrCall(payload);
   }
   function mgrSet(op,data){
     var payload={a:'set',code:mgrCode,op:op};
@@ -1115,26 +1143,34 @@ details#ordSteps[open] summary::before{content:'\25B4'}
     setMsg('listMsg','');
     return ordCfgLoad().then(function(u){
       if(!u)throw new Error('nourl');
-      if(mgrBranch)return {ok:true,branch:mgrBranch,ready:true};
+      if(mgrBranch)return {ok:true,role:'branch',branch:mgrBranch,ready:true};
       return mgrCall({a:'who',code:mgrCode});
     }).then(function(d){
       if(!d||d.ok!==true)throw new Error((d&&d.e)||'net');
-      mgrBranch=d.branch;
+      mgrRole=(d.role==='owner')?'owner':'branch';
+      mgrBranch=(mgrRole==='owner')?'':d.branch;
       if(!d.ready)throw new Error('notready');
       return loadMenu().then(loadStateMgr).then(function(){
         dataLoaded=true;
-        activeBranch=mgrBranch;
-        offSet=branchOff[activeBranch]||{};
-        renderList();
-        applyMgrUi();
-        show('stepList');
-        if(!$('ordersView').hidden)ordLoad(true);
+        if(mgrRole==='owner'){
+          activeBranch='';offSet={};
+          renderEntryBranchPicker();
+          applyMgrUi();
+          show('stepBranch');
+        }else{
+          activeBranch=mgrBranch;
+          offSet=branchOff[activeBranch]||{};
+          renderList();
+          applyMgrUi();
+          show('stepList');
+          if(!$('ordersView').hidden)ordLoad(true);
+        }
       });
     }).catch(function(err){
       var m=String((err&&err.message)||'');
       if(m==='code'||m==='notready'||m==='nourl'){
         try{localStorage.removeItem(K_MGR);}catch(e){}
-        mgrCode='';mgrBranch='';isMgr=false;
+        mgrCode='';mgrBranch='';mgrRole='';isMgr=false;
         showEntry();
         setEntryMode('mgr');
         setMsg('mgrMsg', m==='code'?'الكود مش صح أو اتغير. خد الكود الجديد من صاحب المكان.'
@@ -1164,7 +1200,7 @@ details#ordSteps[open] summary::before{content:'\25B4'}
     }).then(function(d){
       if(!d||d.ok!==true)throw new Error((d&&d.e)||'net');
       if(!d.ready)throw new Error('notready');
-      mgrCode=v;mgrBranch=d.branch;isMgr=true;
+      mgrCode=v;mgrRole=(d.role==='owner')?'owner':'branch';mgrBranch=(mgrRole==='owner')?'':d.branch;isMgr=true;
       try{localStorage.setItem(K_MGR,v);localStorage.removeItem(K_TOKEN);localStorage.removeItem(K_PW);}catch(e){}
       token='';pwHash='';
       $('mgrIn').value='';
@@ -1181,7 +1217,7 @@ details#ordSteps[open] summary::before{content:'\25B4'}
 
   /* ---------- owner: manager codes ---------- */
   function openAdmins(){
-    if(!token||isMgr)return;
+    if(!ownerAuth())return;
     if(ordUrl){loadCodes();return;}
     ordCfgLoad().then(function(u){
       if(u)loadCodes();
@@ -1191,17 +1227,27 @@ details#ordSteps[open] summary::before{content:'\25B4'}
   function renderCodes(managers,ready){
     managers=managers||[];
     var h='';
+    function row(m,defName){
+      return '<div class="coderow"><span class="cn">'+esc(m.l||defName)+'</span>'
+        +'<code class="cc" data-copy="'+esc(m.c)+'">'+esc(m.c)+'</code>'
+        +'<button type="button" class="btn ghost mini" data-revoke="'+esc(m.c)+'">مسح</button></div>';
+    }
+    var owners=managers.filter(function(m){return m.r==='owner';});
+    h+='<div class="mgrgroup"><div class="mgrtitle">شركاء — كل الفروع</div>';
+    if(!owners.length){
+      h+='<p class="empty">مفيش أكواد شركاء لسه.</p>';
+    }else{
+      owners.forEach(function(m){h+=row(m,'شريك');});
+    }
+    h+='<div class="addrow"><input class="addin" data-owner="1" placeholder="اسم الشريك" maxlength="40" autocomplete="off">'
+      +'<button type="button" class="btn ghost mini" data-addowner="1">إضافة كود شريك</button></div></div>';
     BRANCHES.forEach(function(b){
-      var mine=managers.filter(function(m){return m.b===b;});
+      var mine=managers.filter(function(m){return m.b===b&&m.r!=='owner';});
       h+='<div class="mgrgroup"><div class="mgrtitle">فرع '+esc(b)+'</div>';
       if(!mine.length){
         h+='<p class="empty">مفيش مديرين لسه.</p>';
       }else{
-        mine.forEach(function(m){
-          h+='<div class="coderow"><span class="cn">'+esc(m.l||'مدير')+'</span>'
-            +'<code class="cc" data-copy="'+esc(m.c)+'">'+esc(m.c)+'</code>'
-            +'<button type="button" class="btn ghost mini" data-revoke="'+esc(m.c)+'">مسح</button></div>';
-        });
+        mine.forEach(function(m){h+=row(m,'مدير');});
       }
       h+='<div class="addrow"><input class="addin" data-branch="'+esc(b)+'" placeholder="اسم المدير" maxlength="40" autocomplete="off">'
         +'<button type="button" class="btn ghost mini" data-add="'+esc(b)+'">إضافة كود</button></div></div>';
@@ -1211,9 +1257,9 @@ details#ordSteps[open] summary::before{content:'\25B4'}
     $('codesReady').className='msg '+(ready?'ok':'bad');
   }
   function loadCodes(){
-    if(!token)return;
+    if(!ownerAuth())return;
     setMsg('codesMsg','بيقرأ…');
-    mgrCall({a:'codes',token:token}).then(function(d){
+    ownerCall({a:'codes'}).then(function(d){
       if(!d||d.ok!==true)throw new Error((d&&d.e)||'bad');
       renderCodes(d.managers||[],!!d.ready);
       setMsg('codesMsg','');
@@ -1238,13 +1284,29 @@ details#ordSteps[open] summary::before{content:'\25B4'}
       if(!confirm('تمسح كود '+code+'؟ صاحبه مش هيقدر يدخل تاني.'))return;
       rv.disabled=true;
       setMsg('codesMsg','بيمسح…');
-      mgrCall({a:'revoke',token:token,code:code}).then(function(d){
+      ownerCall({a:'revoke',code:code}).then(function(d){
         if(!d||d.ok!==true)throw new Error((d&&d.e)||'bad');
         renderCodes(d.managers||[],!!d.ready);
         setMsg('codesMsg','تم المسح ✓','ok');
       }).catch(function(){
         setMsg('codesMsg','مش قادر يمسح. جرّب تاني.','bad');
       }).then(function(){rv.disabled=false;});
+      return;
+    }
+    var ao=e.target.closest?e.target.closest('[data-addowner]'):null;
+    if(ao){
+      var oinp=ao.parentNode.querySelector('.addin');
+      var oname=((oinp&&oinp.value)||'').trim();
+      if(!oname){setMsg('codesMsg','اكتب اسم الشريك الأول.','bad');if(oinp)oinp.focus();return;}
+      ao.disabled=true;
+      setMsg('codesMsg','بيضيف…');
+      ownerCall({a:'addcode',role:'owner',label:oname}).then(function(d){
+        if(!d||d.ok!==true)throw new Error((d&&d.e)||'bad');
+        renderCodes(d.managers||[],!!d.ready);
+        setMsg('codesMsg','تمت الإضافة ✓ ابعت الكود لـ '+oname,'ok');
+      }).catch(function(){
+        setMsg('codesMsg','مش قادر يضيف. جرّب تاني.','bad');
+      }).then(function(){ao.disabled=false;});
       return;
     }
     var ad=e.target.closest?e.target.closest('[data-add]'):null;
@@ -1255,7 +1317,7 @@ details#ordSteps[open] summary::before{content:'\25B4'}
     if(!label){setMsg('codesMsg','اكتب اسم المدير الأول.','bad');if(inp)inp.focus();return;}
     ad.disabled=true;
     setMsg('codesMsg','بيضيف…');
-    mgrCall({a:'addcode',token:token,branch:branch,label:label}).then(function(d){
+    ownerCall({a:'addcode',branch:branch,label:label}).then(function(d){
       if(!d||d.ok!==true)throw new Error((d&&d.e)||'bad');
       renderCodes(d.managers||[],!!d.ready);
       setMsg('codesMsg','تمت الإضافة ✓ ابعت الكود لـ '+label,'ok');
@@ -1269,7 +1331,7 @@ details#ordSteps[open] summary::before{content:'\25B4'}
     setMsg('codesMsg','بيفعّل…');
     mgrCall({a:'settoken',token:token}).then(function(d){
       if(!d||d.ok!==true)throw new Error((d&&d.e)||'bad');
-      return mgrCall({a:'codes',token:token});
+      return ownerCall({a:'codes'});
     }).then(function(d){
       if(!d||d.ok!==true)throw new Error((d&&d.e)||'bad');
       renderCodes(d.managers||[],!!d.ready);

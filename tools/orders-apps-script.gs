@@ -129,8 +129,9 @@ function addOrder_(b) {
 function listOrders_(b) {
   var branch = '';
   if (b.code) {
-    branch = branchOfCode_(b.code);
-    if (!branch) return json_({ ok: false, e: 'auth' });
+    var info = codeInfo_(b.code);
+    if (!info) return json_({ ok: false, e: 'auth' });
+    if (info.role !== 'owner') branch = info.branch;
   } else if (!isAdmin_(String(b.token || ''))) {
     return json_({ ok: false, e: 'auth' });
   }
@@ -188,27 +189,28 @@ function delOrders_(b) {
 /* ---------- دخول المديرين ---------- */
 
 function who_(b) {
-  var branch = branchOfCode_(b.code);
-  if (!branch) return json_({ ok: false, e: 'code' });
-  var p = PropertiesService.getScriptProperties();
+  var info = codeInfo_(b.code);
+  if (!info) return json_({ ok: false, e: 'code' });
   return json_({
     ok: true,
-    branch: branch,
+    role: info.role,
+    branch: info.branch,
+    label: info.label,
     branches: BRANCHES,
-    ready: !!p.getProperty('GH_TOKEN')
+    ready: ready_()
   });
 }
 
 function stateFor_(b) {
-  var branch = branchOfCode_(b.code);
-  if (!branch) return json_({ ok: false, e: 'code' });
+  var info = codeInfo_(b.code);
+  if (!info) return json_({ ok: false, e: 'code' });
   var tok = PropertiesService.getScriptProperties().getProperty('GH_TOKEN');
   if (!tok) return json_({ ok: false, e: 'notoken' });
   var cur = ghGet_(tok);
   if (!cur.ok) return json_({ ok: false, e: 'read ' + cur.status });
   var data;
   try { data = JSON.parse(cur.text); } catch (err) { return json_({ ok: false, e: 'parse' }); }
-  return json_({ ok: true, branch: branch, avail: data });
+  return json_({ ok: true, branch: info.branch, role: info.role, avail: data });
 }
 
 /**
@@ -216,8 +218,13 @@ function stateFor_(b) {
  * وبيقرا الملف من جيت هَب ويعدّل جزء فرع المدير وبس ويرجّعه.
  */
 function setState_(b) {
-  var branch = branchOfCode_(b.code);
-  if (!branch) return json_({ ok: false, e: 'code' });
+  var info = codeInfo_(b.code);
+  if (!info) return json_({ ok: false, e: 'code' });
+  var branch = info.branch;
+  if (info.role === 'owner') {
+    branch = String(b.branch || '');
+    if (BRANCHES.indexOf(branch) < 0) return json_({ ok: false, e: 'branch' });
+  }
   var tok = PropertiesService.getScriptProperties().getProperty('GH_TOKEN');
   if (!tok) return json_({ ok: false, e: 'notoken' });
 
@@ -312,8 +319,15 @@ function mgrList_() {
   try {
     var a = JSON.parse(raw);
     if (Object.prototype.toString.call(a) !== '[object Array]') return [];
-    return a.filter(function (m) { return m && m.c && m.b; }).map(function (m) {
-      return { c: String(m.c), b: String(m.b), l: String(m.l || '').slice(0, 40) };
+    return a.filter(function (m) {
+      return m && m.c && (m.r === 'owner' || m.b);
+    }).map(function (m) {
+      return {
+        c: String(m.c),
+        b: String(m.b || ''),
+        l: String(m.l || '').slice(0, 40),
+        r: (m.r === 'owner' ? 'owner' : 'branch')
+      };
     });
   } catch (err) { return []; }
 }
@@ -337,38 +351,63 @@ function newCode_(list) {
   return '';
 }
 
-function branchOfCode_(code) {
+function codeInfo_(code) {
   var c = String(code || '').trim().toUpperCase();
-  if (!c) return '';
+  if (!c) return null;
   var list = mgrList_();
   for (var i = 0; i < list.length; i++) {
-    if (String(list[i].c).toUpperCase() === c) return list[i].b;
+    if (String(list[i].c).toUpperCase() === c) {
+      return {
+        code: list[i].c,
+        label: list[i].l,
+        role: (list[i].r === 'owner' ? 'owner' : 'branch'),
+        branch: list[i].b || ''
+      };
+    }
   }
-  return '';
+  return null;
+}
+
+function branchOfCode_(code) {
+  var info = codeInfo_(code);
+  return (info && info.role === 'branch') ? info.branch : '';
+}
+
+/**
+ * صاحب المكان بالتوكن بتاعه، أو حد داخل بكود صاحب مكان.
+ * كود الداخل بييجي في k (مش code) عشان code محجوز للكود اللي بيتعمله مسح.
+ */
+function isOwnerCall_(b) {
+  if (b.token && isAdmin_(String(b.token))) return true;
+  var info = b.k ? codeInfo_(b.k) : null;
+  return !!(info && info.role === 'owner');
 }
 
 function codes_(b) {
-  if (!isAdmin_(String(b.token || ''))) return json_({ ok: false, e: 'auth' });
+  if (!isOwnerCall_({ token: b.token, k: b.k || b.code })) return json_({ ok: false, e: 'auth' });
   return json_({ ok: true, managers: mgrList_(), ready: ready_() });
 }
 
 function addCode_(b) {
-  if (!isAdmin_(String(b.token || ''))) return json_({ ok: false, e: 'auth' });
+  if (!isOwnerCall_(b)) return json_({ ok: false, e: 'auth' });
+  var role = (b.role === 'owner') ? 'owner' : 'branch';
   var branch = String(b.branch || '');
-  if (BRANCHES.indexOf(branch) < 0) return json_({ ok: false, e: 'branch' });
+  if (role === 'branch' && BRANCHES.indexOf(branch) < 0) return json_({ ok: false, e: 'branch' });
   var label = String(b.label || '').trim().slice(0, 40);
   if (!label) return json_({ ok: false, e: 'label' });
   var list = mgrList_();
-  if (list.length >= 12) return json_({ ok: false, e: 'full' });
+  if (list.length >= 20) return json_({ ok: false, e: 'full' });
   var code = newCode_(list);
   if (!code) return json_({ ok: false, e: 'code' });
-  list.push({ c: code, b: branch, l: label });
+  var entry = { c: code, l: label, r: role };
+  if (role === 'branch') entry.b = branch;
+  list.push(entry);
   mgrSave_(list);
   return json_({ ok: true, managers: mgrList_(), ready: ready_() });
 }
 
 function revokeCode_(b) {
-  if (!isAdmin_(String(b.token || ''))) return json_({ ok: false, e: 'auth' });
+  if (!isOwnerCall_(b)) return json_({ ok: false, e: 'auth' });
   var code = String(b.code || '').trim().toUpperCase();
   if (!code) return json_({ ok: false, e: 'code' });
   var list = mgrList_().filter(function (m) { return String(m.c).toUpperCase() !== code; });
