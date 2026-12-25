@@ -2669,6 +2669,50 @@ body.tab-hidden .offers-track{animation-play-state:paused}
     if(d.notes)L.push('ملاحظات: '+d.notes);
     return L.join('\n');
   }
+  /* سجل الطلبات: كل طلب جديد بيتبعت مرة واحدة في الخلفية (من غير بيانات العميل).
+     لو الإرسال فشل، الطلب بيكمل على واتساب عادي زي ما هو. */
+  var ORD_CFG='data/orders-config.json',ORD_EP='',ORD_EP_AT=0,ORD_EP_WAIT=null;
+  function orderEndpoint(){
+    if(ORD_EP&&Date.now()-ORD_EP_AT<600000)return Promise.resolve(ORD_EP);
+    if(ORD_EP_WAIT)return ORD_EP_WAIT;
+    ORD_EP_WAIT=fetch(ORD_CFG+'?cb='+Date.now(),{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(d){
+        var u=(d&&typeof d.url==='string')?d.url.trim():'';
+        if(/^https:\/\/[^\s"<>]{10,300}\/exec$/.test(u)){
+          ORD_EP=u;ORD_EP_AT=Date.now();
+        }
+        ORD_EP_WAIT=null;
+        return ORD_EP;
+      })
+      .catch(function(){ORD_EP_WAIT=null;return ORD_EP;});
+    return ORD_EP_WAIT;
+  }
+  function ordUid(){
+    try{if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}
+    return 'o'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+  }
+  function logOrder(d){
+    try{
+      var payload={
+        a:'add',id:ordUid(),no:d.no,ts:new Date().toISOString(),
+        b:d.branch,m:d.mode,t:total(),n:count(),
+        it:cart.map(function(l){var it=ITEMS[l.k];return [it.name,(l.o>=0&&it.options)?it.options[l.o].l:'',l.qty,linePrice(l)];})
+      };
+      var body=JSON.stringify(payload);
+      orderEndpoint().then(function(url){
+        if(!url)return;
+        var sent=false;
+        try{if(navigator.sendBeacon)sent=navigator.sendBeacon(url,new Blob([body],{type:'text/plain;charset=utf-8'}));}catch(e){sent=false;}
+        if(!sent){
+          try{
+            fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,keepalive:true}).catch(function(){});
+          }catch(e){}
+        }
+      });
+    }catch(e){}
+  }
+
   function finishOrder(){
     for(var si=cart.length-1;si>=0;si--){if(isOff(cart[si].k))cart.splice(si,1);}
     if(!cart.length){renderAll();showStep(1);return;}
@@ -2689,10 +2733,12 @@ body.tab-hidden .offers-track{animation-play-state:paused}
     cartTitle.textContent=STEP_TITLES['3'];
     primary.textContent='\u0641\u062a\u062d \u0648\u0627\u062a\u0633\u0627\u0628 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649';
     var sig=JSON.stringify(cart.map(function(l){return [l.k,l.o,l.qty];}).concat([d.branch,d.mode,d.name,d.phone]));
-    if(pendingOrd&&pendingOrd.sig===sig){d.no=pendingOrd.no;}
+    var fresh=!(pendingOrd&&pendingOrd.sig===sig);
+    if(!fresh){d.no=pendingOrd.no;}
     else{d.no=ordNo();pendingOrd={no:d.no,sig:sig};}
     var url='https://wa.me/'+PHONES[d.branch]+'?text='+encodeURIComponent(orderText(d));
     saveOrder(d);
+    if(fresh)logOrder(d);
     var win=window.open(url,'_blank');
     if(win){closeCart();notifySent(false);}else{notifySent(true);}
   }

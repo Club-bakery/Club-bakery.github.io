@@ -155,6 +155,48 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .foot .btn{flex:1 1 0}
 .small{font-size:11px;color:var(--gold-dk);line-height:1.7;margin-top:10px}
 a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;border-bottom:1px dotted rgba(150,112,42,.6)}
+/* tabs */
+.tabs{display:flex;gap:5px;background:rgba(194,150,60,.16);padding:4px;border-radius:12px;margin:0 0 14px}
+.tabs .tab{flex:1 1 0;min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--gold-dk);font:inherit;font-size:13.5px;font-weight:700}
+.tabs .tab.on{background:var(--brown);color:#fdf3e2}
+.tabs .tab:focus-visible{outline:3px solid rgba(194,150,60,.55);outline-offset:2px}
+/* orders dashboard */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chip{min-height:40px;padding:0 13px;border-radius:999px;border:1px solid rgba(194,150,60,.5);background:#fffdf7;color:var(--gold-dk);font:inherit;font-size:12.5px;font-weight:700}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#3d2413}
+.chip:focus-visible{outline:3px solid rgba(194,150,60,.55);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stats.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stat{background:#fffdf7;border:1px solid rgba(194,150,60,.34);border-radius:12px;padding:9px 11px}
+.stat span{display:block;font-size:11px;font-weight:700;color:var(--gold-dk)}
+.stat b{display:block;font-size:19px;font-weight:800;line-height:1.35;font-variant-numeric:tabular-nums}
+.stats.three .stat b{font-size:16px}
+.stat em{display:block;font-size:11px;font-style:normal;color:var(--gold-dk)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:104px;margin:14px 0 2px}
+.bars .b{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;min-width:0}
+.bars .b i{display:block;width:100%;max-width:24px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--gold-lt),var(--gold))}
+.bars .b.zero i{background:rgba(194,150,60,.22)}
+.bars .b span{font-size:9px;color:var(--gold-dk);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bars .b.today span{font-weight:800;color:var(--brown)}
+.top-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid rgba(194,150,60,.18)}
+.top-row:first-child{border-top:0}
+.top-row .rk{flex:0 0 20px;font-size:11px;font-weight:800;color:var(--gold-dk);text-align:center;font-variant-numeric:tabular-nums}
+.top-row .nm{flex:1 1 auto;min-width:0;font-size:13px;font-weight:600;line-height:1.35}
+.top-row .qt{flex:0 0 auto;font-size:12.5px;font-weight:800;white-space:nowrap}
+.top-row .rv{flex:0 0 auto;font-size:11px;color:var(--gold-dk);white-space:nowrap}
+.empty{font-size:12.5px;color:var(--gold-dk);padding:6px 0}
+.brk{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid rgba(194,150,60,.18);font-size:12.5px}
+.brk:first-child{border-top:0}
+.brk .bn{font-weight:700}
+.brk .bv{color:var(--gold-dk);font-variant-numeric:tabular-nums}
+details#ordSteps{border:1px solid rgba(194,150,60,.34);border-radius:12px;padding:0 12px;background:#fffdf7;margin:0 0 14px}
+details#ordSteps summary{min-height:46px;display:flex;align-items:center;font-size:12.5px;font-weight:700;color:var(--gold-dk);cursor:pointer;list-style:none}
+details#ordSteps summary::-webkit-details-marker{display:none}
+details#ordSteps summary::before{content:'\25BE';margin-inline-end:7px;font-size:11px}
+details#ordSteps[open] summary::before{content:'\25B4'}
+.steps{margin:2px 0 12px;padding-inline-start:18px;font-size:12px;line-height:1.9;color:var(--brown)}
+.steps li{margin-bottom:3px}
+.ltr{direction:ltr;text-align:left;font-size:11.5px;line-height:1.7;background:rgba(194,150,60,.13);border-radius:7px;padding:4px 8px;margin:5px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--brown)}
 </style>
 </head>
 <body>
@@ -216,6 +258,11 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
   </section>
 
   <section id="stepList" hidden>
+    <div class="tabs" id="tabs" role="tablist">
+      <button type="button" class="tab on" data-tab="avail" role="tab">التوفر</button>
+      <button type="button" class="tab" data-tab="orders" role="tab">الطلبات</button>
+    </div>
+    <div id="availView">
     <div class="branch-picker" id="branchPicker" role="group" aria-label="الفرع"></div>
     <div class="card" id="dlvCard">
       <h2>مواعيد الدليفري</h2>
@@ -246,6 +293,60 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
       <button type="button" class="btn ghost" id="wipeBtn">مسح الكود من الجهاز</button>
     </div>
     <p class="small">التغيير بيظهر على المنيو في ثواني. المنيو نفسه مش بيتغير، الملف اللي بيتغير هو ملف التوفر بس.</p>
+    </div>
+
+    <div id="ordersView" hidden>
+      <div id="ordData">
+      <div class="card">
+        <h2>الطلبات</h2>
+        <div class="stats">
+          <div class="stat"><span>النهاردة</span><b id="ordToday">—</b><em id="ordTodayRev"></em></div>
+          <div class="stat"><span>الشهر ده</span><b id="ordMonth">—</b><em id="ordMonthRev"></em></div>
+        </div>
+        <div class="chips" id="ordChips" style="margin-top:12px">
+          <button type="button" class="chip on" data-days="5">آخر 5 أيام</button>
+          <button type="button" class="chip" data-days="10">10 أيام</button>
+          <button type="button" class="chip" data-days="20">20 يوم</button>
+          <button type="button" class="chip" data-days="30">30 يوم</button>
+        </div>
+        <div class="stats three">
+          <div class="stat"><span>طلبات</span><b id="ordWinN">—</b></div>
+          <div class="stat"><span>إيراد</span><b id="ordWinRev">—</b></div>
+          <div class="stat"><span>متوسط الطلب</span><b id="ordWinAvg">—</b></div>
+        </div>
+        <div class="bars" id="ordBars"></div>
+        <div id="ordSplit" style="margin-top:10px"></div>
+        <p class="msg" id="ordMsg"></p>
+        <p class="small" id="ordUpd"></p>
+      </div>
+      <div class="card">
+        <h2>الأكثر مبيعاً</h2>
+        <p class="hint" id="ordTopHint"></p>
+        <div id="ordTop"></div>
+      </div>
+      </div>
+      <div class="card">
+        <h2>ربط استقبال الطلبات</h2>
+        <p class="hint" id="ordSetupHint">الصق رابط الـ Web app اللي طلع من Apps Script (بينتهي بـ /exec). الرابط بيتحفظ في ملف صغير على الموقع عشان المنيو يعرف يبعت عليه، والطلبات نفسها بتتسجل في شيت في درايف — مش على الموقع، ومحدش بيشوفه غيرك.</p>
+        <details id="ordSteps" style="margin:0 0 14px">
+          <summary>إزاي أعمل الرابط؟ (مرة واحدة)</summary>
+          <ol class="steps">
+            <li>دوس <b>انسخ الكود</b> تحت.</li>
+            <li>افتح <a class="link" href="https://script.new" target="_blank" rel="noopener">script.new</a>، امسح اللي في المحرر، والصق الكود، واضغط Save.</li>
+            <li>من فوق، افتح:<div class="ltr">Deploy ▸ New deployment ▸ Web app</div></li>
+            <li>خلّي الإعدادات زي كده:<div class="ltr">Execute as: Me<br>Who has access: Anyone</div>وبعدين دوس Deploy.</li>
+            <li>لو طلب Authorize access: اختار حسابك، وبعدين:<div class="ltr">Advanced ▸ Go to … (unsafe)</div></li>
+            <li>انسخ الرابط اللي بيطلع (بينتهي بـ <span dir="ltr">/exec</span>) والصقه تحت.</li>
+          </ol>
+          <button type="button" class="btn ghost" id="ordCopy">انسخ الكود</button>
+        </details>
+        <label for="ordUrl">رابط استقبال الطلبات</label>
+        <input id="ordUrl" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
+        <button type="button" class="btn" id="ordSave">حفظ الرابط</button>
+        <p class="msg" id="ordSetupMsg"></p>
+        <p class="small">لو غيّرت الرابط، الطلبات الجديدة تروح للرابط الجديد — اللي اتسجل قبل كده بيفضل في الشيت القديم.</p>
+      </div>
+    </div>
   </section>
 
 </div>
@@ -476,6 +577,7 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
       }else{
         offSet=branchOff[activeBranch]||{};
         renderList();show('stepList');
+        if(!$('ordersView').hidden)ordLoad(true);
       }
     }).catch(function(err){
       dataLoaded=false;
@@ -641,11 +743,237 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
   $('hoursTo').addEventListener('change',updateBranchHours);
   $('refreshBtn').addEventListener('click',function(){
     setMsg('listMsg','بيحدّث…');
-    enter(false).then(function(){setMsg('listMsg','تم التحديث','ok');});
+    enter(false).then(function(){
+      setMsg('listMsg','تم التحديث','ok');
+      if(!$('ordersView').hidden)ordLoad(true);
+    });
   });
   $('lockBtn').addEventListener('click',function(){show('stepPw');setMsg('pwMsg','');});
   $('wipeBtn').addEventListener('click',function(){
     if(confirm('تمسح الكود والباسورد من الموبايل؟ هتحتاج تلصق الكود تاني بعدين.'))wipe(false);
+  });
+
+  /* ---------- orders dashboard ---------- */
+  var ORD_PATH='data/orders-config.json', ORD_TZ='Africa/Cairo';
+  var ordUrl='', ordRows=null, ordDays=5, ordUpdated='';
+  var dayFmt=new Intl.DateTimeFormat('en-CA',{timeZone:ORD_TZ,year:'numeric',month:'2-digit',day:'2-digit'});
+  var numFmt=new Intl.NumberFormat('ar-EG-u-nu-latn');
+  function dkey(ts){return dayFmt.format(new Date(ts));}
+  function dshift(key,delta){
+    var p=key.split('-'),d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));
+    d.setUTCDate(d.getUTCDate()+delta);
+    return d.toISOString().slice(0,10);
+  }
+  function num(n){return numFmt.format(n);}
+  function money(n){return numFmt.format(Math.round(n))+' ج.م';}
+
+  function ordSetupUi(){
+    $('ordUrl').value=ordUrl;
+    $('ordData').hidden=!ordUrl;
+    if(!ordUrl)$('ordSteps').open=true;
+  }
+  function ordCfgLoad(){
+    return fetch('../'+ORD_PATH+'?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(d){
+        if(d&&typeof d.url==='string')ordUrl=d.url.trim();
+        ordSetupUi();
+        return ordUrl;
+      })
+      .catch(function(){ordSetupUi();return ordUrl;});
+  }
+  function saveOrdCfg(url){
+    var body={v:1,url:url,updated:new Date().toISOString()};
+    function put(sha){
+      var b={message:'Orders: endpoint saved',content:b64enc(JSON.stringify(body)),branch:BRANCH};
+      if(sha)b.sha=sha;
+      return gh('/repos/'+OWNER+'/'+REPO+'/contents/'+ORD_PATH,{method:'PUT',body:JSON.stringify(b)})
+        .then(function(r){
+          if(r.status===401)throw new Error('auth');
+          if(!r.ok)return r.text().then(function(t){throw new Error('write '+r.status);});
+          return true;
+        });
+    }
+    return gh('/repos/'+OWNER+'/'+REPO+'/contents/'+ORD_PATH+'?ref='+BRANCH+'&t='+Date.now())
+      .then(function(r){return r.ok?r.json().then(function(d){return d.sha;}):null;})
+      .then(put);
+  }
+  function ordPost(payload){
+    return new Promise(function(res,rej){
+      var ctrl=('AbortController' in window)?new AbortController():null;
+      var t=setTimeout(function(){try{if(ctrl)ctrl.abort();}catch(e){}rej(new Error('timeout'));},18000);
+      fetch(ordUrl,{method:'POST',body:JSON.stringify(payload),headers:{'Content-Type':'text/plain;charset=utf-8'},cache:'no-store',signal:ctrl?ctrl.signal:null})
+        .then(function(r){return r.json();})
+        .then(function(d){clearTimeout(t);res(d);})
+        .catch(function(e){clearTimeout(t);rej(e);});
+    });
+  }
+  function ordJsonp(payload){
+    return new Promise(function(res,rej){
+      var cb='cbord'+Math.floor(Math.random()*1e9);
+      var qs=Object.keys(payload).map(function(k){return k+'='+encodeURIComponent(payload[k]);}).join('&');
+      var s=document.createElement('script'),done=false;
+      var t=setTimeout(function(){if(done)return;done=true;clean();rej(new Error('timeout'));},18000);
+      function clean(){clearTimeout(t);try{delete window[cb];}catch(e){window[cb]=undefined;}if(s.parentNode)s.parentNode.removeChild(s);}
+      window[cb]=function(d){if(done)return;done=true;clean();res(d);};
+      s.onerror=function(){if(done)return;done=true;clean();rej(new Error('net'));};
+      s.src=ordUrl+'?cb='+cb+'&'+qs;
+      document.head.appendChild(s);
+    });
+  }
+  function ordLoad(force){
+    if(!ordUrl)return Promise.resolve(false);
+    if(!force&&ordRows)return Promise.resolve(true);
+    setMsg('ordMsg','بيقرأ الطلبات…');
+    return ordPost({a:'list',token:token,days:90})
+      .catch(function(){return ordJsonp({a:'list',token:token,days:90});})
+      .then(function(d){
+        if(!d||d.ok!==true)throw new Error(d&&d.e==='auth'?'auth':'bad');
+        ordRows=(d.rows||[]).filter(function(r){return r&&r.ts&&isFinite(r.t);});
+        ordUpdated=d.updated||'';
+        setMsg('ordMsg','');
+        ordRender();
+        return true;
+      })
+      .catch(function(err){
+        var m=String(err&&err.message||'');
+        setMsg('ordMsg',m==='auth'
+          ? 'مش قادر أقرأ الطلبات: كود جيت هَب مش مقبول. امسح الكود من تحت والصقه تاني.'
+          : 'مش قادر أوصل لخدمة الطلبات. اتأكد من الرابط في الكارت اللي تحت وجرّب تحديث.','bad');
+        return false;
+      });
+  }
+  function ordRender(){
+    var rows=ordRows||[],today=dkey(Date.now()),month=today.slice(0,7),i;
+    var tN=0,tR=0,mN=0,mR=0;
+    rows.forEach(function(o){
+      var k=dkey(o.ts);
+      if(k===today){tN++;tR+=o.t;}
+      if(k.slice(0,7)===month){mN++;mR+=o.t;}
+    });
+    $('ordToday').textContent=num(tN);
+    $('ordTodayRev').textContent=tR?money(tR):'لسه مفيش طلبات';
+    $('ordMonth').textContent=num(mN);
+    $('ordMonthRev').textContent=mR?money(mR):'لسه مفيش طلبات';
+    var days=[],inWin={},wN=0,wR=0;
+    for(i=ordDays-1;i>=0;i--)days.push(dshift(today,-i));
+    days.forEach(function(k){inWin[k]={n:0,rev:0};});
+    rows.forEach(function(o){
+      var k=dkey(o.ts);
+      if(!inWin[k])return;
+      inWin[k].n++;inWin[k].rev+=o.t;wN++;wR+=o.t;
+    });
+    $('ordWinN').textContent=num(wN);
+    $('ordWinRev').textContent=wR?money(wR):'0 ج.م';
+    $('ordWinAvg').textContent=wN?money(wR/wN):'—';
+    var max=1;
+    days.forEach(function(k){if(inWin[k].rev>max)max=inWin[k].rev;});
+    var bars='';
+    days.forEach(function(k){
+      var v=inWin[k].rev,h=v?Math.max(3,Math.round(v/max*78)):2,p=k.split('-');
+      var lab=(ordDays>10&&k!==today&&(+p[2]%2===0))?'':String(+p[2]);
+      bars+='<div class="b'+(v?'':' zero')+(k===today?' today':'')+'"><i style="height:'+h+'px"></i><span>'+lab+'</span></div>';
+    });
+    $('ordBars').innerHTML=bars;
+    var byBr={};
+    BRANCHES.forEach(function(b){byBr[b]={n:0,rev:0};});
+    rows.forEach(function(o){
+      if(!inWin[dkey(o.ts)])return;
+      if(!byBr[o.b])byBr[o.b]={n:0,rev:0};
+      byBr[o.b].n++;byBr[o.b].rev+=o.t;
+    });
+    var split='';
+    Object.keys(byBr).forEach(function(b){
+      split+='<div class="brk"><span class="bn">فرع '+esc(b)+'</span><span class="bv">'+num(byBr[b].n)+' طلب · '+money(byBr[b].rev)+'</span></div>';
+    });
+    $('ordSplit').innerHTML=split;
+    var items={},order=[];
+    rows.forEach(function(o){
+      if(!inWin[dkey(o.ts)])return;
+      (o.it||[]).forEach(function(r){
+        if(!r||!r.length)return;
+        var nm=String(r[0]||'').trim(),q=Number(r[1])||0,rev=Number(r[2])||0;
+        if(!nm||q<=0)return;
+        if(!items[nm]){items[nm]={q:0,rev:0};order.push(nm);}
+        items[nm].q+=q;items[nm].rev+=rev;
+      });
+    });
+    order.sort(function(a,b){return items[b].q-items[a].q||items[b].rev-items[a].rev;});
+    var top='',shown=0;
+    for(i=0;i<order.length&&shown<10;i++){
+      var nm=order[i],it=items[nm];
+      top+='<div class="top-row"><span class="rk">'+(shown+1)+'</span><span class="nm">'+esc(nm)+'</span><span class="qt">'+num(it.q)+'</span><span class="rv">'+money(it.rev)+'</span></div>';
+      shown++;
+    }
+    $('ordTop').innerHTML=top||'<p class="empty">مفيش طلبات في الفترة دي.</p>';
+    $('ordTopHint').textContent='أكثر 10 أصناف في آخر '+num(ordDays)+' يوم (بالكمية).';
+    $('ordUpd').textContent=ordUpdated?('آخر قراءة: '+new Date(ordUpdated).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit',timeZone:ORD_TZ})):'';
+  }
+  function openOrders(){
+    if(!token)return;
+    if(ordUrl){ordLoad(false);return;}
+    ordCfgLoad().then(function(u){
+      if(u)ordLoad(false);
+      else setMsg('ordMsg','لسه مفيش رابط استقبال. افتح «إزاي أعمل الرابط؟» في الكارت اللي تحت.','bad');
+    });
+  }
+  $('tabs').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.tab'):null;
+    if(!b)return;
+    var t=b.getAttribute('data-tab');
+    [].forEach.call($('tabs').querySelectorAll('.tab'),function(x){
+      var on=(x===b);
+      x.classList.toggle('on',on);
+      x.setAttribute('aria-selected',on?'true':'false');
+    });
+    $('availView').hidden=(t!=='avail');
+    $('ordersView').hidden=(t!=='orders');
+    if(t==='orders')openOrders();
+  });
+  $('ordChips').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.chip'):null;
+    if(!b)return;
+    ordDays=Number(b.getAttribute('data-days'))||5;
+    [].forEach.call($('ordChips').querySelectorAll('.chip'),function(x){x.classList.toggle('on',x===b);});
+    ordRender();
+  });
+  $('ordCopy').addEventListener('click',function(){
+    var btn=$('ordCopy');
+    btn.disabled=true;btn.textContent='بينسخ…';
+    fetch('../tools/orders-apps-script.gs?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){return r.text();})
+      .then(function(txt){
+        if(!navigator.clipboard||!navigator.clipboard.writeText)throw new Error('noclip');
+        return navigator.clipboard.writeText(txt);
+      })
+      .then(function(){
+        btn.textContent='اتنسخ ✓ — الصقه في المحرر';
+        setTimeout(function(){btn.disabled=false;btn.textContent='انسخ الكود';},5000);
+      })
+      .catch(function(){
+        btn.disabled=false;btn.textContent='انسخ الكود';
+        setMsg('ordSetupMsg','مش قادر ينسخ لوحده — هفتحلك الملف، حدد الكل وانسخه.','bad');
+        window.open('../tools/orders-apps-script.gs','_blank');
+      });
+  });
+  $('ordSave').addEventListener('click',function(){
+    var v=($('ordUrl').value||'').trim();
+    if(!/^https:\/\/[^\s"<>]{10,300}\/exec$/.test(v)){
+      setMsg('ordSetupMsg','الرابط لازم يبدأ بـ https:// وينتهي بـ /exec — انسخه كامل من صفحة الـ Web app','bad');
+      return;
+    }
+    $('ordSave').disabled=true;
+    setMsg('ordSetupMsg','بيحفظ…');
+    saveOrdCfg(v).then(function(){
+      ordUrl=v;ordRows=null;
+      ordSetupUi();
+      setMsg('ordSetupMsg','تم الحفظ ✓ المنيو هيسجل الطلبات من أول طلب جديد.','ok');
+      ordLoad(true);
+    }).catch(function(err){
+      var m=String(err&&err.message||'');
+      if(m==='auth'){wipe(true);setMsg('codeMsg','الكود مرفوض. الصق كود جديد.','bad');}
+      else setMsg('ordSetupMsg','مش قادر يحفظ الرابط. جرّب تاني.','bad');
+    }).then(function(){$('ordSave').disabled=false;});
   });
 
   boot();
