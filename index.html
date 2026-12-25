@@ -2697,7 +2697,7 @@ body.tab-hidden .offers-track{animation-play-state:paused}
       var payload={
         a:'add',id:ordUid(),no:d.no,ts:new Date().toISOString(),
         b:d.branch,m:d.mode,t:total(),n:count(),
-        it:cart.map(function(l){var it=ITEMS[l.k];return [it.name,(l.o>=0&&it.options)?it.options[l.o].l:'',l.qty,linePrice(l)];})
+        it:cart.map(function(l){return [ITEMS[l.k].name,l.qty,linePrice(l)];})
       };
       var body=JSON.stringify(payload);
       orderEndpoint().then(function(url){

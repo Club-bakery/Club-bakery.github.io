@@ -64,6 +64,7 @@ function doPost(e) {
     case 'addcode': return addCode_(b);
     case 'revoke': return revokeCode_(b);
     case 'settoken': return saveToken_(b);
+    case 'del': return delOrders_(b);
     default: return addOrder_(b);
   }
 }
@@ -91,9 +92,12 @@ function addOrder_(b) {
     for (var i = 0; i < items.length && i < 200; i++) {
       var r = items[i];
       if (!r || !r.length) continue;
+      // [name, qty, line] — older builds sent [name, option, qty, line]
+      var q = r.length >= 4 ? r[2] : r[1];
+      var ln = r.length >= 4 ? r[3] : r[2];
       var name = String(r[0] || '').slice(0, 90);
-      var qty = Number(r[1]);
-      var line = Number(r[2]);
+      var qty = Number(q);
+      var line = Number(ln);
       if (!name || !isFinite(qty) || qty <= 0 || qty > 999) continue;
       if (!isFinite(line) || line < 0) line = 0;
       clean.push([name, qty, Math.round(line * 100) / 100]);
@@ -107,10 +111,14 @@ function addOrder_(b) {
   if (!lock.tryLock(8000)) return json_({ ok: false, e: 'busy' });
   try {
     var sh = sheet_();
-    sh.appendRow([
-      new Date(ts), String(b.no || ''), branch, String(b.m || ''),
+    var row = sh.getLastRow() + 1;
+    // the order number looks like a date (2512-01), so it is stored with a
+    // leading # to keep Sheets from turning it into one
+    sh.getRange(row, 2).setNumberFormat('@');
+    sh.getRange(row, 1, 1, HEAD.length).setValues([[
+      new Date(ts), '#' + String(b.no || ''), branch, String(b.m || ''),
       count, Math.round(total * 100) / 100, JSON.stringify(clean), id
-    ]);
+    ]]);
     cache.put('o_' + id, '1', 21600);
   } finally {
     lock.releaseLock();
@@ -145,7 +153,8 @@ function listOrders_(b) {
     try { it = JSON.parse(v[6] || '[]'); } catch (err) { it = []; }
     rows.push({
       ts: new Date(ms).toISOString(),
-      no: String(v[1] || ''),
+      id: String(v[7] || ''),
+      no: String(v[1] || '').replace(/^#/, ''),
       b: String(v[2] || ''),
       m: String(v[3] || ''),
       n: Number(v[4]) || 0,
@@ -154,6 +163,26 @@ function listOrders_(b) {
     });
   }
   return json_({ ok: true, rows: rows, count: rows.length, branch: branch, days: days, updated: new Date().toISOString() });
+}
+
+/**
+ * صاحب المكان بس: يمسح طلب أو أكتر من الشيت (طلبات تجربة أو طلبات مش حقيقية).
+ * بيتمسح بالمعرّف اللي بيرجع مع كل طلب في القايمة.
+ */
+function delOrders_(b) {
+  if (!isAdmin_(String(b.token || ''))) return json_({ ok: false, e: 'auth' });
+  var ids = b.ids;
+  if (Object.prototype.toString.call(ids) !== '[object Array]') ids = b.id ? [String(b.id)] : [];
+  ids = ids.map(function (x) { return String(x); }).filter(function (x) { return x; });
+  if (!ids.length) return json_({ ok: false, e: 'ids' });
+
+  var sh = sheet_();
+  var removed = 0;
+  for (var r = sh.getLastRow(); r >= 2; r--) {
+    var id = String(sh.getRange(r, 8).getValue() || '');
+    if (ids.indexOf(id) >= 0) { sh.deleteRow(r); removed++; }
+  }
+  return json_({ ok: true, removed: removed });
 }
 
 /* ---------- دخول المديرين ---------- */
