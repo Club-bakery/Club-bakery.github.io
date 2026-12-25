@@ -197,6 +197,16 @@ details#ordSteps[open] summary::before{content:'\25B4'}
 .steps{margin:2px 0 12px;padding-inline-start:18px;font-size:12px;line-height:1.9;color:var(--brown)}
 .steps li{margin-bottom:3px}
 .ltr{direction:ltr;text-align:left;font-size:11.5px;line-height:1.7;background:rgba(194,150,60,.13);border-radius:7px;padding:4px 8px;margin:5px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--brown)}
+.coderow{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid rgba(194,150,60,.18)}
+.coderow:first-child{border-top:0}
+.coderow .cn{flex:1 1 auto;min-width:0;font-size:13px;font-weight:700}
+.coderow .cc{flex:0 0 auto;direction:ltr;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;font-weight:800;letter-spacing:2px;background:rgba(194,150,60,.15);border-radius:8px;padding:6px 10px;color:var(--brown);cursor:pointer}
+.coderow .mini{width:auto;flex:0 0 auto;min-height:40px;padding:0 12px;margin:0;font-size:12px}
+#entryTabs{margin-bottom:12px}
+.mgrgroup{margin:0 0 12px}
+.mgrtitle{font-size:12px;font-weight:800;color:var(--gold-dk);margin:8px 0 2px}
+.addrow{display:flex;gap:8px;align-items:center;margin:8px 0 2px}
+.addin{flex:1 1 auto;min-width:0;padding:10px 11px;border-radius:10px;border:1px solid rgba(194,150,60,.5);background:#fff;font:inherit;font-size:13px;color:var(--brown);direction:rtl;text-align:right}
 </style>
 </head>
 <body>
@@ -212,6 +222,20 @@ details#ordSteps[open] summary::before{content:'\25B4'}
 
   <section id="stepCode" hidden>
     <div class="card">
+      <div class="tabs" id="entryTabs" role="tablist">
+        <button type="button" class="tab" data-mode="owner" role="tab">صاحب المكان</button>
+        <button type="button" class="tab" data-mode="mgr" role="tab">مدير فرع</button>
+      </div>
+      <div id="mgrBox" hidden>
+        <h2>كود الفرع</h2>
+        <p>اكتب الكود اللي وصلك من صاحب المكان.</p>
+        <label for="mgrIn">كود الفرع</label>
+        <input id="mgrIn" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="latin" placeholder="A7K2QP" style="text-align:center;letter-spacing:4px;font-weight:700">
+        <button type="button" class="btn" id="mgrBtn">دخول</button>
+        <p class="msg" id="mgrMsg"></p>
+        <p class="small">الكود بيفتح فرعك بس. مش بيديك أي وصول لحساب الموقع ولا بيخليك تعدّل غير فرعك.</p>
+      </div>
+      <div id="ownerBox">
       <h2>الكود الطويل (مرة واحدة)</h2>
       <p>الصق كود الوصول هنا مرة واحدة. الموبايل بيحفظه، ومش هتحتاج تلصقه تاني.</p>
       <p class="diff">الكود الطويل هو اللي بيسمح للشاشة تعدّل منيو الموقع في حسابك، والباسورد القصير هو اللي بيمنع أي حد يفتح الشاشة من موبايلك.</p>
@@ -220,6 +244,7 @@ details#ordSteps[open] summary::before{content:'\25B4'}
       <button type="button" class="btn" id="codeBtn">حفظ الكود</button>
       <p class="msg" id="codeMsg"></p>
       <p class="small">الشاشة بتبعت الكود لـ GitHub بس، ومبتعدّلش غير ملف التوفر. لو مسحت بيانات المتصفح هتحتاج تلصق الكود تاني.</p>
+      </div>
     </div>
   </section>
 
@@ -261,6 +286,7 @@ details#ordSteps[open] summary::before{content:'\25B4'}
     <div class="tabs" id="tabs" role="tablist">
       <button type="button" class="tab on" data-tab="avail" role="tab">التوفر</button>
       <button type="button" class="tab" data-tab="orders" role="tab">الطلبات</button>
+      <button type="button" class="tab" data-tab="admins" role="tab">المديرين</button>
     </div>
     <div id="availView">
     <div class="branch-picker" id="branchPicker" role="group" aria-label="الفرع"></div>
@@ -325,7 +351,7 @@ details#ordSteps[open] summary::before{content:'\25B4'}
         <div id="ordTop"></div>
       </div>
       </div>
-      <div class="card">
+      <div class="card" id="ordSetup">
         <h2>ربط استقبال الطلبات</h2>
         <p class="hint" id="ordSetupHint">الصق رابط الـ Web app اللي طلع من Apps Script (بينتهي بـ /exec). الرابط بيتحفظ في ملف صغير على الموقع عشان المنيو يعرف يبعت عليه، والطلبات نفسها بتتسجل في شيت في درايف — مش على الموقع، ومحدش بيشوفه غيرك.</p>
         <details id="ordSteps" style="margin:0 0 14px">
@@ -347,6 +373,18 @@ details#ordSteps[open] summary::before{content:'\25B4'}
         <p class="small">لو غيّرت الرابط، الطلبات الجديدة تروح للرابط الجديد — اللي اتسجل قبل كده بيفضل في الشيت القديم.</p>
       </div>
     </div>
+
+    <div id="adminsView" hidden>
+      <div class="card">
+        <h2>دخول المديرين</h2>
+        <p class="hint">كل مدير له كود قصير باسمه. بيدخل بيه من «مدير فرع» في أول شاشة، بيشوف فرعه بس، وكل تعديل بيمر من الخدمة — من غير ما يشوف كود الموقع. تمسح كود أي حد لوحده من غير ما تأثر على الباقي.</p>
+        <p class="msg" id="codesReady"></p>
+        <div id="codesList"></div>
+        <button type="button" class="btn" id="codesEnable">تفعيل دخول المديرين</button>
+        <p class="msg" id="codesMsg"></p>
+        <p class="small">«تفعيل» بيبعت كود جيت هَب للخدمة مرة واحدة عشان تقدر تعدّل التوفر بدل المديرين. لو غيّرت كود جيت هَب بعد كده، دوس «تفعيل» تاني. الكود الجديد بيقفل القديم على طول.</p>
+      </div>
+    </div>
   </section>
 
 </div>
@@ -358,6 +396,7 @@ details#ordSteps[open] summary::before{content:'\25B4'}
       PATH='data/availability.json', API='https://api.github.com';
   var K_TOKEN='cb_av_token', K_PW='cb_av_pw';
   var token='', pwHash='', sha=null, offSet={}, branchOff={}, activeBranch='', sections=[], saving=false, updated='', dataLoaded=false;
+  var mgrCode='', mgrBranch='', isMgr=false;
   var BRANCHES=['العبور','حلمية الزيتون'];
   var HOURS={from:'12:15',to:'23:45'};
   BRANCHES.forEach(function(b){branchOff[b]={};});
@@ -414,6 +453,30 @@ details#ordSteps[open] summary::before{content:'\25B4'}
   }
 
   /* ---------- data ---------- */
+  function applyState(json){
+    branchOff={};
+    BRANCHES.forEach(function(b){
+      branchOff[b]={};
+      var list=(json.offByBranch&&Array.isArray(json.offByBranch[b]))?json.offByBranch[b]:(json.off||[]);
+      list.forEach(function(k){branchOff[b][k]=true;});
+    });
+    offSet=activeBranch?branchOff[activeBranch]:{};
+    updated=json.updated||'';
+    var d=json.delivery;
+    delivery=defaultDelivery();
+    if(d){
+      BRANCHES.forEach(function(b){
+        delivery.branches[b]=(d.on!==false&&(!d.branches||d.branches[b]!==false));
+        var hours=(d.hoursByBranch&&d.hoursByBranch[b])||d.hours||HOURS;
+        delivery.hoursByBranch[b]={from:hours.from||HOURS.from,to:hours.to||HOURS.to};
+      });
+    }
+    var p=json.pickup;
+    pickup=defaultPickup();
+    if(p&&p.branches){
+      BRANCHES.forEach(function(b){pickup.branches[b]=p.branches[b]!==false;});
+    }
+  }
   function loadState(){
     return gh('/repos/'+OWNER+'/'+REPO+'/contents/'+PATH+'?ref='+BRANCH+'&t='+Date.now())
       .then(function(r){
@@ -425,29 +488,23 @@ details#ordSteps[open] summary::before{content:'\25B4'}
         sha=d.sha;
         var json={off:[]};
         try{json=JSON.parse(b64dec(d.content));}catch(e){}
-        branchOff={};
-        BRANCHES.forEach(function(b){
-          branchOff[b]={};
-          var list=(json.offByBranch&&Array.isArray(json.offByBranch[b]))?json.offByBranch[b]:(json.off||[]);
-          list.forEach(function(k){branchOff[b][k]=true;});
-        });
-        offSet=activeBranch?branchOff[activeBranch]:{};
-        updated=json.updated||'';
-          var d=json.delivery;
-          delivery=defaultDelivery();
-          if(d){
-            BRANCHES.forEach(function(b){
-              delivery.branches[b]=(d.on!==false&&(!d.branches||d.branches[b]!==false));
-              var hours=(d.hoursByBranch&&d.hoursByBranch[b])||d.hours||HOURS;
-              delivery.hoursByBranch[b]={from:hours.from||HOURS.from,to:hours.to||HOURS.to};
-            });
-          }
-          var p=json.pickup;
-          pickup=defaultPickup();
-          if(p&&p.branches){
-            BRANCHES.forEach(function(b){pickup.branches[b]=p.branches[b]!==false;});
-          }
+        applyState(json);
       });
+  }
+  /* المدير بيقرا نفس الملف العلني اللي الموقع بيقراه — من غير أي توكن */
+  function loadStateMgr(){
+    return fetch('../'+PATH+'?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(d){
+        if(d)applyState(d);
+        return fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+PATH+'?ref='+BRANCH+'&t='+Date.now(),{cache:'no-store'})
+          .then(function(r){return r.ok?r.json():null;})
+          .then(function(x){
+            if(x&&x.content){try{applyState(JSON.parse(b64dec(x.content)));}catch(e){}}
+          })
+          .catch(function(){});
+      })
+      .catch(function(){});
   }
   function loadMenu(){
     return fetch('../data/menu.json?t='+Date.now(),{cache:'no-store'})
@@ -489,16 +546,17 @@ details#ordSteps[open] summary::before{content:'\25B4'}
     el.querySelector('.item-state').textContent=off?'غير متوفر':'متوفر';
     el.setAttribute('aria-pressed',off?'true':'false');
   }
+  function visibleBranches(){return (isMgr&&mgrBranch)?[mgrBranch]:BRANCHES;}
   function renderBranchPicker(){
     var h='';
-    BRANCHES.forEach(function(b){
+    visibleBranches().forEach(function(b){
       h+='<button type="button" class="branch-choice" data-branch="'+esc(b)+'" aria-pressed="'+(b===activeBranch?'true':'false')+'">فرع '+esc(b)+'</button>';
     });
     $('branchPicker').innerHTML=h;
   }
   function renderEntryBranchPicker(){
     var h='';
-    BRANCHES.forEach(function(b){
+    visibleBranches().forEach(function(b){
       h+='<button type="button" class="branch-choice" data-branch="'+esc(b)+'" aria-pressed="false">فرع '+esc(b)+'</button>';
     });
     $('entryBranchPicker').innerHTML=h;
@@ -605,7 +663,9 @@ details#ordSteps[open] summary::before{content:'\25B4'}
   function boot(){
     token=localStorage.getItem(K_TOKEN)||'';
     pwHash=localStorage.getItem(K_PW)||'';
-    if(!token){show('stepCode');return;}
+    mgrCode=localStorage.getItem(K_MGR)||'';
+    if(mgrCode){enterMgr();return;}
+    if(!token){showEntry();return;}
     if(!pwHash){show('stepSet');return;}
     show('stepPw');
   }
@@ -680,7 +740,7 @@ details#ordSteps[open] summary::before{content:'\25B4'}
     paint(key);
     saving=true;b.disabled=true;
     setMsg('listMsg','بيحفظ…');
-    save().then(function(){
+    persist('item',{key:key,on:was}).then(function(){
       setMsg('listMsg','تم الحفظ ✓','ok');
       var off=Object.keys(offSet).length;
       $('offCount').textContent=(off?off+' غير متوفر':'كل الأصناف متوفرة');
@@ -690,23 +750,31 @@ details#ordSteps[open] summary::before{content:'\25B4'}
       paint(key);
       var m=String(err.message||'');
       if(m==='auth'){wipe(true);setMsg('codeMsg','الكود مرفوض. الصق كود جديد.','bad');}
+      else if(m==='code'){logoutMgr();setMsg('mgrMsg','الكود اتغير. خد الكود الجديد من صاحب المكان.','bad');}
+      else if(m==='token')setMsg('listMsg','الخدمة محتاجة «تفعيل» من صاحب المكان (تبويب المديرين).','bad');
       else if(m==='conflict')setMsg('listMsg','في تعديل تاني حصل. اضغط تحديث وجرّب.','bad');
       else setMsg('listMsg','مش قادر يحفظ. جرّب تاني.','bad');
     }).then(function(){saving=false;b.disabled=false;});
   });
   /* delivery controls */
+  function persist(op,data){
+    if(isMgr)return mgrSet(op,data);
+    return save();
+  }
   var pendingHoursChange=false;
-  function saveDelivery(okText,rollback){
+  function saveDelivery(okText,rollback,op,data){
     if(saving)return;
     saving=true;
     setMsg('listMsg','بيحفظ…');
-    save().then(function(){
+    persist(op,data).then(function(){
       setMsg('listMsg',okText||'تم الحفظ ✓','ok');
       $('savedAt').textContent='آخر تحديث: '+new Date(updated).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
     }).catch(function(err){
       if(rollback)rollback();
       var m=String(err.message||'');
       if(m==='auth'){wipe(true);setMsg('codeMsg','الكود مرفوض. الصق كود جديد.','bad');}
+      else if(m==='code'){logoutMgr();setMsg('mgrMsg','الكود اتغير. خد الكود الجديد من صاحب المكان.','bad');}
+      else if(m==='token')setMsg('listMsg','الخدمة محتاجة «تفعيل» من صاحب المكان (تبويب المديرين).','bad');
       else if(m==='conflict')setMsg('listMsg','في تعديل تاني حصل. اضغط تحديث وجرّب.','bad');
       else setMsg('listMsg','مش قادر يحفظ. جرّب تاني.','bad');
       if(m!=='auth')renderDelivery();
@@ -720,14 +788,14 @@ details#ordSteps[open] summary::before{content:'\25B4'}
     var branch=activeBranch,open=delivery.branches[branch]!==false;
     delivery.branches[branch]=!open;
     renderDelivery();
-    saveDelivery(delivery.branches[branch]?'الدليفري شغال ✓':'الدليفري مقفول ✓',function(){delivery.branches[branch]=open;});
+    saveDelivery(delivery.branches[branch]?'الدليفري شغال ✓':'الدليفري مقفول ✓',function(){delivery.branches[branch]=open;},'delivery',{on:delivery.branches[branch]});
   });
   $('pickupSw').addEventListener('click',function(){
     if(saving)return;
     var branch=activeBranch,open=pickup.branches[branch]!==false;
     pickup.branches[branch]=!open;
     renderDelivery();
-    saveDelivery(pickup.branches[branch]?'الاستلام من الفرع شغال ✓':'الاستلام من الفرع مقفول ✓',function(){pickup.branches[branch]=open;});
+    saveDelivery(pickup.branches[branch]?'الاستلام من الفرع شغال ✓':'الاستلام من الفرع مقفول ✓',function(){pickup.branches[branch]=open;},'pickup',{on:pickup.branches[branch]});
   });
   function updateBranchHours(){
     if(!activeBranch)return;
@@ -737,18 +805,21 @@ details#ordSteps[open] summary::before{content:'\25B4'}
     if(!next.from||!next.to){renderDelivery();return;}
     if(next.from===old.from&&next.to===old.to)return;
     delivery.hoursByBranch[branch]=next;
-    saveDelivery('تم حفظ المواعيد ✓',function(){delivery.hoursByBranch[branch]=old;});
+    saveDelivery('تم حفظ المواعيد ✓',function(){delivery.hoursByBranch[branch]=old;},'hours',{from:next.from,to:next.to});
   }
   $('hoursFrom').addEventListener('change',updateBranchHours);
   $('hoursTo').addEventListener('change',updateBranchHours);
   $('refreshBtn').addEventListener('click',function(){
     setMsg('listMsg','بيحدّث…');
-    enter(false).then(function(){
+    (isMgr?enterMgr():enter(false)).then(function(){
       setMsg('listMsg','تم التحديث','ok');
       if(!$('ordersView').hidden)ordLoad(true);
     });
   });
-  $('lockBtn').addEventListener('click',function(){show('stepPw');setMsg('pwMsg','');});
+  $('lockBtn').addEventListener('click',function(){
+    if(isMgr){logoutMgr();return;}
+    show('stepPw');setMsg('pwMsg','');
+  });
   $('wipeBtn').addEventListener('click',function(){
     if(confirm('تمسح الكود والباسورد من الموبايل؟ هتحتاج تلصق الكود تاني بعدين.'))wipe(false);
   });
@@ -825,8 +896,9 @@ details#ordSteps[open] summary::before{content:'\25B4'}
     if(!ordUrl)return Promise.resolve(false);
     if(!force&&ordRows)return Promise.resolve(true);
     setMsg('ordMsg','بيقرأ الطلبات…');
-    return ordPost({a:'list',token:token,days:90})
-      .catch(function(){return ordJsonp({a:'list',token:token,days:90});})
+    var q=isMgr?{a:'list',code:mgrCode,days:90}:{a:'list',token:token,days:90};
+    return ordPost(q)
+      .catch(function(){return ordJsonp(q);})
       .then(function(d){
         if(!d||d.ok!==true)throw new Error(d&&d.e==='auth'?'auth':'bad');
         ordRows=(d.rows||[]).filter(function(r){return r&&r.ts&&isFinite(r.t);});
@@ -876,7 +948,7 @@ details#ordSteps[open] summary::before{content:'\25B4'}
     });
     $('ordBars').innerHTML=bars;
     var byBr={};
-    BRANCHES.forEach(function(b){byBr[b]={n:0,rev:0};});
+    visibleBranches().forEach(function(b){byBr[b]={n:0,rev:0};});
     rows.forEach(function(o){
       if(!inWin[dkey(o.ts)])return;
       if(!byBr[o.b])byBr[o.b]={n:0,rev:0};
@@ -910,7 +982,7 @@ details#ordSteps[open] summary::before{content:'\25B4'}
     $('ordUpd').textContent=ordUpdated?('آخر قراءة: '+new Date(ordUpdated).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit',timeZone:ORD_TZ})):'';
   }
   function openOrders(){
-    if(!token)return;
+    if(!token&&!isMgr)return;
     if(ordUrl){ordLoad(false);return;}
     ordCfgLoad().then(function(u){
       if(u)ordLoad(false);
@@ -928,7 +1000,9 @@ details#ordSteps[open] summary::before{content:'\25B4'}
     });
     $('availView').hidden=(t!=='avail');
     $('ordersView').hidden=(t!=='orders');
+    $('adminsView').hidden=(t!=='admins');
     if(t==='orders')openOrders();
+    if(t==='admins')openAdmins();
   });
   $('ordChips').addEventListener('click',function(e){
     var b=e.target.closest?e.target.closest('.chip'):null;
@@ -974,6 +1048,234 @@ details#ordSteps[open] summary::before{content:'\25B4'}
       if(m==='auth'){wipe(true);setMsg('codeMsg','الكود مرفوض. الصق كود جديد.','bad');}
       else setMsg('ordSetupMsg','مش قادر يحفظ الرابط. جرّب تاني.','bad');
     }).then(function(){$('ordSave').disabled=false;});
+  });
+
+  /* ---------- managers ---------- */
+  var K_MGR='cb_mgr_code', K_MODE='cb_entry_mode';
+
+  function setEntryMode(mode){
+    try{localStorage.setItem(K_MODE,mode);}catch(e){}
+    [].forEach.call($('entryTabs').querySelectorAll('.tab'),function(t){
+      var on=t.getAttribute('data-mode')===mode;
+      t.classList.toggle('on',on);
+      t.setAttribute('aria-selected',on?'true':'false');
+    });
+    $('ownerBox').hidden=(mode!=='owner');
+    $('mgrBox').hidden=(mode!=='mgr');
+  }
+  function showEntry(){
+    setEntryMode(localStorage.getItem(K_MODE)||'owner');
+    show('stepCode');
+  }
+  function logoutMgr(){
+    try{localStorage.removeItem(K_MGR);}catch(e){}
+    mgrCode='';mgrBranch='';isMgr=false;
+    offSet={};branchOff={};BRANCHES.forEach(function(b){branchOff[b]={};});
+    $('list').innerHTML='';
+    $('lockBtn').textContent='قفل الشاشة';
+    $('wipeBtn').hidden=false;
+    var t=document.querySelector('#tabs .tab[data-tab="admins"]');
+    if(t)t.hidden=false;
+    if($('ordSetup'))$('ordSetup').hidden=false;
+    document.querySelector('header .sub').textContent='مخبوزات النادي — تحديد المتوفر وغير المتوفر';
+    showEntry();
+    setEntryMode('mgr');
+    setMsg('mgrMsg','');
+  }
+  function applyMgrUi(){
+    if(!isMgr)return;
+    var t=document.querySelector('#tabs .tab[data-tab="admins"]');
+    if(t){t.hidden=true;if(t.classList.contains('on'))document.querySelector('#tabs .tab[data-tab="avail"]').click();}
+    if($('ordSetup'))$('ordSetup').hidden=true;
+    $('lockBtn').textContent='خروج';
+    $('wipeBtn').hidden=true;
+    document.querySelector('header .sub').textContent='مدير فرع '+mgrBranch;
+  }
+  function mgrCall(payload){
+    return ordPost(payload).catch(function(){return ordJsonp(payload);});
+  }
+  function mgrSet(op,data){
+    var payload={a:'set',code:mgrCode,op:op};
+    if(data){for(var k in data){if(data.hasOwnProperty(k))payload[k]=data[k];}}
+    return mgrCall(payload).then(function(d){
+      if(!d||d.ok!==true){
+        var e=String((d&&d.e)||'');
+        if(e==='code')throw new Error('code');
+        if(e==='write 401'||e==='notoken')throw new Error('token');
+        throw new Error(e||'bad');
+      }
+      if(d.avail){applyState(d.avail);renderList();}
+      return true;
+    });
+  }
+  function enterMgr(){
+    isMgr=true;
+    dataLoaded=false;
+    setMsg('listMsg','');
+    return ordCfgLoad().then(function(u){
+      if(!u)throw new Error('nourl');
+      if(mgrBranch)return {ok:true,branch:mgrBranch,ready:true};
+      return mgrCall({a:'who',code:mgrCode});
+    }).then(function(d){
+      if(!d||d.ok!==true)throw new Error((d&&d.e)||'net');
+      mgrBranch=d.branch;
+      if(!d.ready)throw new Error('notready');
+      return loadMenu().then(loadStateMgr).then(function(){
+        dataLoaded=true;
+        activeBranch=mgrBranch;
+        offSet=branchOff[activeBranch]||{};
+        renderList();
+        applyMgrUi();
+        show('stepList');
+        if(!$('ordersView').hidden)ordLoad(true);
+      });
+    }).catch(function(err){
+      var m=String((err&&err.message)||'');
+      if(m==='code'||m==='notready'||m==='nourl'){
+        try{localStorage.removeItem(K_MGR);}catch(e){}
+        mgrCode='';mgrBranch='';isMgr=false;
+        showEntry();
+        setEntryMode('mgr');
+        setMsg('mgrMsg', m==='code'?'الكود مش صح أو اتغير. خد الكود الجديد من صاحب المكان.'
+          : m==='notready'?'دخول المديرين لسه مش مفعّل. كلّم صاحب المكان.'
+          : 'الخدمة لسه مش مربوطة. كلّم صاحب المكان.','bad');
+        return;
+      }
+      setMsg('listMsg','مش قادر أقرأ حالة التوفر. جرّب تحديث الصفحة.','bad');
+      show('stepList');
+    });
+  }
+  $('entryTabs').addEventListener('click',function(e){
+    var t=e.target.closest?e.target.closest('.tab'):null;
+    if(!t)return;
+    setEntryMode(t.getAttribute('data-mode'));
+    setMsg('mgrMsg','');
+    setMsg('codeMsg','');
+  });
+  $('mgrBtn').addEventListener('click',function(){
+    var v=($('mgrIn').value||'').replace(/\s/g,'').toUpperCase();
+    if(v.length<4){setMsg('mgrMsg','اكتب الكود.','bad');return;}
+    $('mgrBtn').disabled=true;
+    setMsg('mgrMsg','بنتأكد من الكود…');
+    ordCfgLoad().then(function(u){
+      if(!u)throw new Error('nourl');
+      return mgrCall({a:'who',code:v});
+    }).then(function(d){
+      if(!d||d.ok!==true)throw new Error((d&&d.e)||'net');
+      if(!d.ready)throw new Error('notready');
+      mgrCode=v;mgrBranch=d.branch;isMgr=true;
+      try{localStorage.setItem(K_MGR,v);localStorage.removeItem(K_TOKEN);localStorage.removeItem(K_PW);}catch(e){}
+      token='';pwHash='';
+      $('mgrIn').value='';
+      setMsg('mgrMsg','');
+      enterMgr();
+    }).catch(function(err){
+      var m=String((err&&err.message)||'');
+      setMsg('mgrMsg', m==='code'?'الكود مش صح. اتأكد منه وجرّب تاني.'
+        : m==='notready'?'دخول المديرين لسه مش مفعّل. كلّم صاحب المكان.'
+        : m==='nourl'?'الخدمة لسه مش مربوطة. كلّم صاحب المكان.'
+        : 'مش قادر أوصل للخدمة. جرّب تاني.','bad');
+    }).then(function(){$('mgrBtn').disabled=false;});
+  });
+
+  /* ---------- owner: manager codes ---------- */
+  function openAdmins(){
+    if(!token||isMgr)return;
+    if(ordUrl){loadCodes();return;}
+    ordCfgLoad().then(function(u){
+      if(u)loadCodes();
+      else setMsg('codesMsg','لسه مفيش رابط خدمة. ظبطه في تبويب الطلبات الأول.','bad');
+    });
+  }
+  function renderCodes(managers,ready){
+    managers=managers||[];
+    var h='';
+    BRANCHES.forEach(function(b){
+      var mine=managers.filter(function(m){return m.b===b;});
+      h+='<div class="mgrgroup"><div class="mgrtitle">فرع '+esc(b)+'</div>';
+      if(!mine.length){
+        h+='<p class="empty">مفيش مديرين لسه.</p>';
+      }else{
+        mine.forEach(function(m){
+          h+='<div class="coderow"><span class="cn">'+esc(m.l||'مدير')+'</span>'
+            +'<code class="cc" data-copy="'+esc(m.c)+'">'+esc(m.c)+'</code>'
+            +'<button type="button" class="btn ghost mini" data-revoke="'+esc(m.c)+'">مسح</button></div>';
+        });
+      }
+      h+='<div class="addrow"><input class="addin" data-branch="'+esc(b)+'" placeholder="اسم المدير" maxlength="40" autocomplete="off">'
+        +'<button type="button" class="btn ghost mini" data-add="'+esc(b)+'">إضافة كود</button></div></div>';
+    });
+    $('codesList').innerHTML=h;
+    $('codesReady').textContent=ready?'الخدمة مفعّلة ✓ المديرين يقدروا يدخلوا بأكوادهم':'الخدمة لسه محتاجة «تفعيل» تحت';
+    $('codesReady').className='msg '+(ready?'ok':'bad');
+  }
+  function loadCodes(){
+    if(!token)return;
+    setMsg('codesMsg','بيقرأ…');
+    mgrCall({a:'codes',token:token}).then(function(d){
+      if(!d||d.ok!==true)throw new Error((d&&d.e)||'bad');
+      renderCodes(d.managers||[],!!d.ready);
+      setMsg('codesMsg','');
+    }).catch(function(err){
+      setMsg('codesMsg',String((err&&err.message)||'')==='auth'
+        ? 'كود جيت هَب مش مقبول. امسحه والصقه تاني.'
+        : 'مش قادر أقرأ الأكواد. اتأكد من رابط الخدمة في تبويب الطلبات.','bad');
+    });
+  }
+  $('codesList').addEventListener('click',function(e){
+    var cp=e.target.closest?e.target.closest('.cc'):null;
+    if(cp&&cp.getAttribute('data-copy')){
+      var txt=cp.getAttribute('data-copy');
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){setMsg('codesMsg','اتنسخ ✓','ok');},function(){});
+      }
+      return;
+    }
+    var rv=e.target.closest?e.target.closest('[data-revoke]'):null;
+    if(rv){
+      var code=rv.getAttribute('data-revoke');
+      if(!confirm('تمسح كود '+code+'؟ صاحبه مش هيقدر يدخل تاني.'))return;
+      rv.disabled=true;
+      setMsg('codesMsg','بيمسح…');
+      mgrCall({a:'revoke',token:token,code:code}).then(function(d){
+        if(!d||d.ok!==true)throw new Error((d&&d.e)||'bad');
+        renderCodes(d.managers||[],!!d.ready);
+        setMsg('codesMsg','تم المسح ✓','ok');
+      }).catch(function(){
+        setMsg('codesMsg','مش قادر يمسح. جرّب تاني.','bad');
+      }).then(function(){rv.disabled=false;});
+      return;
+    }
+    var ad=e.target.closest?e.target.closest('[data-add]'):null;
+    if(!ad)return;
+    var branch=ad.getAttribute('data-add');
+    var inp=ad.parentNode.querySelector('.addin');
+    var label=((inp&&inp.value)||'').trim();
+    if(!label){setMsg('codesMsg','اكتب اسم المدير الأول.','bad');if(inp)inp.focus();return;}
+    ad.disabled=true;
+    setMsg('codesMsg','بيضيف…');
+    mgrCall({a:'addcode',token:token,branch:branch,label:label}).then(function(d){
+      if(!d||d.ok!==true)throw new Error((d&&d.e)||'bad');
+      renderCodes(d.managers||[],!!d.ready);
+      setMsg('codesMsg','تمت الإضافة ✓ ابعت الكود لـ '+label,'ok');
+    }).catch(function(){
+      setMsg('codesMsg','مش قادر يضيف. جرّب تاني.','bad');
+    }).then(function(){ad.disabled=false;});
+  });
+  $('codesEnable').addEventListener('click',function(){
+    if(!token)return;
+    $('codesEnable').disabled=true;
+    setMsg('codesMsg','بيفعّل…');
+    mgrCall({a:'settoken',token:token}).then(function(d){
+      if(!d||d.ok!==true)throw new Error((d&&d.e)||'bad');
+      return mgrCall({a:'codes',token:token});
+    }).then(function(d){
+      if(!d||d.ok!==true)throw new Error((d&&d.e)||'bad');
+      renderCodes(d.managers||[],!!d.ready);
+      setMsg('codesMsg','تم التفعيل ✓ المديرين يقدروا يدخلوا دلوقتي','ok');
+    }).catch(function(){
+      setMsg('codesMsg','مش قادر أفعّل. اتأكد إن كود جيت هَب شغال وجرّب تاني.','bad');
+    }).then(function(){$('codesEnable').disabled=false;});
   });
 
   boot();

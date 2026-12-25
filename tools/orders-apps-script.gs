@@ -1,6 +1,6 @@
 /**
- * مخبوزات النادي — استقبال طلبات المنيو
- * Club Bakery — order receiver (Google Apps Script)
+ * مخبوزات النادي — خدمة المنيو: تسجيل الطلبات + تعديل التوفر للمديرين
+ * Club Bakery — orders receiver + branch-manager write proxy (Google Apps Script)
  *
  * خطوات النشر مرة واحدة (من الموبايل):
  *  1) افتح https://script.new
@@ -10,24 +10,32 @@
  *       Who has access: Anyone
  *     ثم Deploy ▸ Authorize access ▸ اختار حسابك ▸ Advanced ▸ Go to …
  *  4) انسخ الـ Web app URL (بينتهي بـ /exec) والصقه في لوحة التحكم ▸ الطلبات ▸ رابط استقبال الطلبات
+ *  5) من لوحة التحكم بصفتك صاحب المكان: الطلبات ▸ أكواد المديرين ▸ «تفعيل دخول المديرين»
+ *     (ده اللي بيحفظ كود جيت هَب هنا في السكربت عشان يعدّل التوفر بدل المديرين)
  *
- * الشيت بيتعمل لوحده في أول طلب باسم «طلبات مخبوزات النادي» وجوه درايف،
- * ومحدش يقدر يقراه غير صاحب الحساب.
- *
- * GET  ?a=list&token=…   → يرجع الطلبات (بيتحقق من كود جيت هَب بتاع اللوحة)
- * POST {a:'add', …}      → يسجل طلب جديد
+ * GET  ?a=list&token=…        → كل الطلبات (صاحب المكان)
+ * GET  ?a=list&code=…         → طلبات فرع واحد (المدير)
+ * POST {a:'add', …}           → تسجيل طلب جديد
+ * POST {a:'who', code}        → يتأكد من كود المدير ويرجّع فرعه
+ * POST {a:'set', code, op,…}  → المدير يعدّل التوفر في فرعه بس
+ * POST {a:'codes'|'newcode'|'settoken', token} → صاحب المكان يدير أكواد المديرين
  */
 
 var BRANCHES = ['العبور', 'حلمية الزيتون'];
 var SHEET_NAME = 'طلبات مخبوزات النادي';
 var HEAD = ['الوقت', 'رقم الطلب', 'الفرع', 'الطريقة', 'عدد الأصناف', 'الإجمالي', 'الأصناف', 'معرّف'];
-var MAX_TOTAL = 100000;   // سقف منطقي لأي طلب
+var MAX_TOTAL = 100000;
 var MAX_ITEMS = 400;
+
+var REPO = 'Club-bakery/Club-bakery.github.io';
+var AVAIL_PATH = 'data/availability.json';
+var MGRS_KEY = 'MGRS';                           // أكواد المديرين: [{c:الكود, b:الفرع, l:الاسم}]
+var CODE_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';  // من غير 0 و 1 و I و O
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.a === 'list' && p.token) {
-    var out = listOrders_({ token: p.token, days: p.days });
+  if (p.a === 'list' && (p.token || p.code)) {
+    var out = listOrders_({ token: p.token, code: p.code, days: p.days });
     var body = out.getContent();
     if (p.cb && /^[A-Za-z_$][A-Za-z0-9_$.]{0,60}$/.test(p.cb)) {
       return ContentService.createTextOutput(p.cb + '(' + body + ');')
@@ -35,22 +43,32 @@ function doGet(e) {
     }
     return out;
   }
-  return ContentService.createTextOutput('OK — خدمة طلبات مخبوزات النادي شغالة')
+  return ContentService.createTextOutput('OK — خدمة مخبوزات النادي شغالة')
     .setMimeType(ContentService.MimeType.TEXT);
 }
 
 function doPost(e) {
-  var body;
+  var b;
   try {
-    body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    b = JSON.parse((e && e.postData && e.postData.contents) || '{}');
   } catch (err) {
     return json_({ ok: false, e: 'json' });
   }
-  if (body && body.a === 'list') return listOrders_(body);
-  return addOrder_(body || {});
+  b = b || {};
+  switch (b.a) {
+    case 'list': return listOrders_(b);
+    case 'who': return who_(b);
+    case 'set': return setState_(b);
+    case 'state': return stateFor_(b);
+    case 'codes': return codes_(b);
+    case 'addcode': return addCode_(b);
+    case 'revoke': return revokeCode_(b);
+    case 'settoken': return saveToken_(b);
+    default: return addOrder_(b);
+  }
 }
 
-/* ---------- الكتابة ---------- */
+/* ---------- الطلبات ---------- */
 
 function addOrder_(b) {
   var id = String(b.id || '');
@@ -100,14 +118,19 @@ function addOrder_(b) {
   return json_({ ok: true });
 }
 
-/* ---------- القراءة (للّوحة بس) ---------- */
-
 function listOrders_(b) {
-  if (!isAdmin_(String(b.token || ''))) return json_({ ok: false, e: 'auth' });
+  var branch = '';
+  if (b.code) {
+    branch = branchOfCode_(b.code);
+    if (!branch) return json_({ ok: false, e: 'auth' });
+  } else if (!isAdmin_(String(b.token || ''))) {
+    return json_({ ok: false, e: 'auth' });
+  }
+
   var days = Math.min(400, Math.max(1, Number(b.days) || 90));
   var sh = sheet_();
   var last = sh.getLastRow();
-  if (last < 2) return json_({ ok: true, rows: [], count: 0, updated: new Date().toISOString() });
+  if (last < 2) return json_({ ok: true, rows: [], count: 0, branch: branch, updated: new Date().toISOString() });
 
   var start = Math.max(2, last - 8000 + 1);
   var vals = sh.getRange(start, 1, last - start + 1, HEAD.length).getValues();
@@ -117,6 +140,7 @@ function listOrders_(b) {
     var v = vals[i];
     var ms = (v[0] instanceof Date) ? v[0].getTime() : Date.parse(v[0]);
     if (!ms || ms < cutoff) continue;
+    if (branch && String(v[2] || '') !== branch) continue;
     var it = [];
     try { it = JSON.parse(v[6] || '[]'); } catch (err) { it = []; }
     rows.push({
@@ -129,12 +153,203 @@ function listOrders_(b) {
       it: it
     });
   }
-  return json_({ ok: true, rows: rows, count: rows.length, days: days, updated: new Date().toISOString() });
+  return json_({ ok: true, rows: rows, count: rows.length, branch: branch, days: days, updated: new Date().toISOString() });
+}
+
+/* ---------- دخول المديرين ---------- */
+
+function who_(b) {
+  var branch = branchOfCode_(b.code);
+  if (!branch) return json_({ ok: false, e: 'code' });
+  var p = PropertiesService.getScriptProperties();
+  return json_({
+    ok: true,
+    branch: branch,
+    branches: BRANCHES,
+    ready: !!p.getProperty('GH_TOKEN')
+  });
+}
+
+function stateFor_(b) {
+  var branch = branchOfCode_(b.code);
+  if (!branch) return json_({ ok: false, e: 'code' });
+  var tok = PropertiesService.getScriptProperties().getProperty('GH_TOKEN');
+  if (!tok) return json_({ ok: false, e: 'notoken' });
+  var cur = ghGet_(tok);
+  if (!cur.ok) return json_({ ok: false, e: 'read ' + cur.status });
+  var data;
+  try { data = JSON.parse(cur.text); } catch (err) { return json_({ ok: false, e: 'parse' }); }
+  return json_({ ok: true, branch: branch, avail: data });
 }
 
 /**
- * اللوحة بتثبت إن اللي بيقرأ عنده صلاحية تعديل على ريبو الموقع،
- * وده نفس الكود اللي بيستخدمه في تعديل المنيو — يعني مفيش باسورد تاني.
+ * المدير بيعدّل فرعه بس. السكربت هو اللي بيمسك التوكن،
+ * وبيقرا الملف من جيت هَب ويعدّل جزء فرع المدير وبس ويرجّعه.
+ */
+function setState_(b) {
+  var branch = branchOfCode_(b.code);
+  if (!branch) return json_({ ok: false, e: 'code' });
+  var tok = PropertiesService.getScriptProperties().getProperty('GH_TOKEN');
+  if (!tok) return json_({ ok: false, e: 'notoken' });
+
+  var op = String(b.op || '');
+  if (['item', 'delivery', 'pickup', 'hours'].indexOf(op) < 0) return json_({ ok: false, e: 'op' });
+
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(12000)) return json_({ ok: false, e: 'busy' });
+  try {
+    for (var attempt = 0; attempt < 3; attempt++) {
+      var cur = ghGet_(tok);
+      if (!cur.ok) return json_({ ok: false, e: 'read ' + cur.status });
+      var data;
+      try { data = JSON.parse(cur.text); } catch (err) { return json_({ ok: false, e: 'parse' }); }
+      if (!data || typeof data !== 'object') return json_({ ok: false, e: 'shape' });
+
+      var err = applyOp_(data, branch, op, b);
+      if (err) return json_({ ok: false, e: err });
+
+      data.v = Math.max(Number(data.v) || 3, 4);
+      data.updated = new Date().toISOString();
+
+      var put = ghPut_(tok, JSON.stringify(data), cur.sha, 'Availability (' + branch + '): ' + op);
+      if (put.ok) return json_({ ok: true, branch: branch, avail: data });
+      if (put.status !== 409) return json_({ ok: false, e: 'write ' + put.status });
+      Utilities.sleep(200 + attempt * 300);
+    }
+  } finally {
+    lock.releaseLock();
+  }
+  return json_({ ok: false, e: 'conflict' });
+}
+
+function onOf_(v) {
+  return !(v === false || v === 'false' || v === 0 || v === '0');
+}
+
+function applyOp_(data, branch, op, b) {
+  data.offByBranch = data.offByBranch || {};
+  BRANCHES.forEach(function (x) {
+    if (!Array.isArray(data.offByBranch[x])) data.offByBranch[x] = [];
+  });
+
+  if (op === 'item') {
+    var key = String(b.key || '');
+    if (!key) return 'key';
+    var list = data.offByBranch[branch].filter(function (k) { return k !== key; });
+    if (!onOf_(b.on)) list.push(key);
+    data.offByBranch[branch] = list.sort();
+    var union = {};
+    BRANCHES.forEach(function (x) {
+      data.offByBranch[x].forEach(function (k) { union[k] = true; });
+    });
+    data.off = Object.keys(union).sort();
+    return '';
+  }
+
+  if (op === 'delivery') {
+    data.delivery = data.delivery || {};
+    data.delivery.branches = data.delivery.branches || {};
+    data.delivery.branches[branch] = onOf_(b.on);
+    return '';
+  }
+
+  if (op === 'pickup') {
+    data.pickup = data.pickup || {};
+    data.pickup.branches = data.pickup.branches || {};
+    data.pickup.branches[branch] = onOf_(b.on);
+    return '';
+  }
+
+  var from = String(b.from || ''), to = String(b.to || '');
+  if (!/^\d{1,2}:\d{2}$/.test(from) || !/^\d{1,2}:\d{2}$/.test(to)) return 'hours';
+  data.delivery = data.delivery || {};
+  data.delivery.hoursByBranch = data.delivery.hoursByBranch || {};
+  data.delivery.hoursByBranch[branch] = { from: from, to: to };
+  return '';
+}
+
+/* ---------- صاحب المكان: التوكن وأكواد المديرين ---------- */
+
+function saveToken_(b) {
+  var tok = String(b.token || '');
+  if (!isAdmin_(tok)) return json_({ ok: false, e: 'auth' });
+  PropertiesService.getScriptProperties().setProperty('GH_TOKEN', tok);
+  return json_({ ok: true });
+}
+
+function mgrList_() {
+  var raw = PropertiesService.getScriptProperties().getProperty(MGRS_KEY);
+  if (!raw) return [];
+  try {
+    var a = JSON.parse(raw);
+    if (Object.prototype.toString.call(a) !== '[object Array]') return [];
+    return a.filter(function (m) { return m && m.c && m.b; }).map(function (m) {
+      return { c: String(m.c), b: String(m.b), l: String(m.l || '').slice(0, 40) };
+    });
+  } catch (err) { return []; }
+}
+
+function mgrSave_(list) {
+  PropertiesService.getScriptProperties().setProperty(MGRS_KEY, JSON.stringify(list));
+}
+
+function ready_() {
+  return !!PropertiesService.getScriptProperties().getProperty('GH_TOKEN');
+}
+
+function newCode_(list) {
+  for (var k = 0; k < 20; k++) {
+    var s = '';
+    for (var i = 0; i < 6; i++) s += CODE_ALPHABET.charAt(Math.floor(Math.random() * CODE_ALPHABET.length));
+    var clash = false;
+    for (var j = 0; j < list.length; j++) if (list[j].c === s) { clash = true; break; }
+    if (!clash) return s;
+  }
+  return '';
+}
+
+function branchOfCode_(code) {
+  var c = String(code || '').trim().toUpperCase();
+  if (!c) return '';
+  var list = mgrList_();
+  for (var i = 0; i < list.length; i++) {
+    if (String(list[i].c).toUpperCase() === c) return list[i].b;
+  }
+  return '';
+}
+
+function codes_(b) {
+  if (!isAdmin_(String(b.token || ''))) return json_({ ok: false, e: 'auth' });
+  return json_({ ok: true, managers: mgrList_(), ready: ready_() });
+}
+
+function addCode_(b) {
+  if (!isAdmin_(String(b.token || ''))) return json_({ ok: false, e: 'auth' });
+  var branch = String(b.branch || '');
+  if (BRANCHES.indexOf(branch) < 0) return json_({ ok: false, e: 'branch' });
+  var label = String(b.label || '').trim().slice(0, 40);
+  if (!label) return json_({ ok: false, e: 'label' });
+  var list = mgrList_();
+  if (list.length >= 12) return json_({ ok: false, e: 'full' });
+  var code = newCode_(list);
+  if (!code) return json_({ ok: false, e: 'code' });
+  list.push({ c: code, b: branch, l: label });
+  mgrSave_(list);
+  return json_({ ok: true, managers: mgrList_(), ready: ready_() });
+}
+
+function revokeCode_(b) {
+  if (!isAdmin_(String(b.token || ''))) return json_({ ok: false, e: 'auth' });
+  var code = String(b.code || '').trim().toUpperCase();
+  if (!code) return json_({ ok: false, e: 'code' });
+  var list = mgrList_().filter(function (m) { return String(m.c).toUpperCase() !== code; });
+  mgrSave_(list);
+  return json_({ ok: true, managers: mgrList_(), ready: ready_() });
+}
+
+/**
+ * صاحب المكان: بنتأكد إن اللي بيقرا أو بيكتب عنده صلاحية تعديل على ريبو الموقع.
+ * المديرين مالهمش علاقة بالدالة دي — كل شغلهم بيمر من setState_.
  */
 function isAdmin_(token) {
   if (!token || token.length < 20) return false;
@@ -142,7 +357,7 @@ function isAdmin_(token) {
   var ck = 'adm_' + token.slice(-16);
   if (cache.get(ck) === '1') return true;
   try {
-    var r = UrlFetchApp.fetch('https://api.github.com/repos/Club-bakery/Club-bakery.github.io', {
+    var r = UrlFetchApp.fetch('https://api.github.com/repos/' + REPO, {
       headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' },
       muteHttpExceptions: true
     });
@@ -154,6 +369,43 @@ function isAdmin_(token) {
     }
   } catch (err) { return false; }
   return false;
+}
+
+/* ---------- جيت هَب ---------- */
+
+function ghGet_(token) {
+  try {
+    var r = UrlFetchApp.fetch('https://api.github.com/repos/' + REPO + '/contents/' + AVAIL_PATH + '?ref=main&t=' + Date.now(), {
+      headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' },
+      muteHttpExceptions: true
+    });
+    var code = r.getResponseCode();
+    if (code !== 200) return { ok: false, status: code };
+    var d = JSON.parse(r.getContentText());
+    var text = Utilities.newBlob(Utilities.base64Decode(String(d.content).replace(/\s/g, ''))).getDataAsString('UTF-8');
+    return { ok: true, status: 200, text: text, sha: d.sha };
+  } catch (err) {
+    return { ok: false, status: 'net' };
+  }
+}
+
+function ghPut_(token, text, sha, message) {
+  try {
+    var body = { message: message, content: Utilities.base64Encode(text, Utilities.Charset.UTF_8), branch: 'main' };
+    if (sha) body.sha = sha;
+    var r = UrlFetchApp.fetch('https://api.github.com/repos/' + REPO + '/contents/' + AVAIL_PATH, {
+      method: 'put',
+      contentType: 'application/json',
+      headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' },
+      payload: JSON.stringify(body),
+      muteHttpExceptions: true
+    });
+    var code = r.getResponseCode();
+    if (code !== 200 && code !== 201) return { ok: false, status: code };
+    return { ok: true, status: code };
+  } catch (err) {
+    return { ok: false, status: 'net' };
+  }
 }
 
 /* ---------- helpers ---------- */
