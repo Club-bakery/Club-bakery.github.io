@@ -409,14 +409,14 @@ h1{
 /* menu:start */
 .menu{margin:0}
 .tiles{
-  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;
 }
 .tile{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
-  min-height:132px;padding:14px 12px;
+  display:flex;align-items:center;justify-content:flex-start;gap:9px;
+  min-height:132px;padding:12px 10px;
   border:1px solid var(--line-2);border-radius:var(--r);
   background:var(--paper);
-  font:inherit;color:var(--brown);text-align:center;cursor:pointer;
+  font:inherit;color:var(--brown);text-align:start;cursor:pointer;
   -webkit-tap-highlight-color:transparent;
   box-shadow:var(--sh-1);
   transition:background .15s ease,border-color .15s ease,box-shadow .18s ease,transform .12s ease;
@@ -424,14 +424,26 @@ h1{
 .tile:hover{border-color:rgba(150,112,42,.44);box-shadow:var(--sh-2)}
 .tile:active{background:#fbf4e6;border-color:rgba(150,112,42,.5);transform:scale(.994);box-shadow:var(--sh-1)}
 .tile:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tile-th{
+  flex:0 0 auto;display:block;width:54px;height:54px;border-radius:12px;overflow:hidden;
+  background:#efe6d6;box-shadow:inset 0 0 0 1px rgba(150,112,42,.16);
+}
+.tile-th img{width:100%;height:100%;object-fit:cover;display:block}
+.tile-tx{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 auto}
 .tile-nm{
-  font-size:16px;font-weight:700;line-height:1.4;
-  overflow-wrap:break-word;
+  font-size:15px;font-weight:700;line-height:1.35;
+  overflow-wrap:break-word;text-wrap:balance;
 }
 .tile-ct{
   font-size:11.5px;font-weight:600;color:var(--gold-dk);opacity:.8;
 }
-.tile-wide{grid-column:1 / -1;min-height:112px}
+.tile-bare{justify-content:center;text-align:center}
+.tile-wide{grid-column:1 / -1;min-height:112px;justify-content:center}
+/* very narrow phones: the thumbnail sits above the name so long words keep their line */
+@media (max-width:374px){
+  .tile{flex-direction:column;justify-content:center;text-align:center;gap:7px;min-height:144px}
+  .tile-nm{font-size:14.5px}
+}
 .items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
 .it{
   display:flex;align-items:stretch;gap:10px;
@@ -1077,44 +1089,72 @@ body.tab-hidden .offers-track{animation-play-state:paused}
     <p class="menu-hint">اضغط على قسم، ثم على + لإضافة ما تريد إلى السلة</p>
     <div class="tiles">
       <button type="button" class="tile" data-target="p-featured" aria-haspopup="dialog">
-        <span class="tile-nm">الأكثر مبيعاً<svg class="flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
-        <span class="tile-ct">7 أصناف</span>
+        <span class="tile-th"><img src="img/items/fatera-3.jpg" alt="" loading="lazy" decoding="async" width="54" height="54"></span>
+        <span class="tile-tx">
+          <span class="tile-nm">الأكثر مبيعاً<svg class="flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+          <span class="tile-ct">7 أصناف</span>
+        </span>
       </button>
       <button type="button" class="tile" data-target="p-pate-fater" aria-haspopup="dialog">
-        <span class="tile-nm">الباتيه - الفطير</span>
-        <span class="tile-ct">10 أصناف</span>
+        <span class="tile-th"><img src="img/items/patie.jpg" alt="" loading="lazy" decoding="async" width="54" height="54"></span>
+        <span class="tile-tx">
+          <span class="tile-nm">الباتيه - الفطير</span>
+          <span class="tile-ct">10 أصناف</span>
+        </span>
       </button>
-      <button type="button" class="tile" data-target="p-qors" aria-haspopup="dialog">
-        <span class="tile-nm">القرص</span>
-        <span class="tile-ct">3 أصناف</span>
+      <button type="button" class="tile tile-bare" data-target="p-qors" aria-haspopup="dialog">
+        <span class="tile-tx">
+          <span class="tile-nm">القرص</span>
+          <span class="tile-ct">3 أصناف</span>
+        </span>
       </button>
       <button type="button" class="tile" data-target="p-dessert" aria-haspopup="dialog">
-        <span class="tile-nm">الديزرت</span>
-        <span class="tile-ct">11 صنفاً</span>
+        <span class="tile-th"><img src="img/items/cinnamon-iced.jpg" alt="" loading="lazy" decoding="async" width="54" height="54"></span>
+        <span class="tile-tx">
+          <span class="tile-nm">الديزرت</span>
+          <span class="tile-ct">11 صنفاً</span>
+        </span>
       </button>
       <button type="button" class="tile" data-target="p-whole-grains" aria-haspopup="dialog">
-        <span class="tile-nm">قسم الحبوب الكاملة</span>
-        <span class="tile-ct">21 صنفاً</span>
+        <span class="tile-th"><img src="img/items/sliced-loaf.jpg" alt="" loading="lazy" decoding="async" width="54" height="54"></span>
+        <span class="tile-tx">
+          <span class="tile-nm">قسم الحبوب الكاملة</span>
+          <span class="tile-ct">21 صنفاً</span>
+        </span>
       </button>
-      <button type="button" class="tile" data-target="p-boxes" aria-haspopup="dialog">
-        <span class="tile-nm">بوكسات مخبوزات النادي</span>
-        <span class="tile-ct">3 أصناف</span>
+      <button type="button" class="tile tile-bare" data-target="p-boxes" aria-haspopup="dialog">
+        <span class="tile-tx">
+          <span class="tile-nm">بوكسات مخبوزات النادي</span>
+          <span class="tile-ct">3 أصناف</span>
+        </span>
       </button>
       <button type="button" class="tile" data-target="p-pastries" aria-haspopup="dialog">
-        <span class="tile-nm">المعجنات</span>
-        <span class="tile-ct">21 صنفاً</span>
+        <span class="tile-th"><img src="img/items/salizon-cheese-mix.jpg" alt="" loading="lazy" decoding="async" width="54" height="54"></span>
+        <span class="tile-tx">
+          <span class="tile-nm">المعجنات</span>
+          <span class="tile-ct">21 صنفاً</span>
+        </span>
       </button>
       <button type="button" class="tile" data-target="p-baqsmat" aria-haspopup="dialog">
-        <span class="tile-nm">البقسماط</span>
-        <span class="tile-ct">13 صنفاً</span>
+        <span class="tile-th"><img src="img/items/wg-baton-oat.jpg" alt="" loading="lazy" decoding="async" width="54" height="54"></span>
+        <span class="tile-tx">
+          <span class="tile-nm">البقسماط</span>
+          <span class="tile-ct">13 صنفاً</span>
+        </span>
       </button>
       <button type="button" class="tile" data-target="p-biscuits" aria-haspopup="dialog">
-        <span class="tile-nm">البسكويت</span>
-        <span class="tile-ct">19 صنفاً</span>
+        <span class="tile-th"><img src="img/items/cookie-mixedbox-clean.jpg" alt="" loading="lazy" decoding="async" width="54" height="54"></span>
+        <span class="tile-tx">
+          <span class="tile-nm">البسكويت</span>
+          <span class="tile-ct">19 صنفاً</span>
+        </span>
       </button>
       <button type="button" class="tile" data-target="p-cake" aria-haspopup="dialog">
-        <span class="tile-nm">الكيك</span>
-        <span class="tile-ct">5 أصناف</span>
+        <span class="tile-th"><img src="img/items/cupcake.jpg" alt="" loading="lazy" decoding="async" width="54" height="54"></span>
+        <span class="tile-tx">
+          <span class="tile-nm">الكيك</span>
+          <span class="tile-ct">5 أصناف</span>
+        </span>
       </button>
     </div>
     <p class="printed"><a href="img/menu-1-full.jpg?v=2" id="printedLink">المنيو المطبوع (صور الصفحتين)</a></p>

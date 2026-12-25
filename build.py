@@ -60,12 +60,22 @@ def count_label(n):
 
 
 def tile_html(sec, wide):
-    cls = "tile tile-wide" if wide else "tile"
+    thumb = tile_thumb(sec.get("tile_photo"))
+    cls = "tile"
+    if wide:
+        cls += " tile-wide"
+    if not thumb:
+        # a section with no real photo keeps the plain, centred tile it had before
+        cls += " tile-bare"
     return (
         '      <button type="button" class="%s" data-target="p-%s" aria-haspopup="dialog">\n'
-        '        <span class="tile-nm">%s</span>\n'
-        '        <span class="tile-ct">%s</span>\n'
-        '      </button>' % (cls, sec["id"], esc(sec["name"]), count_label(len(sec["items"])))
+        '%s'
+        '        <span class="tile-tx">\n'
+        '          <span class="tile-nm">%s</span>\n'
+        '          <span class="tile-ct">%s</span>\n'
+        '        </span>\n'
+        '      </button>'
+        % (cls, sec["id"], thumb, esc(sec["name"]), count_label(len(sec["items"])))
     )
 
 
@@ -90,6 +100,23 @@ def photo_path(sec_id, idx, item=None):
             if os.path.exists(rel):
                 return rel
     return None
+
+
+def tile_thumb(stem):
+    """Section tile thumbnail.
+
+    A section names one photo in menu.json with "tile_photo": "<name>", and that name
+    must be a photo already used by one of its own items. A section without it renders
+    as a plain text tile, which is what we want when it has no real photo yet.
+    """
+    if not (stem or "").strip():
+        return ""
+    for ext in PHOTO_EXTS:
+        rel = "%s/%s%s" % (PHOTO_DIR, stem.strip(), ext)
+        if os.path.exists(rel):
+            return ('        <span class="tile-th"><img src="%s" alt="" loading="lazy"'
+                    ' decoding="async" width="54" height="54"></span>\n' % rel)
+    return ""
 
 
 def photo_html(sec_id, idx, item):
@@ -177,7 +204,8 @@ def featured_of(data):
         if key not in index:
             raise SystemExit("featured key not found in menu.json: %s" % key)
         rows.append(index[key])
-    return {"id": f.get("id", "featured"), "name": f["name"], "rows": rows}
+    return {"id": f.get("id", "featured"), "name": f["name"], "rows": rows,
+            "tile_photo": f.get("tile_photo")}
 
 
 def featured_panel_html(f):
@@ -200,9 +228,14 @@ FLAME = (
 def featured_tile_html(f):
     return (
         '      <button type="button" class="tile" data-target="p-%s" aria-haspopup="dialog">\n'
-        '        <span class="tile-nm">%s%s</span>\n'
-        '        <span class="tile-ct">%s</span>\n'
-        '      </button>' % (f["id"], esc(f["name"]), FLAME, count_label(len(f["rows"])))
+        '%s'
+        '        <span class="tile-tx">\n'
+        '          <span class="tile-nm">%s%s</span>\n'
+        '          <span class="tile-ct">%s</span>\n'
+        '        </span>\n'
+        '      </button>'
+        % (f["id"], tile_thumb(f.get("tile_photo")), esc(f["name"]), FLAME,
+           count_label(len(f["rows"])))
     )
 
 def data_json(sections):
