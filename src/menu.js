@@ -21,11 +21,36 @@
     });
   });
   var cart=[];
+  var offersBand=document.querySelector('.offers-band'),
+      offersViewport=offersBand&&offersBand.querySelector('.offers-viewport'),
+      offersTrack=offersBand&&offersBand.querySelector('.offers-track'),
+      offersSegment=offersTrack&&offersTrack.querySelector('.offers-segment');
+
+  function configureOffers(){
+    if(!offersBand||!offersViewport||!offersTrack||!offersSegment)return;
+    var segmentWidth=offersSegment.getBoundingClientRect().width,
+        viewportWidth=offersViewport.clientWidth;
+    if(!segmentWidth||!viewportWidth)return;
+    var start=viewportWidth-(2*segmentWidth);
+    offersTrack.style.setProperty('--offers-start-x',start+'px');
+    offersTrack.style.setProperty('--offers-end-x',(start-segmentWidth)+'px');
+    offersTrack.style.setProperty('--offers-duration',(segmentWidth/34)+'s');
+  }
+  function syncOffers(){
+    if(!offersBand)return;
+    var sentBar=document.getElementById('sentBar');
+    var hidden=!!document.querySelector('.panel.on, .opts.on, .drawer.on, .search.on')
+      ||lb.classList.contains('on')
+      ||!!(sentBar&&!sentBar.hidden);
+    offersBand.classList.toggle('is-hidden',hidden);
+    offersBand.setAttribute('aria-hidden',hidden?'true':'false');
+  }
 
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function syncLock(){
     var any=document.querySelector('.panel.on, .opts.on, .drawer.on, .search.on')||lb.classList.contains('on');
     document.body.style.overflow=any?'hidden':'';
+    syncOffers();
   }
   function qtyOf(k){for(var i=0;i<cart.length;i++){if(cart[i].k===k)return cart[i].qty;}return 0;}
   function total(){var t=0;cart.forEach(function(l){t+=ITEMS[l.k].price*l.qty;});return t;}
@@ -541,14 +566,18 @@
     if(byUser)sentDismissed=true;
     clearTimeout(sentTimer);
     sentBar.classList.remove('on');
-    setTimeout(function(){if(!sentBar.classList.contains('on'))sentBar.hidden=true;},260);
+    syncOffers();
+    setTimeout(function(){
+      if(!sentBar.classList.contains('on')){sentBar.hidden=true;syncOffers();}
+    },260);
   }
   function notifySent(blocked){
     if(!sentBar)return;
     sentAt=Date.now();sentBlocked=!!blocked;sentDismissed=false;
     paintSent();
     sentBar.hidden=false;
-    requestAnimationFrame(function(){sentBar.classList.add('on');});
+    syncOffers();
+    requestAnimationFrame(function(){sentBar.classList.add('on');syncOffers();});
     clearTimeout(sentTimer);
     sentTimer=setTimeout(function(){hideSent(false);},15000);
   }
@@ -819,8 +848,16 @@
       })
       .catch(function(){apiRefresh();});
   }
+  configureOffers();
+  syncOffers();
+  document.body.classList.toggle('tab-hidden',document.hidden);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(configureOffers);
+  window.addEventListener('resize',configureOffers,{passive:true});
   loadAvail(true);
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)loadAvail(true);});
+  document.addEventListener('visibilitychange',function(){
+    document.body.classList.toggle('tab-hidden',document.hidden);
+    if(!document.hidden)loadAvail(true);
+  });
 
   document.addEventListener('keydown',function(e){
     if(e.key!=='Escape')return;
