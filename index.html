@@ -504,7 +504,7 @@ h1{
 .offers-band.is-hidden{visibility:hidden}
 .offers-viewport{flex:1 1 auto;min-width:0;overflow:hidden;direction:ltr}
 .offers-track{
-  display:flex;width:max-content;align-items:center;direction:ltr;
+  display:flex;width:max-content;align-items:center;direction:ltr;column-gap:64px;
   animation:offers-marquee var(--offers-duration,24s) linear infinite;
   will-change:transform;
 }
@@ -999,13 +999,13 @@ body.tab-hidden .offers-track{animation-play-state:paused}
 </div>
 
 <div class="offers-band" role="note" aria-hidden="false">
-  <span class="offers-sr">متنساش تسألنا عن العروض ، ادخل لأقرب فرع لحضرتك واسأل عن العروض 😉🔥</span>
+  <span class="offers-sr">متنساش تسألنا عن العروض ، ادخل لأقرب فرع لحضرتك واسأل عن العروض</span>
   <span class="offers-viewport" aria-hidden="true">
     <span class="offers-track">
-      <span class="offers-segment">متنساش تسألنا عن العروض ، ادخل لأقرب فرع لحضرتك واسأل عن العروض 😉🔥</span>
-      <span class="offers-segment">متنساش تسألنا عن العروض ، ادخل لأقرب فرع لحضرتك واسأل عن العروض 😉🔥</span>
-      <span class="offers-segment">متنساش تسألنا عن العروض ، ادخل لأقرب فرع لحضرتك واسأل عن العروض 😉🔥</span>
-      <span class="offers-segment">متنساش تسألنا عن العروض ، ادخل لأقرب فرع لحضرتك واسأل عن العروض 😉🔥</span>
+      <span class="offers-segment">متنساش تسألنا عن العروض ، ادخل لأقرب فرع لحضرتك واسأل عن العروض</span>
+      <span class="offers-segment">متنساش تسألنا عن العروض ، ادخل لأقرب فرع لحضرتك واسأل عن العروض</span>
+      <span class="offers-segment">متنساش تسألنا عن العروض ، ادخل لأقرب فرع لحضرتك واسأل عن العروض</span>
+      <span class="offers-segment">متنساش تسألنا عن العروض ، ادخل لأقرب فرع لحضرتك واسأل عن العروض</span>
     </span>
   </span>
 </div>
@@ -1932,12 +1932,14 @@ body.tab-hidden .offers-track{animation-play-state:paused}
   function configureOffers(){
     if(!offersBand||!offersViewport||!offersTrack||!offersSegment)return;
     var segmentWidth=offersSegment.getBoundingClientRect().width,
-        viewportWidth=offersViewport.clientWidth;
+        viewportWidth=offersViewport.clientWidth,
+        gap=parseFloat(getComputedStyle(offersTrack).columnGap)||0,
+        cycleWidth=segmentWidth+gap;
     if(!segmentWidth||!viewportWidth)return;
-    var start=-segmentWidth;
+    var start=-cycleWidth;
     offersTrack.style.setProperty('--offers-start-x',start+'px');
     offersTrack.style.setProperty('--offers-end-x','0px');
-    offersTrack.style.setProperty('--offers-duration',(segmentWidth/34)+'s');
+    offersTrack.style.setProperty('--offers-duration',(cycleWidth/34)+'s');
   }
   function syncOffers(){
     if(!offersBand)return;

@@ -29,12 +29,14 @@
   function configureOffers(){
     if(!offersBand||!offersViewport||!offersTrack||!offersSegment)return;
     var segmentWidth=offersSegment.getBoundingClientRect().width,
-        viewportWidth=offersViewport.clientWidth;
+        viewportWidth=offersViewport.clientWidth,
+        gap=parseFloat(getComputedStyle(offersTrack).columnGap)||0,
+        cycleWidth=segmentWidth+gap;
     if(!segmentWidth||!viewportWidth)return;
-    var start=-segmentWidth;
+    var start=-cycleWidth;
     offersTrack.style.setProperty('--offers-start-x',start+'px');
     offersTrack.style.setProperty('--offers-end-x','0px');
-    offersTrack.style.setProperty('--offers-duration',(segmentWidth/34)+'s');
+    offersTrack.style.setProperty('--offers-duration',(cycleWidth/34)+'s');
   }
   function syncOffers(){
     if(!offersBand)return;

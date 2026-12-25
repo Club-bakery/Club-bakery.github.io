@@ -95,7 +95,7 @@
 .offers-band.is-hidden{visibility:hidden}
 .offers-viewport{flex:1 1 auto;min-width:0;overflow:hidden;direction:ltr}
 .offers-track{
-  display:flex;width:max-content;align-items:center;direction:ltr;
+  display:flex;width:max-content;align-items:center;direction:ltr;column-gap:64px;
   animation:offers-marquee var(--offers-duration,24s) linear infinite;
   will-change:transform;
 }
