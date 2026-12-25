@@ -92,15 +92,25 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 }
 .item .n{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:600;line-height:1.4}
 .item .p{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--gold-dk);direction:ltr;white-space:nowrap}
-.item .st{
-  flex:0 0 auto;min-width:86px;text-align:center;
-  padding:7px 9px;border-radius:9px;font-size:12px;font-weight:700;
-  background:rgba(63,122,68,.12);color:#3f7a44;
+.item .item-switch{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-height:44px;
 }
+.item .item-state{font-size:12px;font-weight:700;color:#3f7a44;white-space:nowrap}
+.item.is-off .item-state{color:#777}
+.switch-track{
+  position:relative;display:inline-block;flex:0 0 50px;inline-size:50px;block-size:30px;
+  border-radius:999px;background:#a4a4a4;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
+}
+.switch-track::before{
+  content:'';position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.24);transition:transform .16s ease;
+}
+.item:not(.is-off) .switch-track,.sw:not(.off) .switch-track{background:#3f7a44}
+.item.is-off .switch-track::before,.sw.off .switch-track::before{transform:translateX(-20px)}
+.item:focus-visible,.sw:focus-visible{outline:3px solid rgba(194,150,60,.55);outline-offset:2px}
 .item.is-off{background:#f4ece0;border-color:rgba(168,50,42,.35)}
 .item.is-off .n{color:#9c8b76}
 .item.is-off .p{color:#bcae99}
-.item.is-off .st{background:rgba(168,50,42,.1);color:#a8322a}
 .item[disabled]{opacity:.7}
 .bar{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -110,12 +120,12 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 /* delivery hours */
 .dlvm{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}
 .dlvm .lbl{font-size:13px;font-weight:700}
+/* delivery switches */
 .sw{
-  min-width:78px;min-height:38px;padding:0 10px;border-radius:10px;
-  border:1px solid rgba(63,122,68,.45);background:rgba(63,122,68,.12);
-  color:#3f7a44;font:inherit;font-size:12.5px;font-weight:700;
+  min-width:96px;min-height:44px;padding:0 2px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:0;border-radius:999px;background:transparent;color:#3f7a44;font:inherit;font-size:12.5px;font-weight:700;
 }
-.sw.off{border-color:rgba(168,50,42,.4);background:rgba(168,50,42,.1);color:#a8322a}
+.sw.off{color:#777}
 .fixedh{
   font-size:12px;font-weight:700;color:var(--gold-dk);
   background:rgba(194,150,60,.1);border-radius:9px;padding:8px 10px;margin:0 0 8px;text-align:center;
@@ -320,12 +330,12 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
     if(!el)return;
     var off=!!offSet[key];
     el.classList.toggle('is-off',off);
-    el.querySelector('.st').textContent=off?'غير متوفر':'متوفر';
+    el.querySelector('.item-state').textContent=off?'غير متوفر':'متوفر';
     el.setAttribute('aria-pressed',off?'true':'false');
   }
   function renderDelivery(){
     var m=$('masterSw');
-    m.textContent=delivery.on?'شغال':'مقفول';
+    m.innerHTML='<span class="sw-label">'+(delivery.on?'شغال':'مقفول')+'</span><span class="switch-track" aria-hidden="true"></span>';
     m.classList.toggle('off',!delivery.on);
     m.setAttribute('aria-pressed',delivery.on?'true':'false');
     var h='';
@@ -333,7 +343,7 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
       var open=delivery.branches[b]!==false;
       h+='<div class="brow" data-b="'+esc(b)+'">'
         +'<span class="bn">فرع '+esc(b)+'</span>'
-        +'<button type="button" class="sw brSw'+(open?'':' off')+'" aria-pressed="'+(open?'true':'false')+'">'+(open?'متاح':'مقفول')+'</button>'
+        +'<button type="button" class="sw brSw'+(open?'':' off')+'" aria-pressed="'+(open?'true':'false')+'"><span class="sw-label">'+(open?'متاح':'مقفول')+'</span><span class="switch-track" aria-hidden="true"></span></button>'
         +'</div>';
     });
     $('branches').innerHTML=h;
@@ -348,7 +358,7 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
         h+='<button type="button" class="item'+(isOff?' is-off':'')+'" data-key="'+esc(k)+'" aria-pressed="'+(isOff?'true':'false')+'">'
           +'<span class="n">'+esc(it.name)+'</span>'
           +'<span class="p">'+esc(String(it.price))+' '+esc(MARKS[it.unit]||'')+'</span>'
-          +'<span class="st">'+(isOff?'غير متوفر':'متوفر')+'</span>'
+          +'<span class="item-switch"><span class="item-state">'+(isOff?'غير متوفر':'متوفر')+'</span><span class="switch-track" aria-hidden="true"></span></span>'
           +'</button>';
       });
     });
