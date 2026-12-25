@@ -31,9 +31,9 @@
     var segmentWidth=offersSegment.getBoundingClientRect().width,
         viewportWidth=offersViewport.clientWidth;
     if(!segmentWidth||!viewportWidth)return;
-    var start=viewportWidth-(2*segmentWidth);
+    var start=-segmentWidth;
     offersTrack.style.setProperty('--offers-start-x',start+'px');
-    offersTrack.style.setProperty('--offers-end-x',(start-segmentWidth)+'px');
+    offersTrack.style.setProperty('--offers-end-x','0px');
     offersTrack.style.setProperty('--offers-duration',(segmentWidth/34)+'s');
   }
   function syncOffers(){
