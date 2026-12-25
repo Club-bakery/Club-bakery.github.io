@@ -210,7 +210,7 @@
     sBody.scrollTop=0;
   }
   function openSearch(){
-    if(!searchEl)return;
+    if(!searchEl||!availabilityReady||!browsingBranch)return;
     searchEl.classList.add('on');
     searchEl.setAttribute('aria-hidden','false');
     sInput.value='';
@@ -628,7 +628,12 @@
           setErr('fMode','');
           if(!delivery)clearAddrErr();
           deliveryNote();
-        }else{setErr('fBranch','');deliveryNote();}
+        }else{
+          setErr('fBranch','');
+          var picked=val('branch');
+          if(picked)setBrowsingBranch(picked,false);
+          else{browsingBranch='';renderMenuBranchUI();applyAvail();}
+        }
       });
     });
   }
@@ -744,11 +749,18 @@
   segInit('segBranch');segInit('segMode');
 
   /* availability */
-  var AVAIL={};
+  var AVAIL={},AVAIL_DATA=null,availabilityReady=false,browsingBranch='';
+  var MENU_BRANCHES=['العبور','حلمية الزيتون'];
   function avKey(k){var it=ITEMS[k];return it?it.secId+'|'+it.name:'';}
   function isOff(k){return AVAIL[avKey(k)]===true;}
   function applyAvail(){
-    var dropped=false,i;
+    var branch=selectedBranch()||browsingBranch,offList=[],dropped=false,i;
+    if(availabilityReady&&AVAIL_DATA&&branch){
+      var perBranch=AVAIL_DATA.offByBranch;
+      offList=(perBranch&&Array.isArray(perBranch[branch]))?perBranch[branch]:(AVAIL_DATA.off||[]);
+    }
+    AVAIL={};
+    offList.forEach(function(k){AVAIL[k]=true;});
     for(i=cart.length-1;i>=0;i--){if(isOff(cart[i].k)){cart.splice(i,1);dropped=true;}}
     [].forEach.call(document.querySelectorAll('.it[data-k]'),function(li){
       var k=li.getAttribute('data-k'),off=isOff(k);
@@ -758,6 +770,7 @@
       if(btn)btn.disabled=off;
     });
     if(dropped)renderAll();
+    renderMenuBranchUI();
     deliveryNote();
   }
   /* delivery: fixed hours, per branch */
@@ -768,8 +781,8 @@
     var x=hm(t),h=x.h%12;if(h===0)h=12;
     return (x.m?(h+':'+('0'+x.m).slice(-2)):String(h))+(x.h<12?'ص':'م');
   }
-  function dlvCfg(){
-    var d=DELIVERY||{},h=d.hours||{};
+  function dlvCfg(branch){
+    var d=DELIVERY||{},h=(d.hoursByBranch&&d.hoursByBranch[branch])||d.hours||{};
     return {master:d.on!==false,from:h.from||DLV_HOURS.from,to:h.to||DLV_HOURS.to,branches:d.branches||{}};
   }
   function nowMins(){var n=new Date();return n.getHours()*60+n.getMinutes();}
@@ -779,7 +792,7 @@
     return x>=a&&x<b;
   }
   function branchOpen(branch){
-    var c=dlvCfg();
+    var c=dlvCfg(branch);
     if(!c.master||!branch)return false;
     if(c.branches[branch]===false)return false;
     return inHours(c);
@@ -788,10 +801,42 @@
     var el=document.querySelector('input[name="branch"]:checked');
     return el?el.value:'';
   }
+  var menuBranchPicker=document.getElementById('menuBranchPicker'),
+      menuTiles=document.getElementById('menuTiles'),printedMenu=document.getElementById('printedMenu');
+  function renderMenuBranchUI(){
+    var branch=selectedBranch()||browsingBranch;
+    if(menuBranchPicker){
+      [].forEach.call(menuBranchPicker.querySelectorAll('.branch-choice'),function(b){
+        b.setAttribute('aria-pressed',b.getAttribute('data-branch')===branch?'true':'false');
+      });
+    }
+    var canBrowse=availabilityReady&&!!branch;
+    if(menuTiles)menuTiles.hidden=!canBrowse;
+    if(printedMenu)printedMenu.hidden=!canBrowse;
+    if(sBtn)sBtn.disabled=!canBrowse;
+  }
+  function setBrowsingBranch(branch,syncOrder){
+    if(MENU_BRANCHES.indexOf(branch)<0)return;
+    browsingBranch=branch;
+    if(syncOrder&&selectedBranch()){
+      [].forEach.call(form.querySelectorAll('input[name="branch"]'),function(inp){inp.checked=(inp.value===branch);});
+      [].forEach.call(document.querySelectorAll('#segBranch label'),function(l){
+        l.classList.toggle('on',l.querySelector('input').checked);
+      });
+      setErr('fBranch','');
+    }
+    renderMenuBranchUI();
+    applyAvail();
+  }
+  if(menuBranchPicker)menuBranchPicker.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.branch-choice'):null;
+    if(!b)return;
+    setBrowsingBranch(b.getAttribute('data-branch'),true);
+  });
   function deliveryNote(){
     var el=document.getElementById('dlvNote');
     if(!el)return;
-    var c=dlvCfg(),branch=selectedBranch(),txt,shut;
+    var branch=selectedBranch(),c=dlvCfg(branch),txt,shut;
     var win='من '+fmtTime(c.from)+' لـ '+fmtTime(c.to);
     if(!c.master){txt='الدليفري مقفول دلوقتي — اختار استلام من الفرع.';shut=true;}
     else if(!branch){txt='اختار الفرع الأول عشان تعرف الدليفري متاح ولا لأ.';shut=true;}
@@ -818,12 +863,11 @@
   }
   var AVAIL_AT=0;
   function applyAvailData(d){
-    if(!d||!d.off)return false;
-    var m={};
-    d.off.forEach(function(k){m[k]=true;});
-    AVAIL=m;
+    if(!d||(!Array.isArray(d.off)&&!d.offByBranch))return false;
+    AVAIL_DATA=d;
+    availabilityReady=true;
     if(d.delivery)DELIVERY=d.delivery;
-    applyAvail();deliveryNote();
+    applyAvail();
     return true;
   }
   function loadAvail(force){
@@ -855,6 +899,7 @@
   document.body.classList.toggle('tab-hidden',document.hidden);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(configureOffers);
   window.addEventListener('resize',configureOffers,{passive:true});
+  renderMenuBranchUI();
   loadAvail(true);
   document.addEventListener('visibilitychange',function(){
     document.body.classList.toggle('tab-hidden',document.hidden);

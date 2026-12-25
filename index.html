@@ -541,6 +541,25 @@ body.tab-hidden .offers-track{animation-play-state:paused}
   margin:-4px 0 14px;text-align:center;
   font-size:12px;font-weight:600;color:var(--gold-dk);opacity:.85;
 }
+#menuHeadRow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 14px}
+#menuHeadRow .sec{flex:0 0 auto;margin:0}
+#menuHeadRow .menu-hint{flex:1 1 auto;margin:0;text-align:start;line-height:1.4}
+#menuBranchPicker{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px;
+}
+#menuBranchPicker .branch-choice{
+  min-width:0;min-height:48px;padding:8px 7px;border:1px solid rgba(194,150,60,.52);
+  border-radius:12px;background:var(--paper);color:var(--brown);
+  font:inherit;font-size:13px;font-weight:700;line-height:1.3;text-align:center;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+#menuBranchPicker .branch-choice[aria-pressed="true"]{
+  color:#fff7e9;background:var(--brown);border-color:var(--brown);
+  box-shadow:var(--sh-1);
+}
+#menuBranchPicker .branch-choice:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#menuTiles[hidden],#printedMenu[hidden]{display:none!important}
+#searchBtn:disabled{opacity:.42;cursor:not-allowed}
 .printed{
   margin:16px 0 0;text-align:center;
   font-size:12.5px;font-weight:600;
@@ -1081,9 +1100,15 @@ body.tab-hidden .offers-track{animation-play-state:paused}
 
 <!-- menu:start -->
   <section class="menu" id="menu">
-    <h2 class="sec"><span>المنيو</span></h2>
-    <p class="menu-hint">اضغط على قسم، ثم على + لإضافة ما تريد إلى السلة</p>
-    <div class="tiles">
+    <div id="menuHeadRow">
+      <h2 class="sec"><span>المنيو</span></h2>
+      <p class="menu-hint">تصفح المنتجات او طلب اوردر</p>
+    </div>
+    <div class="branch-picker" id="menuBranchPicker" role="group" aria-label="الفرع">
+      <button type="button" class="branch-choice" data-branch="العبور" aria-pressed="false">فرع العبور</button>
+      <button type="button" class="branch-choice" data-branch="حلمية الزيتون" aria-pressed="false">فرع حلمية الزيتون</button>
+    </div>
+    <div class="tiles" id="menuTiles" hidden>
       <button type="button" class="tile" data-target="p-featured" aria-haspopup="dialog">
         <span class="tile-th"><img src="img/items/fatera-3.jpg" alt="" loading="lazy" decoding="async" width="54" height="54"></span>
         <span class="tile-tx">
@@ -1154,7 +1179,7 @@ body.tab-hidden .offers-track{animation-play-state:paused}
         </span>
       </button>
     </div>
-    <p class="printed"><a href="img/menu-1-full.jpg?v=2" id="printedLink">المنيو المطبوع (صور الصفحتين)</a></p>
+    <p class="printed" id="printedMenu" hidden><a href="img/menu-1-full.jpg?v=2" id="printedLink">المنيو المطبوع (صور الصفحتين)</a></p>
   </section>
 <!-- menu:end -->
 
@@ -2132,7 +2157,7 @@ body.tab-hidden .offers-track{animation-play-state:paused}
     sBody.scrollTop=0;
   }
   function openSearch(){
-    if(!searchEl)return;
+    if(!searchEl||!availabilityReady||!browsingBranch)return;
     searchEl.classList.add('on');
     searchEl.setAttribute('aria-hidden','false');
     sInput.value='';
@@ -2550,7 +2575,12 @@ body.tab-hidden .offers-track{animation-play-state:paused}
           setErr('fMode','');
           if(!delivery)clearAddrErr();
           deliveryNote();
-        }else{setErr('fBranch','');deliveryNote();}
+        }else{
+          setErr('fBranch','');
+          var picked=val('branch');
+          if(picked)setBrowsingBranch(picked,false);
+          else{browsingBranch='';renderMenuBranchUI();applyAvail();}
+        }
       });
     });
   }
@@ -2666,11 +2696,18 @@ body.tab-hidden .offers-track{animation-play-state:paused}
   segInit('segBranch');segInit('segMode');
 
   /* availability */
-  var AVAIL={};
+  var AVAIL={},AVAIL_DATA=null,availabilityReady=false,browsingBranch='';
+  var MENU_BRANCHES=['العبور','حلمية الزيتون'];
   function avKey(k){var it=ITEMS[k];return it?it.secId+'|'+it.name:'';}
   function isOff(k){return AVAIL[avKey(k)]===true;}
   function applyAvail(){
-    var dropped=false,i;
+    var branch=selectedBranch()||browsingBranch,offList=[],dropped=false,i;
+    if(availabilityReady&&AVAIL_DATA&&branch){
+      var perBranch=AVAIL_DATA.offByBranch;
+      offList=(perBranch&&Array.isArray(perBranch[branch]))?perBranch[branch]:(AVAIL_DATA.off||[]);
+    }
+    AVAIL={};
+    offList.forEach(function(k){AVAIL[k]=true;});
     for(i=cart.length-1;i>=0;i--){if(isOff(cart[i].k)){cart.splice(i,1);dropped=true;}}
     [].forEach.call(document.querySelectorAll('.it[data-k]'),function(li){
       var k=li.getAttribute('data-k'),off=isOff(k);
@@ -2680,6 +2717,7 @@ body.tab-hidden .offers-track{animation-play-state:paused}
       if(btn)btn.disabled=off;
     });
     if(dropped)renderAll();
+    renderMenuBranchUI();
     deliveryNote();
   }
   /* delivery: fixed hours, per branch */
@@ -2690,8 +2728,8 @@ body.tab-hidden .offers-track{animation-play-state:paused}
     var x=hm(t),h=x.h%12;if(h===0)h=12;
     return (x.m?(h+':'+('0'+x.m).slice(-2)):String(h))+(x.h<12?'ص':'م');
   }
-  function dlvCfg(){
-    var d=DELIVERY||{},h=d.hours||{};
+  function dlvCfg(branch){
+    var d=DELIVERY||{},h=(d.hoursByBranch&&d.hoursByBranch[branch])||d.hours||{};
     return {master:d.on!==false,from:h.from||DLV_HOURS.from,to:h.to||DLV_HOURS.to,branches:d.branches||{}};
   }
   function nowMins(){var n=new Date();return n.getHours()*60+n.getMinutes();}
@@ -2701,7 +2739,7 @@ body.tab-hidden .offers-track{animation-play-state:paused}
     return x>=a&&x<b;
   }
   function branchOpen(branch){
-    var c=dlvCfg();
+    var c=dlvCfg(branch);
     if(!c.master||!branch)return false;
     if(c.branches[branch]===false)return false;
     return inHours(c);
@@ -2710,10 +2748,42 @@ body.tab-hidden .offers-track{animation-play-state:paused}
     var el=document.querySelector('input[name="branch"]:checked');
     return el?el.value:'';
   }
+  var menuBranchPicker=document.getElementById('menuBranchPicker'),
+      menuTiles=document.getElementById('menuTiles'),printedMenu=document.getElementById('printedMenu');
+  function renderMenuBranchUI(){
+    var branch=selectedBranch()||browsingBranch;
+    if(menuBranchPicker){
+      [].forEach.call(menuBranchPicker.querySelectorAll('.branch-choice'),function(b){
+        b.setAttribute('aria-pressed',b.getAttribute('data-branch')===branch?'true':'false');
+      });
+    }
+    var canBrowse=availabilityReady&&!!branch;
+    if(menuTiles)menuTiles.hidden=!canBrowse;
+    if(printedMenu)printedMenu.hidden=!canBrowse;
+    if(sBtn)sBtn.disabled=!canBrowse;
+  }
+  function setBrowsingBranch(branch,syncOrder){
+    if(MENU_BRANCHES.indexOf(branch)<0)return;
+    browsingBranch=branch;
+    if(syncOrder&&selectedBranch()){
+      [].forEach.call(form.querySelectorAll('input[name="branch"]'),function(inp){inp.checked=(inp.value===branch);});
+      [].forEach.call(document.querySelectorAll('#segBranch label'),function(l){
+        l.classList.toggle('on',l.querySelector('input').checked);
+      });
+      setErr('fBranch','');
+    }
+    renderMenuBranchUI();
+    applyAvail();
+  }
+  if(menuBranchPicker)menuBranchPicker.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.branch-choice'):null;
+    if(!b)return;
+    setBrowsingBranch(b.getAttribute('data-branch'),true);
+  });
   function deliveryNote(){
     var el=document.getElementById('dlvNote');
     if(!el)return;
-    var c=dlvCfg(),branch=selectedBranch(),txt,shut;
+    var branch=selectedBranch(),c=dlvCfg(branch),txt,shut;
     var win='من '+fmtTime(c.from)+' لـ '+fmtTime(c.to);
     if(!c.master){txt='الدليفري مقفول دلوقتي — اختار استلام من الفرع.';shut=true;}
     else if(!branch){txt='اختار الفرع الأول عشان تعرف الدليفري متاح ولا لأ.';shut=true;}
@@ -2740,12 +2810,11 @@ body.tab-hidden .offers-track{animation-play-state:paused}
   }
   var AVAIL_AT=0;
   function applyAvailData(d){
-    if(!d||!d.off)return false;
-    var m={};
-    d.off.forEach(function(k){m[k]=true;});
-    AVAIL=m;
+    if(!d||(!Array.isArray(d.off)&&!d.offByBranch))return false;
+    AVAIL_DATA=d;
+    availabilityReady=true;
     if(d.delivery)DELIVERY=d.delivery;
-    applyAvail();deliveryNote();
+    applyAvail();
     return true;
   }
   function loadAvail(force){
@@ -2777,6 +2846,7 @@ body.tab-hidden .offers-track{animation-play-state:paused}
   document.body.classList.toggle('tab-hidden',document.hidden);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(configureOffers);
   window.addEventListener('resize',configureOffers,{passive:true});
+  renderMenuBranchUI();
   loadAvail(true);
   document.addEventListener('visibilitychange',function(){
     document.body.classList.toggle('tab-hidden',document.hidden);

@@ -108,6 +108,14 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .item:not(.is-off) .switch-track,.sw:not(.off) .switch-track{background:#3f7a44}
 .item.is-off .switch-track::before,.sw.off .switch-track::before{transform:translateX(-20px)}
 .item:focus-visible,.sw:focus-visible{outline:3px solid rgba(194,150,60,.55);outline-offset:2px}
+.branch-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.branch-choice{
+  min-width:0;min-height:50px;padding:8px 7px;border-radius:12px;
+  border:1px solid rgba(194,150,60,.52);background:#fffdf7;color:var(--brown);
+  font:inherit;font-size:13px;font-weight:700;line-height:1.3;
+}
+.branch-choice[aria-pressed="true"]{background:var(--brown);border-color:var(--brown);color:#fdf3e2}
+.branch-choice:focus-visible{outline:3px solid rgba(194,150,60,.55);outline-offset:2px}
 .item.is-off{background:#f4ece0;border-color:rgba(168,50,42,.35)}
 .item.is-off .n{color:#9c8b76}
 .item.is-off .p{color:#bcae99}
@@ -137,7 +145,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dh .dn{font-size:13px;font-weight:700}
 .dt2{display:flex;align-items:center;gap:8px;margin-top:6px}
 .dt2 .tl{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--gold-dk)}
-.drow input[type=time]{
+.drow input[type=time],.hours-row input[type=time]{
   flex:1 1 0;min-width:0;min-height:40px;padding:4px 6px;border-radius:9px;
   border:1px solid rgba(194,150,60,.45);background:#fff;
   font:inherit;font-size:13px;color:var(--brown);direction:ltr;text-align:center;
@@ -199,16 +207,28 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
     </div>
   </section>
 
+  <section id="stepBranch" hidden>
+    <div class="card">
+      <h2>الفرع</h2>
+      <div class="branch-picker" id="entryBranchPicker" role="group" aria-label="الفرع"></div>
+      <p class="msg" id="branchMsg"></p>
+    </div>
+  </section>
+
   <section id="stepList" hidden>
+    <div class="branch-picker" id="branchPicker" role="group" aria-label="الفرع"></div>
     <div class="card" id="dlvCard">
       <h2>مواعيد الدليفري</h2>
-      <p class="hint">المواعيد ثابتة لكل الفروع، واللي بيتحكم فيه هو فتح أو قفل الدليفري لكل فرع.</p>
       <div class="dlvm">
         <span class="lbl">الدليفري بشكل عام</span>
         <button type="button" class="sw" id="masterSw" aria-pressed="true">شغال</button>
       </div>
-      <div class="fixedh">المواعيد: من 12:15 م لـ 11:45 م</div>
-      <div id="branches"></div>
+      <div class="dt2 hours-row">
+        <span class="tl">من</span>
+        <input type="time" id="hoursFrom" aria-label="بداية مواعيد الدليفري">
+        <span class="tl">إلى</span>
+        <input type="time" id="hoursTo" aria-label="نهاية مواعيد الدليفري">
+      </div>
     </div>
 
     <div class="bar">
@@ -232,20 +252,24 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
   var OWNER='Club-bakery', REPO='Club-bakery.github.io', BRANCH='main',
       PATH='data/availability.json', API='https://api.github.com';
   var K_TOKEN='cb_av_token', K_PW='cb_av_pw';
-  var token='', pwHash='', sha=null, offSet={}, sections=[], saving=false, updated='';
+  var token='', pwHash='', sha=null, offSet={}, branchOff={}, activeBranch='', sections=[], saving=false, updated='', dataLoaded=false;
   var BRANCHES=['العبور','حلمية الزيتون'];
   var HOURS={from:'12:15',to:'23:45'};
-  var delivery={on:true,hours:HOURS,branches:{}};
+  BRANCHES.forEach(function(b){branchOff[b]={};});
+  var delivery={hoursByBranch:{},branches:{}};
   function defaultDelivery(){
-    var d={on:true,hours:HOURS,branches:{}};
-    BRANCHES.forEach(function(b){d.branches[b]=true;});
+    var d={hoursByBranch:{},branches:{}};
+    BRANCHES.forEach(function(b){
+      d.branches[b]=true;
+      d.hoursByBranch[b]={from:HOURS.from,to:HOURS.to};
+    });
     return d;
   }
   delivery=defaultDelivery();
 
   var $=function(id){return document.getElementById(id);};
   function show(id){
-    ['stepCode','stepSet','stepPw','stepList'].forEach(function(s){$(s).hidden=(s!==id);});
+    ['stepCode','stepSet','stepPw','stepBranch','stepList'].forEach(function(s){$(s).hidden=(s!==id);});
     $('refreshBtn').hidden=(id!=='stepList');
   }
   function setMsg(el,text,kind){
@@ -289,15 +313,23 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
         sha=d.sha;
         var json={off:[]};
         try{json=JSON.parse(b64dec(d.content));}catch(e){}
-        offSet={};
-        (json.off||[]).forEach(function(k){offSet[k]=true;});
+        branchOff={};
+        BRANCHES.forEach(function(b){
+          branchOff[b]={};
+          var list=(json.offByBranch&&Array.isArray(json.offByBranch[b]))?json.offByBranch[b]:(json.off||[]);
+          list.forEach(function(k){branchOff[b][k]=true;});
+        });
+        offSet=activeBranch?branchOff[activeBranch]:{};
         updated=json.updated||'';
-        var d=json.delivery;
-        delivery=defaultDelivery();
-        if(d){
-          delivery.on=(d.on!==false);
-          if(d.branches)BRANCHES.forEach(function(b){delivery.branches[b]=(d.branches[b]!==false);});
-        }
+          var d=json.delivery;
+          delivery=defaultDelivery();
+          if(d){
+            BRANCHES.forEach(function(b){
+              delivery.branches[b]=(d.on!==false&&(!d.branches||d.branches[b]!==false));
+              var hours=(d.hoursByBranch&&d.hoursByBranch[b])||d.hours||HOURS;
+              delivery.hoursByBranch[b]={from:hours.from||HOURS.from,to:hours.to||HOURS.to};
+            });
+          }
       });
   }
   function loadMenu(){
@@ -306,9 +338,15 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
       .then(function(d){sections=d.sections||[];});
   }
   function save(){
-    var payload={v:2,updated:new Date().toISOString(),off:Object.keys(offSet).sort(),
-      delivery:{on:delivery.on,hours:HOURS,branches:delivery.branches}};
-    var body={message:'Availability: '+payload.off.length+' off',content:b64enc(JSON.stringify(payload)),branch:BRANCH};
+    var offByBranch={},union={},branchCount=0;
+    BRANCHES.forEach(function(b){
+      offByBranch[b]=Object.keys(branchOff[b]||{}).sort();
+      offByBranch[b].forEach(function(k){union[k]=true;});
+    });
+    branchCount=offByBranch[activeBranch].length;
+    var payload={v:3,updated:new Date().toISOString(),off:Object.keys(union).sort(),offByBranch:offByBranch,
+      delivery:{hoursByBranch:delivery.hoursByBranch,branches:delivery.branches}};
+    var body={message:'Availability: '+branchCount+' off',content:b64enc(JSON.stringify(payload)),branch:BRANCH};
     if(sha)body.sha=sha;
     return gh('/repos/'+OWNER+'/'+REPO+'/contents/'+PATH,{method:'PUT',body:JSON.stringify(body)})
       .then(function(r){
@@ -333,20 +371,28 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
     el.querySelector('.item-state').textContent=off?'غير متوفر':'متوفر';
     el.setAttribute('aria-pressed',off?'true':'false');
   }
-  function renderDelivery(){
-    var m=$('masterSw');
-    m.innerHTML='<span class="sw-label">'+(delivery.on?'شغال':'مقفول')+'</span><span class="switch-track" aria-hidden="true"></span>';
-    m.classList.toggle('off',!delivery.on);
-    m.setAttribute('aria-pressed',delivery.on?'true':'false');
+  function renderBranchPicker(){
     var h='';
     BRANCHES.forEach(function(b){
-      var open=delivery.branches[b]!==false;
-      h+='<div class="brow" data-b="'+esc(b)+'">'
-        +'<span class="bn">فرع '+esc(b)+'</span>'
-        +'<button type="button" class="sw brSw'+(open?'':' off')+'" aria-pressed="'+(open?'true':'false')+'"><span class="sw-label">'+(open?'متاح':'مقفول')+'</span><span class="switch-track" aria-hidden="true"></span></button>'
-        +'</div>';
+      h+='<button type="button" class="branch-choice" data-branch="'+esc(b)+'" aria-pressed="'+(b===activeBranch?'true':'false')+'">فرع '+esc(b)+'</button>';
     });
-    $('branches').innerHTML=h;
+    $('branchPicker').innerHTML=h;
+  }
+  function renderEntryBranchPicker(){
+    var h='';
+    BRANCHES.forEach(function(b){
+      h+='<button type="button" class="branch-choice" data-branch="'+esc(b)+'" aria-pressed="false">فرع '+esc(b)+'</button>';
+    });
+    $('entryBranchPicker').innerHTML=h;
+  }
+  function renderDelivery(){
+    var m=$('masterSw'),open=delivery.branches[activeBranch]!==false,
+        hours=delivery.hoursByBranch[activeBranch]||HOURS;
+    m.innerHTML='<span class="sw-label">'+(open?'شغال':'مقفول')+'</span><span class="switch-track" aria-hidden="true"></span>';
+    m.classList.toggle('off',!open);
+    m.setAttribute('aria-pressed',open?'true':'false');
+    $('hoursFrom').value=hours.from||HOURS.from;
+    $('hoursTo').value=hours.to||HOURS.to;
   }
   function renderList(){
     var h='',off=0;
@@ -363,10 +409,31 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
       });
     });
     $('list').innerHTML=h;
+    renderBranchPicker();
     renderDelivery();
     $('offCount').textContent=(off?off+' غير متوفر':'كل الأصناف متوفرة');
     $('savedAt').textContent=updated?('آخر تحديث: '+new Date(updated).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})):'';
   }
+  $('branchPicker').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.branch-choice'):null;
+    if(!b||saving)return;
+    var next=b.getAttribute('data-branch');
+    if(BRANCHES.indexOf(next)<0)return;
+    activeBranch=next;
+    offSet=branchOff[activeBranch]||{};
+    renderList();
+  });
+  $('entryBranchPicker').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.branch-choice'):null;
+    if(!b||!dataLoaded)return;
+    var next=b.getAttribute('data-branch');
+    if(BRANCHES.indexOf(next)<0)return;
+    activeBranch=next;
+    offSet=branchOff[activeBranch]||{};
+    setMsg('branchMsg','');
+    renderList();
+    show('stepList');
+  });
   function esc(t){
     return String(t).replace(/[&<>"]/g,function(c){
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
@@ -374,20 +441,40 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
   }
 
   /* ---------- flow ---------- */
-  function enter(){
+  function enter(forceBranchChoice){
+    if(forceBranchChoice){activeBranch='';offSet={};}
+    dataLoaded=false;
     setMsg('listMsg','');
+    setMsg('branchMsg','');
     return loadMenu().then(loadState).then(function(){
-      renderList();show('stepList');
+      dataLoaded=true;
+      if(forceBranchChoice||!activeBranch){
+        activeBranch='';offSet={};
+        renderEntryBranchPicker();
+        show('stepBranch');
+      }else{
+        offSet=branchOff[activeBranch]||{};
+        renderList();show('stepList');
+      }
     }).catch(function(err){
+      dataLoaded=false;
       if(String(err.message)==='auth'){wipe(true);return;}
-      setMsg('listMsg','مش قادر أقرأ حالة التوفر. جرّب تحديث الصفحة.','bad');
-      show('stepList');
+      var msg='مش قادر أقرأ حالة التوفر. جرّب تحديث الصفحة.';
+      if(forceBranchChoice||!activeBranch){
+        renderEntryBranchPicker();
+        setMsg('branchMsg',msg,'bad');
+        show('stepBranch');
+      }else{
+        setMsg('listMsg',msg,'bad');
+        show('stepList');
+      }
     });
   }
   function wipe(silent){
     localStorage.removeItem(K_TOKEN);
     localStorage.removeItem(K_PW);
-    token='';pwHash='';sha=null;offSet={};sections=[];
+    token='';pwHash='';sha=null;offSet={};activeBranch='';dataLoaded=false;sections=[];
+    branchOff={};BRANCHES.forEach(function(b){branchOff[b]={};});
     $('list').innerHTML='';
     show('stepCode');
     if(!silent)setMsg('codeMsg','تم مسح الكود من الجهاز.','ok');
@@ -438,7 +525,7 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
     sha256hex(a).then(function(h){
       pwHash=h;localStorage.setItem(K_PW,h);
       $('pwNew').value='';$('pwNew2').value='';
-      enter();
+      enter(true);
     });
   });
 
@@ -449,7 +536,7 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
     sha256hex(v).then(function(h){
       if(h!==pwHash){setMsg('pwMsg','الباسورد غلط.','bad');return;}
       $('pwIn').value='';setMsg('pwMsg','');
-      enter();
+      enter(true);
     });
   }
   $('unlockBtn').addEventListener('click',unlock);
@@ -485,35 +572,48 @@ a.link{color:var(--gold-dk);font-size:12px;font-weight:700;text-decoration:none;
     }).then(function(){saving=false;b.disabled=false;});
   });
   /* delivery controls */
-  var dTimer=null;
-  function saveDelivery(okText){
+  var pendingHoursChange=false;
+  function saveDelivery(okText,rollback){
+    if(saving)return;
+    saving=true;
     setMsg('listMsg','بيحفظ…');
     save().then(function(){
       setMsg('listMsg',okText||'تم الحفظ ✓','ok');
       $('savedAt').textContent='آخر تحديث: '+new Date(updated).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
     }).catch(function(err){
+      if(rollback)rollback();
       var m=String(err.message||'');
       if(m==='auth'){wipe(true);setMsg('codeMsg','الكود مرفوض. الصق كود جديد.','bad');}
       else if(m==='conflict')setMsg('listMsg','في تعديل تاني حصل. اضغط تحديث وجرّب.','bad');
       else setMsg('listMsg','مش قادر يحفظ. جرّب تاني.','bad');
+      if(m!=='auth')renderDelivery();
+    }).then(function(){
+      saving=false;
+      if(pendingHoursChange){pendingHoursChange=false;updateBranchHours();}
     });
   }
   $('masterSw').addEventListener('click',function(){
-    delivery.on=!delivery.on;
+    if(saving)return;
+    var branch=activeBranch,open=delivery.branches[branch]!==false;
+    delivery.branches[branch]=!open;
     renderDelivery();
-    saveDelivery(delivery.on?'الدليفري شغال ✓':'الدليفري مقفول ✓');
+    saveDelivery(delivery.branches[branch]?'الدليفري شغال ✓':'الدليفري مقفول ✓',function(){delivery.branches[branch]=open;});
   });
-  $('branches').addEventListener('click',function(e){
-    var b=e.target.closest?e.target.closest('.brSw'):null;
-    if(!b)return;
-    var row=b.closest('.brow'),name=row.getAttribute('data-b');
-    delivery.branches[name]=(delivery.branches[name]===false);
-    renderDelivery();
-    saveDelivery('تم حفظ '+name+' ✓');
-  });
+  function updateBranchHours(){
+    if(!activeBranch)return;
+    if(saving){pendingHoursChange=true;return;}
+    var branch=activeBranch,old=delivery.hoursByBranch[branch]||{from:HOURS.from,to:HOURS.to};
+    var next={from:$('hoursFrom').value,to:$('hoursTo').value};
+    if(!next.from||!next.to){renderDelivery();return;}
+    if(next.from===old.from&&next.to===old.to)return;
+    delivery.hoursByBranch[branch]=next;
+    saveDelivery('تم حفظ المواعيد ✓',function(){delivery.hoursByBranch[branch]=old;});
+  }
+  $('hoursFrom').addEventListener('change',updateBranchHours);
+  $('hoursTo').addEventListener('change',updateBranchHours);
   $('refreshBtn').addEventListener('click',function(){
     setMsg('listMsg','بيحدّث…');
-    enter().then(function(){setMsg('listMsg','تم التحديث','ok');});
+    enter(false).then(function(){setMsg('listMsg','تم التحديث','ok');});
   });
   $('lockBtn').addEventListener('click',function(){show('stepPw');setMsg('pwMsg','');});
   $('wipeBtn').addEventListener('click',function(){
