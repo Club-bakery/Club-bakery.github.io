@@ -1918,7 +1918,7 @@ body.tab-hidden .offers-track{animation-play-state:paused}
       </div>
     </div>
     <div class="cart-foot">
-      <p class="foot-note">إجمالي المنتجات غير شامل خدمة التوصيل، والفرع هو اللي بيحددها حسب المكان. الدفع مش على الموقع — الفرع بيأكد الطلب والسعر على واتساب.</p>
+      <p class="foot-note">إجمالي المنتجات غير شامل خدمة التوصيل، الفرع هو اللي بيحددها.</p>
       <p class="foot-note">الأوزان قابلة للزيادة</p>
       <div class="footrow">
         <div class="ft"><span>الإجمالي</span><b id="cartTotal">0</b></div>
@@ -2814,7 +2814,7 @@ body.tab-hidden .offers-track{animation-play-state:paused}
     var win='من '+fmtTime(c.from)+' لـ '+fmtTime(c.to);
     if(!branch)txt='اختار الفرع الأول عشان نعرف طرق الاستلام المتاحة.';
     else if(!dOpen&&!pOpen)txt='فرع '+branch+' مش بيستقبل طلبات دلوقتي.';
-    else if(!pOpen)txt='الدليفري في فرع '+branch+' '+win+'. الاستلام من الفرع مش متاح دلوقتي.';
+    else if(!pOpen)txt='الدليفري في فرع '+branch+' '+win+'.';
     else if(!dOpen)txt='الدليفري '+win+' — مقفول دلوقتي، اختار استلام من الفرع.';
     else txt='الدليفري في فرع '+branch+' '+win+'.';
     el.textContent=txt;

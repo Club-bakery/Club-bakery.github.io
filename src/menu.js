@@ -866,7 +866,7 @@
     var win='من '+fmtTime(c.from)+' لـ '+fmtTime(c.to);
     if(!branch)txt='اختار الفرع الأول عشان نعرف طرق الاستلام المتاحة.';
     else if(!dOpen&&!pOpen)txt='فرع '+branch+' مش بيستقبل طلبات دلوقتي.';
-    else if(!pOpen)txt='الدليفري في فرع '+branch+' '+win+'. الاستلام من الفرع مش متاح دلوقتي.';
+    else if(!pOpen)txt='الدليفري في فرع '+branch+' '+win+'.';
     else if(!dOpen)txt='الدليفري '+win+' — مقفول دلوقتي، اختار استلام من الفرع.';
     else txt='الدليفري في فرع '+branch+' '+win+'.';
     el.textContent=txt;
