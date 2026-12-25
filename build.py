@@ -60,7 +60,7 @@ def count_label(n):
 
 
 def tile_html(sec, wide):
-    thumb = tile_thumb(sec.get("tile_photo"))
+    thumb = tile_thumb(sec.get("tile_image"))
     cls = "tile"
     if wide:
         cls += " tile-wide"
@@ -102,21 +102,18 @@ def photo_path(sec_id, idx, item=None):
     return None
 
 
-def tile_thumb(stem):
+def tile_thumb(path):
     """Section tile thumbnail.
 
-    A section names one photo in menu.json with "tile_photo": "<name>", and that name
-    must be a photo already used by one of its own items. A section without it renders
-    as a plain text tile, which is what we want when it has no real photo yet.
+    A section names its picture in menu.json with "tile_image": "<path>". For a section
+    that has its own picture printed on the menu, that is the crop in img/sections/;
+    a section without one has no key and renders as a plain text tile.
     """
-    if not (stem or "").strip():
+    path = (path or "").strip()
+    if not path or not os.path.exists(path):
         return ""
-    for ext in PHOTO_EXTS:
-        rel = "%s/%s%s" % (PHOTO_DIR, stem.strip(), ext)
-        if os.path.exists(rel):
-            return ('        <span class="tile-th"><img src="%s" alt="" loading="lazy"'
-                    ' decoding="async" width="54" height="54"></span>\n' % rel)
-    return ""
+    return ('        <span class="tile-th"><img src="%s" alt="" loading="lazy"'
+            ' decoding="async" width="54" height="54"></span>\n' % esc(path))
 
 
 def photo_html(sec_id, idx, item):
@@ -205,7 +202,7 @@ def featured_of(data):
             raise SystemExit("featured key not found in menu.json: %s" % key)
         rows.append(index[key])
     return {"id": f.get("id", "featured"), "name": f["name"], "rows": rows,
-            "tile_photo": f.get("tile_photo")}
+            "tile_image": f.get("tile_image")}
 
 
 def featured_panel_html(f):
@@ -234,7 +231,7 @@ def featured_tile_html(f):
         '          <span class="tile-ct">%s</span>\n'
         '        </span>\n'
         '      </button>'
-        % (f["id"], tile_thumb(f.get("tile_photo")), esc(f["name"]), FLAME,
+        % (f["id"], tile_thumb(f.get("tile_image")), esc(f["name"]), FLAME,
            count_label(len(f["rows"])))
     )
 

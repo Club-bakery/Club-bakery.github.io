@@ -11,7 +11,7 @@
    "pate-fater|باتيه (جبنة-رومي)",
    "pate-fater|رول مكس (جبن وبسطرمة)"
   ],
-  "tile_photo": "fatera-3"
+  "tile_image": "img/items/fatera-3.jpg"
  },
  "sections": [
   {
@@ -80,7 +80,7 @@
      "photo": "fatera-3"
     }
    ],
-   "tile_photo": "patie"
+   "tile_image": "img/sections/pate-fater.jpg"
   },
   {
    "id": "qors",
@@ -102,7 +102,8 @@
      "price": "8",
      "unit": "قطعة"
     }
-   ]
+   ],
+   "tile_image": "img/sections/qors.jpg"
   },
   {
    "id": "dessert",
@@ -173,7 +174,7 @@
      "unit": "قطعة"
     }
    ],
-   "tile_photo": "cinnamon-iced"
+   "tile_image": "img/sections/dessert.jpg"
   },
   {
    "id": "whole-grains",
@@ -296,7 +297,7 @@
      "unit": "كيلو"
     }
    ],
-   "tile_photo": "sliced-loaf"
+   "tile_image": "img/sections/whole-grains.jpg"
   },
   {
    "id": "boxes",
@@ -439,7 +440,7 @@
      "unit": "كيلو"
     }
    ],
-   "tile_photo": "salizon-cheese-mix"
+   "tile_image": "img/sections/pastries.jpg"
   },
   {
    "id": "baqsmat",
@@ -518,7 +519,7 @@
      "unit": "كيلو"
     }
    ],
-   "tile_photo": "wg-baton-oat"
+   "tile_image": "img/sections/baqsmat.jpg"
   },
   {
    "id": "biscuits",
@@ -626,7 +627,7 @@
     }
    ],
    "print_name": "البسكوت",
-   "tile_photo": "cookie-mixedbox-clean"
+   "tile_image": "img/sections/biscuits.jpg"
   },
   {
    "id": "cake",
@@ -661,7 +662,7 @@
      "unit": "قطعة"
     }
    ],
-   "tile_photo": "cupcake"
+   "tile_image": "img/sections/cake.jpg"
   }
  ]
 }
