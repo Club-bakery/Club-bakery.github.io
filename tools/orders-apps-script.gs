@@ -66,8 +66,6 @@ function doPost(e) {
     case 'revoke': return revokeCode_(b);
     case 'settoken': return saveToken_(b);
     case 'del': return delOrders_(b);
-    case 'visit': return visit_(b);
-    case 'visits': return visits_(b);
     default: return addOrder_(b);
   }
 }
@@ -534,28 +532,4 @@ function sheet_() {
 
 function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
-}
-
-/* ---------- زيارات الموقع ---------- */
-function visit_(b) {
-  var props = PropertiesService.getScriptProperties();
-  var day = Utilities.formatDate(new Date(), 'Africa/Cairo', 'yyyy-MM-dd');
-  var kd = 'VISIT_D_' + day;
-  var total = Number(props.getProperty('VISIT_TOTAL') || '0') + 1;
-  var today = Number(props.getProperty(kd) || '0') + 1;
-  props.setProperty('VISIT_TOTAL', String(total));
-  props.setProperty(kd, String(today));
-  return json_({ ok: true });
-}
-
-function visits_(b) {
-  if (!isOwnerCall_({ token: b.token, k: b.k || b.code })) return json_({ ok: false, e: 'auth' });
-  var all = PropertiesService.getScriptProperties().getProperties();
-  var day = Utilities.formatDate(new Date(), 'Africa/Cairo', 'yyyy-MM-dd');
-  var month = day.slice(0, 7);
-  var m = 0, k;
-  for (k in all) {
-    if (k.indexOf('VISIT_D_' + month) === 0) m += Number(all[k] || 0);
-  }
-  return json_({ ok: true, today: Number(all['VISIT_D_' + day] || 0), month: m, total: Number(all.VISIT_TOTAL || 0), day: day });
 }

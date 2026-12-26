@@ -323,15 +323,6 @@ details#ordSteps[open] summary::before{content:'\25B4'}
     </div>
 
     <div id="ordersView" hidden>
-      <div class="card" id="visitsCard">
-        <h2>زيارات الموقع</h2>
-        <div class="stats">
-          <div class="stat"><span>زيارات النهاردة</span><b id="visToday">—</b></div>
-          <div class="stat"><span>زيارات الشهر</span><b id="visMonth">—</b></div>
-          <div class="stat"><span>الإجمالي</span><b id="visTotal">—</b></div>
-        </div>
-        <p class="msg" id="visMsg"></p>
-      </div>
       <div id="ordData">
       <div class="card">
         <h2>الطلبات</h2>
@@ -1379,24 +1370,6 @@ details#ordSteps[open] summary::before{content:'\25B4'}
     }).then(function(){$('codesEnable').disabled=false;});
   });
 
-
-  /* ---------- زيارات الموقع ---------- */
-  function loadVisits(){
-    if(!ownerAuth())return;
-    setMsg('visMsg','بيقرأ…');
-    ownerCall({a:'visits'}).then(function(d){
-      if(!d||d.ok!==true)throw new Error((d&&d.e)||'bad');
-      $('visToday').textContent=numFmt.format(d.today||0);
-      $('visMonth').textContent=numFmt.format(d.month||0);
-      $('visTotal').textContent=numFmt.format(d.total||0);
-      setMsg('visMsg','');
-    }).catch(function(){
-      $('visToday').textContent='—';$('visMonth').textContent='—';$('visTotal').textContent='—';
-      setMsg('visMsg','العداد لسه مش شغال. الخدمة محتاجة تحديث من صفحة السكريبت.','bad');
-    });
-  }
-  var visTab=document.querySelector('#tabs .tab[data-tab="orders"]');
-  if(visTab)visTab.addEventListener('click',function(){loadVisits();});
   boot();
 })();
 </script>
