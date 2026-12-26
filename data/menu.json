@@ -90,7 +90,8 @@
           "unit": "باكيت",
           "photo": "petit-pain-wholegrain"
         }
-      ]
+      ],
+      "tile_image": "img/items/fino-plain-rolls.jpg"
     },
     {
       "id": "pate-fater",
