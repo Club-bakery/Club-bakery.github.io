@@ -135,8 +135,9 @@
   /* search */
   var searchEl=document.getElementById('search'),sSheet=document.getElementById('searchSheet'),
       sBtn=document.getElementById('searchBtn'),sBg=document.getElementById('searchBg'),
-      sClose=document.getElementById('searchClose'),sInput=document.getElementById('searchInput'),
-      sClear=document.getElementById('searchClear'),sBody=document.getElementById('searchBody');
+      sBack=document.getElementById('searchBack'),sInput=document.getElementById('searchInput'),
+      sClear=document.getElementById('searchClear'),sGo=document.getElementById('searchGo'),
+      sBody=document.getElementById('searchBody');
   var UNIT_MARK={'قطعة':'/قطعة','بوكس':'/بوكس','كيلو':'/كجم'};
 
   /* people type the same Arabic word four different ways; fold them together */
@@ -161,11 +162,18 @@
   });
   /* search: every word he types has to match, in any order */
   function tokensOf(q){return q?q.split(' ').filter(function(x){return !!x;}):[];}
+  /* a typed word counts if the name has it as typed, or without a leading ال,
+     so «البقسماط» finds بقسماط. Only the start of the word is touched. */
+  function hasWord(name,t){
+    if(name.indexOf(t)>-1)return true;
+    if(t.length>2&&t.slice(0,2)==='\u0627\u0644')return name.indexOf(t.slice(2))>-1;
+    return false;
+  }
   function hitRank(row,tk){
     var i;
     /* the item's own name is the only thing that counts: every word he typed has to be in it,
        in any order. Section names and descriptions are never searched. */
-    for(i=0;i<tk.length;i++){if(row.n.indexOf(tk[i])<0)return -1;}
+    for(i=0;i<tk.length;i++){if(!hasWord(row.n,tk[i]))return -1;}
     if(row.n.indexOf(tk.join(' '))>-1)return 0;   /* the name carries the phrase */
     if(row.n.indexOf(tk[0])===0)return 1;          /* the name starts with it */
     return 2;
@@ -228,14 +236,23 @@
   if(sBtn)sBtn.addEventListener('click',openSearch);
   var mtBtn=document.getElementById('menuSearchBtn');
   if(mtBtn)mtBtn.addEventListener('click',openSearch);
-  if(sClose)sClose.addEventListener('click',closeSearch);
+  if(sBack)sBack.addEventListener('click',closeSearch);
   if(sBg)sBg.addEventListener('click',closeSearch);
+  /* the search runs when he taps the magnifier or uses the keyboard's search key,
+     not on every letter he types */
+  function runSearch(){
+    renderSearch(sInput?sInput.value:'');
+    if(sInput&&sInput.blur)sInput.blur();
+  }
+  if(sGo)sGo.addEventListener('click',runSearch);
   if(sClear)sClear.addEventListener('click',function(){
-    sInput.value='';sClear.hidden=true;renderSearch('');sInput.focus();
+    sInput.value='';sClear.hidden=true;runSearch();sInput.focus();
   });
   if(sInput)sInput.addEventListener('input',function(){
     if(sClear)sClear.hidden=!sInput.value;
-    renderSearch(sInput.value);
+  });
+  if(sInput)sInput.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.keyCode===13){e.preventDefault();runSearch();}
   });
   if(sBody)sBody.addEventListener('click',function(e){
     var c=e.target.closest?e.target.closest('.sr-chip'):null;
@@ -387,6 +404,8 @@
     closeOpts();
     renderRow(k);
   });
+  var optsBack=document.getElementById('optsBack');
+  if(optsBack)optsBack.addEventListener('click',closeOpts);
   optsCancel.addEventListener('click',closeOpts);
   optsBg.addEventListener('click',closeOpts);
 

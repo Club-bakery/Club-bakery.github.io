@@ -355,7 +355,6 @@ h1{
   position:absolute;inset:0;
   display:flex;flex-direction:column;
   background:var(--cream);
-  padding-top:env(safe-area-inset-top);
   opacity:0;transform:translateY(-6px);
   transition:opacity .18s ease,transform .2s ease;
   outline:none;
@@ -363,9 +362,21 @@ h1{
 .search.on .search-sheet{opacity:1;transform:none}
 .search-top{
   flex:0 0 auto;display:flex;align-items:center;gap:8px;
-  padding:9px 12px;border-bottom:1px solid var(--line-2);
+  padding:calc(14px + env(safe-area-inset-top)) 12px 12px;
+  border-bottom:1px solid var(--line-2);
   background:rgba(247,237,221,.96);
 }
+.sback{flex:0 0 auto}
+.sgo{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+  min-height:40px;padding:0 12px;border:1px solid var(--brown);border-radius:999px;
+  background:var(--brown);color:#fdf3e2;
+  font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.sgo svg{width:15px;height:15px;display:block}
+.sgo:active{background:#2c1a0d}
+.sgo:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .sico{flex:0 0 auto;width:20px;height:20px;display:flex;align-items:center;justify-content:center;color:var(--gold-dk)}
 .sico svg{width:19px;height:19px;display:block}
 .sinput{
@@ -1030,6 +1041,9 @@ body.tab-hidden .offers-track{animation-play-state:paused}
   .addbtn span{display:none}
   .addbtn{padding:0 9px;gap:0}
 }
+
+/* the weight chooser's back chip sits above its title */
+.opts-top{display:flex;margin:0 0 8px}
 /* menu:end */
 </style>
 </head>
@@ -1306,12 +1320,18 @@ body.tab-hidden .offers-track{animation-play-state:paused}
   <div class="search-bg" id="searchBg"></div>
   <div class="search-sheet" role="dialog" aria-modal="true" aria-label="البحث في المنيو" tabindex="-1" id="searchSheet">
     <div class="search-top">
-      <span class="sico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></span>
+      <button type="button" class="panel-back sback" id="searchBack">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        <span>رجوع</span>
+      </button>
       <input id="searchInput" class="sinput" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="دوّر على صنف: باتيه، فطير، كوكيز…" aria-label="ابحث في المنيو">
       <button type="button" class="sclear" id="searchClear" aria-label="مسح البحث" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
-      <button type="button" class="scancel" id="searchClose">إلغاء</button>
+      <button type="button" class="sgo" id="searchGo" aria-label="ابحث">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+        <span>بحث</span>
+      </button>
     </div>
     <div class="search-body" id="searchBody"></div>
   </div>
@@ -1957,6 +1977,12 @@ body.tab-hidden .offers-track{animation-play-state:paused}
 <div class="opts" id="opts" aria-hidden="true">
   <div class="opts-bg" id="optsBg"></div>
   <div class="opts-sheet" role="dialog" aria-modal="true" aria-labelledby="optsTitle" tabindex="-1" id="optsSheet">
+    <div class="opts-top">
+      <button type="button" class="panel-back" id="optsBack">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        <span>رجوع</span>
+      </button>
+    </div>
     <h3 class="opts-title" id="optsTitle"></h3>
     <div id="optsList"></div>
     <button type="button" class="opts-cancel" id="optsCancel">إلغاء</button>
@@ -2109,8 +2135,9 @@ body.tab-hidden .offers-track{animation-play-state:paused}
   /* search */
   var searchEl=document.getElementById('search'),sSheet=document.getElementById('searchSheet'),
       sBtn=document.getElementById('searchBtn'),sBg=document.getElementById('searchBg'),
-      sClose=document.getElementById('searchClose'),sInput=document.getElementById('searchInput'),
-      sClear=document.getElementById('searchClear'),sBody=document.getElementById('searchBody');
+      sBack=document.getElementById('searchBack'),sInput=document.getElementById('searchInput'),
+      sClear=document.getElementById('searchClear'),sGo=document.getElementById('searchGo'),
+      sBody=document.getElementById('searchBody');
   var UNIT_MARK={'قطعة':'/قطعة','بوكس':'/بوكس','كيلو':'/كجم'};
 
   /* people type the same Arabic word four different ways; fold them together */
@@ -2135,11 +2162,18 @@ body.tab-hidden .offers-track{animation-play-state:paused}
   });
   /* search: every word he types has to match, in any order */
   function tokensOf(q){return q?q.split(' ').filter(function(x){return !!x;}):[];}
+  /* a typed word counts if the name has it as typed, or without a leading ال,
+     so «البقسماط» finds بقسماط. Only the start of the word is touched. */
+  function hasWord(name,t){
+    if(name.indexOf(t)>-1)return true;
+    if(t.length>2&&t.slice(0,2)==='\u0627\u0644')return name.indexOf(t.slice(2))>-1;
+    return false;
+  }
   function hitRank(row,tk){
     var i;
     /* the item's own name is the only thing that counts: every word he typed has to be in it,
        in any order. Section names and descriptions are never searched. */
-    for(i=0;i<tk.length;i++){if(row.n.indexOf(tk[i])<0)return -1;}
+    for(i=0;i<tk.length;i++){if(!hasWord(row.n,tk[i]))return -1;}
     if(row.n.indexOf(tk.join(' '))>-1)return 0;   /* the name carries the phrase */
     if(row.n.indexOf(tk[0])===0)return 1;          /* the name starts with it */
     return 2;
@@ -2202,14 +2236,23 @@ body.tab-hidden .offers-track{animation-play-state:paused}
   if(sBtn)sBtn.addEventListener('click',openSearch);
   var mtBtn=document.getElementById('menuSearchBtn');
   if(mtBtn)mtBtn.addEventListener('click',openSearch);
-  if(sClose)sClose.addEventListener('click',closeSearch);
+  if(sBack)sBack.addEventListener('click',closeSearch);
   if(sBg)sBg.addEventListener('click',closeSearch);
+  /* the search runs when he taps the magnifier or uses the keyboard's search key,
+     not on every letter he types */
+  function runSearch(){
+    renderSearch(sInput?sInput.value:'');
+    if(sInput&&sInput.blur)sInput.blur();
+  }
+  if(sGo)sGo.addEventListener('click',runSearch);
   if(sClear)sClear.addEventListener('click',function(){
-    sInput.value='';sClear.hidden=true;renderSearch('');sInput.focus();
+    sInput.value='';sClear.hidden=true;runSearch();sInput.focus();
   });
   if(sInput)sInput.addEventListener('input',function(){
     if(sClear)sClear.hidden=!sInput.value;
-    renderSearch(sInput.value);
+  });
+  if(sInput)sInput.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.keyCode===13){e.preventDefault();runSearch();}
   });
   if(sBody)sBody.addEventListener('click',function(e){
     var c=e.target.closest?e.target.closest('.sr-chip'):null;
@@ -2361,6 +2404,8 @@ body.tab-hidden .offers-track{animation-play-state:paused}
     closeOpts();
     renderRow(k);
   });
+  var optsBack=document.getElementById('optsBack');
+  if(optsBack)optsBack.addEventListener('click',closeOpts);
   optsCancel.addEventListener('click',closeOpts);
   optsBg.addEventListener('click',closeOpts);
 

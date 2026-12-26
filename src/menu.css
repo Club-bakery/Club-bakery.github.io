@@ -621,3 +621,6 @@ body.tab-hidden .offers-track{animation-play-state:paused}
   .addbtn span{display:none}
   .addbtn{padding:0 9px;gap:0}
 }
+
+/* the weight chooser's back chip sits above its title */
+.opts-top{display:flex;margin:0 0 8px}
