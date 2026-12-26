@@ -27,6 +27,7 @@ var HEAD = ['الوقت', 'رقم الطلب', 'الفرع', 'الطريقة', '
 var MAX_TOTAL = 100000;
 var MAX_ITEMS = 400;
 
+var BUILD = '2026-12-26a';                        // بيتطبع في رد الخدمة عشان نتأكد إن النسخة الجديدة هي الشغالة
 var REPO = 'Club-bakery/Club-bakery.github.io';
 var AVAIL_PATH = 'data/availability.json';
 var MGRS_KEY = 'MGRS';                           // أكواد المديرين: [{c:الكود, b:الفرع, l:الاسم}]
@@ -43,7 +44,7 @@ function doGet(e) {
     }
     return out;
   }
-  return ContentService.createTextOutput('OK — خدمة مخبوزات النادي شغالة')
+  return ContentService.createTextOutput('OK — خدمة مخبوزات النادي شغالة · build ' + BUILD)
     .setMimeType(ContentService.MimeType.TEXT);
 }
 
@@ -216,6 +217,7 @@ function who_(b) {
     branch: info.branch,
     label: info.label,
     branches: BRANCHES,
+    build: BUILD,
     ready: ready_()
   });
 }
