@@ -585,7 +585,7 @@ details#ordSteps[open] summary::before{content:'\25B4'}
         if(isOff)off++;
         h+='<button type="button" class="item'+(isOff?' is-off':'')+'" data-key="'+esc(k)+'" aria-pressed="'+(isOff?'true':'false')+'">'
           +'<span class="n">'+esc(it.name)+'</span>'
-          +'<span class="p">'+esc(String(it.price))+' '+esc(MARKS[it.unit]||'')+'</span>'
+          +'<span class="p">'+esc(String(it.price))+' ج.م'+(MARKS[it.unit]?' '+esc(MARKS[it.unit]):'')+'</span>'
           +'<span class="item-switch"><span class="item-state">'+(isOff?'غير متوفر':'متوفر')+'</span><span class="switch-track" aria-hidden="true"></span></span>'
           +'</button>';
       });
