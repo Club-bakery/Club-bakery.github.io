@@ -156,79 +156,19 @@
   var SIDX=[];
   DATA.sections.forEach(function(s){
     s.items.forEach(function(it,i){
-      SIDX.push({k:s.id+':'+i,secId:s.id,ns:norm(s.name),n:norm(it.n),d:norm(it.d||'')});
+      SIDX.push({k:s.id+':'+i,secId:s.id,ns:norm(s.name),n:norm(it.n)});
     });
   });
-  /* ---- browse: filter, sort and search over the whole menu ---- */
-  var FLT={cat:'all',avail:false,sort:'def'};
-  var FEAT_KEYS=null;
-  function featKeys(){
-    if(FEAT_KEYS)return FEAT_KEYS;
-    var out=[];
-    [].forEach.call(document.querySelectorAll('#p-featured .it[data-k]'),function(li){
-      out.push(li.getAttribute('data-k'));
-    });
-    FEAT_KEYS=out;return out;
-  }
-  function featRank(k){var i=featKeys().indexOf(k);return i<0?999:i;}
+  /* search: every word he types has to match, in any order */
   function tokensOf(q){return q?q.split(' ').filter(function(x){return !!x;}):[];}
-  /* every word he typed has to be somewhere in the name, the section or the description */
   function hitRank(row,tk){
-    var hay=row.n+' '+row.ns+' '+row.d,i;
-    for(i=0;i<tk.length;i++){if(hay.indexOf(tk[i])<0)return -1;}
+    var i;
+    /* the item's own name is the only thing that counts: every word he typed has to be in it,
+       in any order. Section names and descriptions are never searched. */
+    for(i=0;i<tk.length;i++){if(row.n.indexOf(tk[i])<0)return -1;}
     if(row.n.indexOf(tk.join(' '))>-1)return 0;   /* the name carries the phrase */
     if(row.n.indexOf(tk[0])===0)return 1;          /* the name starts with it */
-    if(row.n.indexOf(tk[0])>-1)return 2;           /* the name has it later */
-    return 3;                                      /* only the section or the description */
-  }
-  function browseKeys(raw){
-    var tk=tokensOf(norm(raw)),rows=[],i,row,r;
-    for(i=0;i<SIDX.length;i++){
-      row=SIDX[i];
-      if(FLT.cat!=='all'&&row.secId!==FLT.cat)continue;
-      if(FLT.avail&&isOff(row.k))continue;
-      r=tk.length?hitRank(row,tk):0;
-      if(r<0)continue;
-      rows.push({k:row.k,rank:r,ord:i});
-    }
-    function tie(a,b){return (a.rank-b.rank)||(a.ord-b.ord);}
-    if(FLT.sort==='best'){
-      rows.sort(function(a,b){return (featRank(a.k)-featRank(b.k))||tie(a,b);});
-    }else if(FLT.sort==='pa'||FLT.sort==='pd'){
-      var dir=FLT.sort==='pa'?1:-1;
-      rows.sort(function(a,b){
-        var d=(Number(ITEMS[a.k].price)-Number(ITEMS[b.k].price))*dir;
-        return d||tie(a,b);
-      });
-    }else{
-      rows.sort(tie);
-    }
-    return rows.map(function(x){return x.k;});
-  }
-  var SORTS=[['best','الأكثر مبيعاً'],['pa','الأقل سعراً'],['pd','الأعلى سعراً']];
-  function controlsHtml(){
-    var h='<div class="bf" role="group" aria-label="تصفية وترتيب">';
-    h+='<div class="bf-row">';
-    h+='<button type="button" class="bf-tog'+(FLT.avail?' on':'')+'" data-avail="1" aria-pressed="'+FLT.avail+'">'
-      +'<svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
-      +'<span>المتوفر بس</span></button>';
-    h+='<div class="bf-cats bf-scroll">';
-    h+='<button type="button" class="sr-chip bf-chip'+(FLT.cat==='all'?' on':'')+'" data-cat="all" aria-pressed="'+(FLT.cat==='all')+'">الكل</button>';
-    DATA.sections.forEach(function(s){
-      h+='<button type="button" class="sr-chip bf-chip'+(FLT.cat===s.id?' on':'')+'" data-cat="'+s.id+'" aria-pressed="'+(FLT.cat===s.id)+'">'+esc(s.name)+'</button>';
-    });
-    h+='</div></div>';
-    h+='<div class="bf-row bf-sorts">';
-    SORTS.forEach(function(x){
-      h+='<button type="button" class="bf-pill'+(FLT.sort===x[0]?' on':'')+'" data-sort="'+x[0]+'" aria-pressed="'+(FLT.sort===x[0])+'">'+x[1]+'</button>';
-    });
-    h+='</div></div>';
-    return h;
-  }
-  function resetBrowse(){
-    FLT.cat='all';FLT.avail=false;FLT.sort='def';
-    if(sInput)sInput.value='';
-    if(sClear)sClear.hidden=true;
+    return 2;
   }
   function srow(k){
     var it=ITEMS[k],mark=UNIT_MARK[it.unit]||'',off=isOff(k),n=qtyAll(k);
@@ -247,43 +187,26 @@
   }
   function renderSearch(raw){
     if(!sBody)return;
-    var keys=browseKeys(raw),q=String(raw||'').trim(),i,out;
-    out=controlsHtml();
-    if(keys.length){
-      out+='<p class="sr-count">'+keys.length+' نتيجة</p><ul class="items">';
-      for(i=0;i<keys.length;i++)out+=srow(keys[i]);
-      out+='</ul>';
-      sBody.innerHTML=out;
-      sBody.scrollTop=0;
-      showActiveChip();
-      return;
+    var tk=tokensOf(norm(raw)),q=String(raw||'').trim(),hits=[],i,r;
+    for(i=0;i<SIDX.length;i++){
+      if(!tk.length){hits.push({k:SIDX[i].k,rank:0,ord:i});continue;}
+      r=hitRank(SIDX[i],tk);
+      if(r>=0)hits.push({k:SIDX[i].k,rank:r,ord:i});
     }
-    if(q){
-      var near=[],rest=[],qq=norm(q);
-      DATA.sections.forEach(function(s){
-        (norm(s.name).indexOf(qq)>-1?near:rest).push(s);
-      });
-      out+='<div class="sr-empty"><b>مفيش نتائج لـ «'+esc(q)+'»</b>'
-        +'<span>'+(near.length
-          ? 'الكلمة دي اسم قسم، ادخل عليه من هنا:'
-          : 'جرّب كلمة تانية، أو ادخل على القسم من هنا:')+'</span></div>'
-        +'<div class="sr-chips">'+near.concat(rest).map(function(s){
+    if(!hits.length){
+      sBody.innerHTML='<div class="sr-empty"><b>مفيش نتائج لـ «'+esc(q)+'»</b>'
+        +'<span>جرّب كلمة تانية، أو ادخل على القسم من هنا:</span></div>'
+        +'<div class="sr-chips">'+DATA.sections.map(function(s){
           return '<button type="button" class="sr-chip" data-sec="'+s.id+'">'+esc(s.name)+'</button>';
         }).join('')+'</div>';
-    }else{
-      out+='<div class="sr-empty"><b>مفيش أصناف متوفرة هنا دلوقتي</b>'
-        +'<span>الأصناف اللي في القسم ده مش متاحة في الفرع حالياً.</span></div>'
-        +'<div class="sr-chips"><button type="button" class="sr-chip" data-reset="1">شوف كل الأصناف</button></div>';
+      return;
     }
+    hits.sort(function(a,b){return (a.rank-b.rank)||(a.ord-b.ord);});
+    var out='<p class="sr-count">'+hits.length+' نتيجة</p><ul class="items">';
+    for(i=0;i<hits.length;i++)out+=srow(hits[i].k);
+    out+='</ul>';
     sBody.innerHTML=out;
     sBody.scrollTop=0;
-    showActiveChip();
-  }
-  /* the filter row scrolls, so keep the chip he picked in view after it re-renders */
-  function showActiveChip(){
-    var on=sBody.querySelector('.bf-chip.on');
-    if(!on||!on.scrollIntoView)return;
-    try{on.scrollIntoView({block:'nearest',inline:'center'});}catch(e){}
   }
   function openSearch(){
     if(!searchEl||!availabilityReady||!browsingBranch)return;
@@ -315,13 +238,9 @@
     renderSearch(sInput.value);
   });
   if(sBody)sBody.addEventListener('click',function(e){
-    var t=e.target.closest?e.target.closest('[data-cat],[data-sort],[data-avail],[data-reset],[data-sec]'):null;
-    if(!t)return;
-    if(t.hasAttribute('data-cat')){FLT.cat=t.getAttribute('data-cat');renderSearch(sInput.value);return;}
-    if(t.hasAttribute('data-sort')){var v=t.getAttribute('data-sort');FLT.sort=(FLT.sort===v?'def':v);renderSearch(sInput.value);return;}
-    if(t.hasAttribute('data-avail')){FLT.avail=!FLT.avail;renderSearch(sInput.value);return;}
-    if(t.hasAttribute('data-reset')){resetBrowse();renderSearch('');return;}
-    var id=t.getAttribute('data-sec');
+    var c=e.target.closest?e.target.closest('.sr-chip'):null;
+    if(!c)return;
+    var id=c.getAttribute('data-sec');
     var tile=document.querySelector('.tile[data-target="p-'+id+'"]');
     closeSearch();
     if(tile)tile.click();
@@ -908,7 +827,6 @@
       if(btn)btn.disabled=off;
     });
     if(dropped)renderAll();
-    if(sBody&&searchEl&&searchEl.classList.contains('on'))renderSearch(sInput?sInput.value:'');
     renderMenuBranchUI();
     deliveryNote();
   }
