@@ -348,7 +348,38 @@
     [].forEach.call(document.querySelectorAll('.it[data-k]'),function(li){
       renderRow(li.getAttribute('data-k'));
     });
-    renderCart();renderFab();
+    renderCart();renderFab();saveCart();
+  }
+
+  /* the cart and the chosen branch outlive a reload, so a customer who comes back
+     from WhatsApp finds the order where he left it instead of a fresh page */
+  var CART_KEY='cb_cart_v1',BRANCH_KEY='cb_branch_v1',CART_TTL=12*60*60*1000;
+  function saveCart(){
+    try{
+      localStorage.setItem(CART_KEY,JSON.stringify({
+        t:Date.now(),
+        lines:cart.map(function(l){return [l.k,l.o,l.qty];})
+      }));
+    }catch(e){}
+  }
+  function saveBranch(b){
+    try{localStorage.setItem(BRANCH_KEY,b||'');}catch(e){}
+  }
+  function restoreState(){
+    var b='';
+    try{b=localStorage.getItem(BRANCH_KEY)||'';}catch(e){}
+    if(b&&MENU_BRANCHES.indexOf(b)>=0)setBrowsingBranch(b,true);
+    var saved=null;
+    try{saved=JSON.parse(localStorage.getItem(CART_KEY)||'null');}catch(e){}
+    if(saved&&saved.lines&&(Date.now()-(saved.t||0))<CART_TTL){
+      saved.lines.forEach(function(x){
+        if(!x||!ITEMS[x[0]])return;
+        var o=(typeof x[1]==='number'?x[1]:-1);
+        if(o>=0&&!(ITEMS[x[0]].options&&ITEMS[x[0]].options[o]))o=-1;
+        cart.push({k:x[0],o:o,qty:Math.max(1,parseInt(x[2],10)||1)});
+      });
+    }
+    renderAll();
   }
   document.addEventListener('click',function(e){
     var rm=e.target.closest?e.target.closest('.rm'):null;
@@ -785,6 +816,13 @@
     }catch(e){}
   }
 
+  /* a plain touch check: coarse pointer plus touch support means a phone or a tablet */
+  function isPhone(){
+    try{
+      var coarse=window.matchMedia&&window.matchMedia('(pointer:coarse)').matches;
+      return !!coarse&&(('ontouchstart' in window)||(navigator.maxTouchPoints||0)>0);
+    }catch(e){return false;}
+  }
   function finishOrder(){
     for(var si=cart.length-1;si>=0;si--){if(isOff(cart[si].k))cart.splice(si,1);}
     if(!cart.length){renderAll();showStep(1);return;}
@@ -811,6 +849,21 @@
     var url='https://wa.me/'+PHONES[d.branch]+'?text='+encodeURIComponent(orderText(d));
     saveOrder(d);
     if(fresh)logOrder(d);
+    /* a phone keeps the bakery in the tab it is already in, so leaving WhatsApp comes
+       straight back here. A desktop gets a new tab, where the old fallback still applies. */
+    if(isPhone()){
+      notifySent(false);
+      var left=false;
+      var onHide=function(){if(document.hidden)left=true;};
+      document.addEventListener('visibilitychange',onHide);
+      setTimeout(function(){
+        document.removeEventListener('visibilitychange',onHide);
+        /* still here after the handoff was tried: it did not happen, so offer the button */
+        if(!left&&!document.hidden)notifySent(true);
+      },2500);
+      window.location.href=url;
+      return;
+    }
     var win=window.open(url,'_blank');
     if(win){closeCart();notifySent(false);}else{notifySent(true);}
   }
@@ -911,7 +964,7 @@
   }
   function setBrowsingBranch(branch,syncOrder){
     if(MENU_BRANCHES.indexOf(branch)<0)return;
-    browsingBranch=branch;
+    browsingBranch=branch;saveBranch(branch);
     if(syncOrder&&selectedBranch()){
       [].forEach.call(form.querySelectorAll('input[name="branch"]'),function(inp){inp.checked=(inp.value===branch);});
       [].forEach.call(document.querySelectorAll('#segBranch label'),function(l){
@@ -1008,6 +1061,7 @@
   document.body.classList.toggle('tab-hidden',document.hidden);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(configureOffers);
   window.addEventListener('resize',configureOffers,{passive:true});
+  restoreState();
   renderMenuBranchUI();
   loadAvail(true);
   document.addEventListener('visibilitychange',function(){
