@@ -601,3 +601,60 @@ body.tab-hidden .offers-track{animation-play-state:paused}
   .drawer-sheet{transition:none}
   .drawer-bg{transition:none}
 }
+
+/* menu tools: one way into search, filters and sort */
+.menutools{margin:0 0 12px}
+#menuTools[hidden]{display:none!important}
+.mt-btn{
+  display:flex;align-items:center;gap:9px;width:100%;min-height:46px;padding:8px 13px;
+  border:1px solid rgba(194,150,60,.5);border-radius:12px;background:var(--paper);
+  color:var(--gold-dk);font:inherit;font-size:13.5px;font-weight:700;text-align:start;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:var(--sh-1);
+  touch-action:manipulation;
+}
+.mt-btn:active{background:#fbf4e6;border-color:rgba(150,112,42,.5)}
+.mt-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mt-ic{flex:0 0 auto;width:19px;height:19px;display:block}
+
+/* filter and sort bar, pinned at the top of the browse sheet */
+.bf{
+  position:sticky;top:0;z-index:3;
+  margin:-10px -16px 10px;padding:10px 16px 8px;
+  background:var(--cream);border-bottom:1px solid var(--line);
+}
+.bf-row{display:flex;align-items:center;gap:7px}
+.bf-row + .bf-row{margin-top:8px}
+.bf-scroll{
+  overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;padding-bottom:2px;
+}
+.bf-scroll::-webkit-scrollbar{display:none}
+.bf .sr-chip{
+  flex:0 0 auto;white-space:nowrap;
+  min-height:34px;padding:0 12px;font-size:12px;
+}
+.sr-chip.on{background:rgba(194,150,60,.18);border-color:var(--gold-dk);font-weight:700;color:var(--brown)}
+.bf-cats{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:7px}
+.bf-cats .sr-chip{flex:0 0 auto}
+.bf-tog{flex:0 0 auto}
+.bf-sorts{overflow:hidden}
+.bf-sorts .bf-pill{flex:1 1 0;min-width:0;justify-content:center;padding:0 8px}
+.bf-pill,.bf-tog{
+  flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:34px;padding:0 12px;border-radius:999px;
+  border:1px solid var(--line-2);background:var(--paper);color:var(--brown);
+  font:inherit;font-size:12px;font-weight:700;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;box-shadow:var(--sh-1);
+  touch-action:manipulation;
+}
+.bf-pill:active,.bf-tog:active{background:#fbf4e6}
+.bf-pill.on,.bf-tog.on{background:rgba(194,150,60,.18);border-color:var(--gold-dk)}
+.bf-pill:focus-visible,.bf-tog:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.bf-tog .tk{width:13px;height:13px;display:none}
+.bf-tog.on .tk{display:block}
+
+/* very narrow phones: the add button loses its label so it stops running over the photo */
+@media (max-width:359px){
+  .addbtn span{display:none}
+  .addbtn{padding:0 9px;gap:0}
+}
