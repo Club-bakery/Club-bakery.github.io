@@ -1,734 +1,746 @@
 {
- "featured": {
-  "id": "featured",
-  "name": "الأكثر مبيعاً",
-  "keys": [
-   "boxes|ميكس حادق 1 كجم",
-   "boxes|ميكس حلو 1 كجم",
-   "boxes|ميكس حلو وحادق 1,5 كجم",
-   "pate-fater|فطيرة كبيرة",
-   "pate-fater|فطيرة كبيرة سمن بلدي",
-   "pate-fater|باتيه (جبنة-رومي)",
-   "pate-fater|رول مكس (جبن وبسطرمة)"
-  ],
-  "tile_image": "img/items/fatera-3.jpg"
- },
- "sections": [
-  {
-   "id": "fino",
-   "name": "الفينو",
-   "items": [
-    {
-     "name": "فينو بالسمسم",
-     "price": "12",
-     "unit": "باكيت"
-    },
-    {
-     "name": "فينو سادة",
-     "price": "10",
-     "unit": "باكيت"
-    },
-    {
-     "name": "فينو بيتي بان",
-     "price": "15",
-     "unit": "باكيت"
-    },
-    {
-     "name": "كايزر بالسمسم",
-     "price": "12",
-     "unit": "باكيت"
-    },
-    {
-     "name": "كايزر بالحبة الكاملة",
-     "price": "15",
-     "unit": "باكيت"
-    },
-    {
-     "name": "توست حبة كاملة",
-     "price": "35",
-     "unit": "باكيت"
-    },
-    {
-     "name": "فينو زبدة وحليب",
-     "price": "15",
-     "unit": "باكيت"
-    },
-    {
-     "name": "فينو شوفان",
-     "price": "15",
-     "unit": "باكيت"
-    },
-    {
-     "name": "فينو بالردة",
-     "price": "15",
-     "unit": "باكيت"
-    },
-    {
-     "name": "بيتي بان بالسمسم",
-     "price": "20",
-     "unit": "باكيت"
-    },
-    {
-     "name": "بيتي بان بالشوفان",
-     "price": "20",
-     "unit": "باكيت"
-    },
-    {
-     "name": "بيتي بان بالحبة الكاملة",
-     "price": "20",
-     "unit": "باكيت"
-    }
-   ]
+  "featured": {
+    "id": "featured",
+    "name": "الأكثر مبيعاً",
+    "keys": [
+      "boxes|ميكس حادق 1 كجم",
+      "boxes|ميكس حلو 1 كجم",
+      "boxes|ميكس حلو وحادق 1,5 كجم",
+      "pate-fater|فطيرة كبيرة",
+      "pate-fater|فطيرة كبيرة سمن بلدي",
+      "pate-fater|باتيه (جبنة-رومي)",
+      "pate-fater|رول مكس (جبن وبسطرمة)"
+    ],
+    "tile_image": "img/items/fatera-3.jpg"
   },
-  {
-   "id": "pate-fater",
-   "name": "الباتيه - الفطير",
-   "page": 1,
-   "items": [
+  "sections": [
     {
-     "name": "باتيه (جبنة-رومي)",
-     "price": "20",
-     "unit": "قطعة",
-     "photo": "patie"
+      "id": "fino",
+      "name": "الفينو",
+      "items": [
+        {
+          "name": "فينو بالسمسم",
+          "price": "12",
+          "unit": "باكيت",
+          "photo": "fino-sesame"
+        },
+        {
+          "name": "فينو سادة",
+          "price": "10",
+          "unit": "باكيت",
+          "photo": "fino-plain-rolls"
+        },
+        {
+          "name": "فينو بيتي بان",
+          "price": "15",
+          "unit": "باكيت",
+          "photo": "fino-petit-pain-plain"
+        },
+        {
+          "name": "كايزر بالسمسم",
+          "price": "12",
+          "unit": "باكيت",
+          "photo": "kaiser-sesame"
+        },
+        {
+          "name": "كايزر بالحبة الكاملة",
+          "price": "15",
+          "unit": "باكيت",
+          "photo": "kaiser-wholegrain"
+        },
+        {
+          "name": "توست حبة كاملة",
+          "price": "35",
+          "unit": "باكيت",
+          "photo": "toast-wholegrain"
+        },
+        {
+          "name": "فينو زبدة وحليب",
+          "price": "15",
+          "unit": "باكيت",
+          "photo": "fino-butter-milk"
+        },
+        {
+          "name": "فينو شوفان",
+          "price": "15",
+          "unit": "باكيت",
+          "photo": "fino-oat"
+        },
+        {
+          "name": "فينو بالردة",
+          "price": "15",
+          "unit": "باكيت",
+          "photo": "fino-bran"
+        },
+        {
+          "name": "بيتي بان بالسمسم",
+          "price": "20",
+          "unit": "باكيت",
+          "photo": "petit-pain-sesame"
+        },
+        {
+          "name": "بيتي بان بالشوفان",
+          "price": "20",
+          "unit": "باكيت",
+          "photo": "petit-pain-oat"
+        },
+        {
+          "name": "بيتي بان بالحبة الكاملة",
+          "price": "20",
+          "unit": "باكيت",
+          "photo": "petit-pain-wholegrain"
+        }
+      ]
     },
     {
-     "name": "باتيه (جبنة وزيتون-شيكولاتة)",
-     "price": "20",
-     "unit": "قطعة",
-     "photo": "patie"
+      "id": "pate-fater",
+      "name": "الباتيه - الفطير",
+      "page": 1,
+      "items": [
+        {
+          "name": "باتيه (جبنة-رومي)",
+          "price": "20",
+          "unit": "قطعة",
+          "photo": "patie"
+        },
+        {
+          "name": "باتيه (جبنة وزيتون-شيكولاتة)",
+          "price": "20",
+          "unit": "قطعة",
+          "photo": "patie"
+        },
+        {
+          "name": "كرواسون (سادة-رومي-هوت دوج)",
+          "price": "20",
+          "unit": "قطعة",
+          "photo": "croissant"
+        },
+        {
+          "name": "رول مكس (جبن وبسطرمة)",
+          "price": "40",
+          "unit": "قطعة",
+          "photo": "roll"
+        },
+        {
+          "name": "رول (جبن وسوسيس)",
+          "price": "40",
+          "unit": "قطعة",
+          "photo": "roll"
+        },
+        {
+          "name": "رول (جبن وخضار)",
+          "price": "30",
+          "unit": "قطعة",
+          "photo": "roll"
+        },
+        {
+          "name": "فطيرة صغيرة",
+          "price": "15",
+          "unit": "قطعة",
+          "photo": "fatera-1"
+        },
+        {
+          "name": "فطيرة وسط",
+          "price": "40",
+          "unit": "قطعة",
+          "photo": "fatera-2"
+        },
+        {
+          "name": "فطيرة كبيرة",
+          "price": "60",
+          "unit": "قطعة",
+          "photo": "fatera-3"
+        },
+        {
+          "name": "فطيرة كبيرة سمن بلدي",
+          "price": "140",
+          "unit": "قطعة",
+          "photo": "fatera-3"
+        }
+      ],
+      "tile_image": "img/sections/pate-fater.jpg"
     },
     {
-     "name": "كرواسون (سادة-رومي-هوت دوج)",
-     "price": "20",
-     "unit": "قطعة",
-     "photo": "croissant"
+      "id": "qors",
+      "name": "القرص",
+      "page": 1,
+      "items": [
+        {
+          "name": "قرص (عجوة-سكر وقرفة)",
+          "price": "8",
+          "unit": "قطعة"
+        },
+        {
+          "name": "قرص (مضفر-سميط)",
+          "price": "8",
+          "unit": "قطعة"
+        },
+        {
+          "name": "قرص بالزبدة (سادة-شمر ووينسون)",
+          "price": "8",
+          "unit": "قطعة"
+        }
+      ],
+      "tile_image": "img/sections/qors.jpg"
     },
     {
-     "name": "رول مكس (جبن وبسطرمة)",
-     "price": "40",
-     "unit": "قطعة",
-     "photo": "roll"
+      "id": "dessert",
+      "name": "الديزرت",
+      "page": 1,
+      "items": [
+        {
+          "name": "ميني دوناتس",
+          "price": "220",
+          "unit": "كيلو",
+          "photo": "donut"
+        },
+        {
+          "name": "ميني دونت بامبوليني",
+          "price": "220",
+          "unit": "كيلو"
+        },
+        {
+          "name": "ميني اكلير (كاستر-نوتيلا)",
+          "price": "220",
+          "unit": "كيلو",
+          "photo": "eclair"
+        },
+        {
+          "name": "ميني سينابون صوصات",
+          "price": "220",
+          "unit": "كيلو",
+          "photo": "cinnamon-iced"
+        },
+        {
+          "name": "ميني سينابون قرفه وسكر",
+          "price": "220",
+          "unit": "كيلو",
+          "photo": "cinnamon-plain"
+        },
+        {
+          "name": "ميني دنش",
+          "price": "220",
+          "unit": "كيلو"
+        },
+        {
+          "name": "ميني كرواسون نوتيلا",
+          "price": "220",
+          "unit": "كيلو",
+          "photo": "croissant"
+        },
+        {
+          "name": "ميني كرواسون شوكلت شيبس",
+          "price": "220",
+          "unit": "كيلو",
+          "photo": "croissant"
+        },
+        {
+          "name": "اكلير",
+          "price": "25",
+          "unit": "قطعة",
+          "photo": "eclair"
+        },
+        {
+          "name": "قطعة دوناتس",
+          "price": "20",
+          "unit": "قطعة",
+          "photo": "donut"
+        },
+        {
+          "name": "قطعة دونت محشي كبير",
+          "price": "30",
+          "unit": "قطعة"
+        }
+      ],
+      "tile_image": "img/sections/dessert.jpg"
     },
     {
-     "name": "رول (جبن وسوسيس)",
-     "price": "40",
-     "unit": "قطعة",
-     "photo": "roll"
+      "id": "whole-grains",
+      "name": "قسم الحبوب الكاملة",
+      "page": 1,
+      "items": [
+        {
+          "name": "ميني باتيه سوسيس",
+          "price": "250",
+          "unit": "كيلو",
+          "photo": "mini-patie-sausage"
+        },
+        {
+          "name": "ميني باتيه جبنة كيري وبسطرمة",
+          "price": "250",
+          "unit": "كيلو"
+        },
+        {
+          "name": "ميني باتيه مكس جبن",
+          "price": "250",
+          "unit": "كيلو",
+          "photo": "mini-patie-white-cheese"
+        },
+        {
+          "name": "ميني بيتزا مكس جبن",
+          "price": "250",
+          "unit": "كيلو",
+          "photo": "mini-pizza"
+        },
+        {
+          "name": "ميني باتيه سادة",
+          "price": "250",
+          "unit": "كيلو"
+        },
+        {
+          "name": "بوريك جبنة بيضاء",
+          "price": "250",
+          "unit": "كيلو"
+        },
+        {
+          "name": "بوريك جبنه رومي",
+          "price": "250",
+          "unit": "كيلو"
+        },
+        {
+          "name": "ميني ساندوتش جبن",
+          "price": "250",
+          "unit": "كيلو"
+        },
+        {
+          "name": "منين سادة حبوب كاملة",
+          "price": "190",
+          "unit": "كيلو",
+          "photo": "wg-minin-plain"
+        },
+        {
+          "name": "منين شوفان-منين تمر",
+          "price": "190",
+          "unit": "كيلو",
+          "photo": "wg-minin-oat"
+        },
+        {
+          "name": "ملفوف تمر",
+          "price": "190",
+          "unit": "كيلو"
+        },
+        {
+          "name": "شرايح حبة كاملة سادة",
+          "price": "190",
+          "unit": "كيلو",
+          "photo": "sliced-loaf"
+        },
+        {
+          "name": "شرايح كتان-شرايح شعير",
+          "price": "190",
+          "unit": "كيلو",
+          "photo": "sliced-loaf"
+        },
+        {
+          "name": "شرايح حبوب كاملة (السبع حبات)",
+          "price": "190",
+          "unit": "كيلو",
+          "photo": "sliced-loaf"
+        },
+        {
+          "name": "شرايح سن",
+          "price": "190",
+          "unit": "كيلو",
+          "photo": "sliced-loaf"
+        },
+        {
+          "name": "بسكويت العيد حبة كاملة",
+          "price": "250",
+          "unit": "كيلو"
+        },
+        {
+          "name": "كوكيز حبة كاملة شوكليت شيبس",
+          "price": "250",
+          "unit": "كيلو"
+        },
+        {
+          "name": "مكس دايت طبق (مشكل بسكويت)",
+          "price": "220",
+          "unit": "كيلو"
+        },
+        {
+          "name": "باتون حبة كاملة-باتون شوفان",
+          "price": "140",
+          "unit": "كيلو",
+          "photo": "wg-baton-oat"
+        },
+        {
+          "name": "بقسماط شوفان",
+          "price": "170",
+          "unit": "كيلو"
+        },
+        {
+          "name": "بقسماط سادة حبة كاملة",
+          "price": "170",
+          "unit": "كيلو"
+        }
+      ],
+      "tile_image": "img/sections/whole-grains.jpg"
     },
     {
-     "name": "رول (جبن وخضار)",
-     "price": "30",
-     "unit": "قطعة",
-     "photo": "roll"
+      "id": "boxes",
+      "name": "بوكسات مخبوزات النادي",
+      "page": 1,
+      "items": [
+        {
+          "name": "ميكس حادق 1 كجم",
+          "price": "220",
+          "unit": "بوكس"
+        },
+        {
+          "name": "ميكس حلو 1 كجم",
+          "price": "220",
+          "unit": "بوكس"
+        },
+        {
+          "name": "ميكس حلو وحادق 1,5 كجم",
+          "price": "330",
+          "unit": "بوكس"
+        }
+      ]
     },
     {
-     "name": "فطيرة صغيرة",
-     "price": "15",
-     "unit": "قطعة",
-     "photo": "fatera-1"
+      "id": "pastries",
+      "name": "المعجنات",
+      "page": 2,
+      "items": [
+        {
+          "name": "ساليزون مكس جبن",
+          "price": "220",
+          "unit": "كيلو",
+          "photo": "salizon-cheese-mix"
+        },
+        {
+          "name": "ساليزون لانشون وجبنة",
+          "price": "220",
+          "unit": "كيلو"
+        },
+        {
+          "name": "ساليزون تونة - شاورما",
+          "price": "450",
+          "unit": "كيلو"
+        },
+        {
+          "name": "ساليزون روز بيف-ستربس",
+          "price": "450",
+          "unit": "كيلو"
+        },
+        {
+          "name": "ساليزون تركي مدخن",
+          "price": "450",
+          "unit": "كيلو"
+        },
+        {
+          "name": "مناقيش لحوم (بسطرمة-سوسيس)",
+          "price": "220",
+          "unit": "كيلو",
+          "photo": "manaqish-lahm"
+        },
+        {
+          "name": "بوريك رومي-شيدر",
+          "price": "220",
+          "unit": "كيلو",
+          "photo": "borek-romi-cheddar"
+        },
+        {
+          "name": "بوريك جبنة بيضاء",
+          "price": "220",
+          "unit": "كيلو",
+          "photo": "borek-white-cheese"
+        },
+        {
+          "name": "ميني باتيه جبنة-جبنة وزيتون",
+          "price": "220",
+          "unit": "كيلو",
+          "photo": "mini-patie-white-cheese"
+        },
+        {
+          "name": "ميني باتيه جبنة وزعتر",
+          "price": "220",
+          "unit": "كيلو"
+        },
+        {
+          "name": "ميني باتيه سوسيس",
+          "price": "220",
+          "unit": "كيلو",
+          "photo": "mini-patie-sausage"
+        },
+        {
+          "name": "ميني بيتزا جبن وخضار",
+          "price": "220",
+          "unit": "كيلو",
+          "photo": "mini-pizza"
+        },
+        {
+          "name": "ميني باتيه حشو أطراف",
+          "price": "220",
+          "unit": "كيلو",
+          "photo": "mini-patie-stuffed"
+        },
+        {
+          "name": "سنفورة كيري",
+          "price": "220",
+          "unit": "كيلو"
+        },
+        {
+          "name": "سنفورة لحوم (ستربس-سوسيس)",
+          "price": "380",
+          "unit": "كيلو"
+        },
+        {
+          "name": "سنفورة لحوم بسطرمة",
+          "price": "380",
+          "unit": "كيلو"
+        },
+        {
+          "name": "بيتزا صاج تونة-ستربس",
+          "price": "360",
+          "unit": "كيلو"
+        },
+        {
+          "name": "بيتزا صاج سوسيس- بسطرمة",
+          "price": "360",
+          "unit": "كيلو"
+        },
+        {
+          "name": "لبنة شاورما-سوسيس-بسطرمة",
+          "price": "40",
+          "unit": "قطعة"
+        },
+        {
+          "name": "قشطلة سادة-عجوة",
+          "price": "220",
+          "unit": "كيلو"
+        },
+        {
+          "name": "قشطلة ملبن - جبنة",
+          "price": "220",
+          "unit": "كيلو"
+        }
+      ],
+      "tile_image": "img/sections/pastries.jpg"
     },
     {
-     "name": "فطيرة وسط",
-     "price": "40",
-     "unit": "قطعة",
-     "photo": "fatera-2"
+      "id": "baqsmat",
+      "name": "البقسماط",
+      "page": 2,
+      "items": [
+        {
+          "name": "بقسماط سمسم",
+          "price": "140",
+          "unit": "كيلو"
+        },
+        {
+          "name": "بقسماط سادة",
+          "price": "140",
+          "unit": "كيلو"
+        },
+        {
+          "name": "بقسماط حبة البركة",
+          "price": "140",
+          "unit": "كيلو"
+        },
+        {
+          "name": "بقسماط حرف (s)",
+          "price": "160",
+          "unit": "كيلو"
+        },
+        {
+          "name": "باتون ساليه",
+          "price": "160",
+          "unit": "كيلو",
+          "photo": "wg-baton-oat"
+        },
+        {
+          "name": "باتون قرفةوسكر",
+          "price": "160",
+          "unit": "كيلو",
+          "photo": "wg-baton-oat"
+        },
+        {
+          "name": "باتون رومي",
+          "price": "180",
+          "unit": "كيلو",
+          "photo": "wg-baton-oat"
+        },
+        {
+          "name": "باتون ساليه حلواني",
+          "price": "180",
+          "unit": "كيلو",
+          "photo": "wg-baton-oat"
+        },
+        {
+          "name": "شرائح رومي-بركة-سبايسي",
+          "price": "170",
+          "unit": "كيلو",
+          "photo": "sliced-loaf"
+        },
+        {
+          "name": "فايش شامي صعيدي",
+          "price": "170",
+          "unit": "كيلو",
+          "photo": "fayesh"
+        },
+        {
+          "name": "برزيانة",
+          "price": "140",
+          "unit": "كيلو"
+        },
+        {
+          "name": "محلب",
+          "price": "140",
+          "unit": "كيلو"
+        },
+        {
+          "name": "بلمية (سكر-سكر وقرفة)",
+          "price": "220",
+          "unit": "كيلو"
+        }
+      ],
+      "tile_image": "img/sections/baqsmat.jpg"
     },
     {
-     "name": "فطيرة كبيرة",
-     "price": "60",
-     "unit": "قطعة",
-     "photo": "fatera-3"
+      "id": "biscuits",
+      "name": "البسكويت",
+      "page": 2,
+      "items": [
+        {
+          "name": "بسكويت فانيليا-برتقال",
+          "price": "220",
+          "unit": "كيلو"
+        },
+        {
+          "name": "بسكويت نشادر-شيكولاتة",
+          "price": "220",
+          "unit": "كيلو"
+        },
+        {
+          "name": "بسكويت برازق - تمر",
+          "price": "220",
+          "unit": "كيلو"
+        },
+        {
+          "name": "كوكيز",
+          "price": "220",
+          "unit": "كيلو",
+          "desc": "مزيج فاخر من الكوكيز المتنوع بنكهات متعددة.",
+          "photo": "cookie-mixedbox-clean"
+        },
+        {
+          "name": "كوكيز ألماني",
+          "price": "260",
+          "unit": "كيلو"
+        },
+        {
+          "name": "معمول تمر",
+          "price": "220",
+          "unit": "كيلو"
+        },
+        {
+          "name": "بسكويت شطرنج",
+          "price": "260",
+          "unit": "كيلو"
+        },
+        {
+          "name": "بسكويت قهوة-قرفة",
+          "price": "220",
+          "unit": "كيلو"
+        },
+        {
+          "name": "بسكويت لوكس",
+          "price": "270",
+          "unit": "كيلو"
+        },
+        {
+          "name": "سابليه-تارت",
+          "price": "360",
+          "unit": "كيلو"
+        },
+        {
+          "name": "بتي فور",
+          "price": "300",
+          "unit": "كيلو",
+          "photo": "cookies-box"
+        },
+        {
+          "name": "كحك العيد",
+          "price": "240",
+          "unit": "كيلو"
+        },
+        {
+          "name": "غريبة سادة",
+          "price": "270",
+          "unit": "كيلو"
+        },
+        {
+          "name": "غريبة مكسرات",
+          "price": "300",
+          "unit": "كيلو"
+        },
+        {
+          "name": "قراقيش (سادة-شمر-ينسون)",
+          "price": "190",
+          "unit": "كيلو"
+        },
+        {
+          "name": "كعب غزال (ملبن-عجوة)",
+          "price": "180",
+          "unit": "كيلو"
+        },
+        {
+          "name": "منين (ملبن-عجوة)",
+          "price": "180",
+          "unit": "كيلو",
+          "photo": "wg-minin-plain"
+        },
+        {
+          "name": "قراقيش سمنة بلدي سادة",
+          "price": "240",
+          "unit": "كيلو"
+        },
+        {
+          "name": "قراقيش سمنة بلدي شمر وينسون",
+          "price": "240",
+          "unit": "كيلو"
+        }
+      ],
+      "print_name": "البسكوت",
+      "tile_image": "img/sections/biscuits.jpg"
     },
     {
-     "name": "فطيرة كبيرة سمن بلدي",
-     "price": "140",
-     "unit": "قطعة",
-     "photo": "fatera-3"
+      "id": "cake",
+      "name": "الكيك",
+      "page": 2,
+      "items": [
+        {
+          "name": "كيك فانيليا-برتقال-شيكولاتة",
+          "price": "180",
+          "unit": "كيلو"
+        },
+        {
+          "name": "كيك ذرة-هوهوز",
+          "price": "180",
+          "unit": "كيلو"
+        },
+        {
+          "name": "كب كيك شيكولاتة-توت",
+          "price": "15",
+          "unit": "قطعة",
+          "photo": "cupcake"
+        },
+        {
+          "name": "كب كيك فانيليا-ريد فيليت",
+          "price": "15",
+          "unit": "قطعة",
+          "photo": "cupcake"
+        },
+        {
+          "name": "انجلش كيك",
+          "price": "70",
+          "unit": "قطعة"
+        }
+      ],
+      "tile_image": "img/sections/cake.jpg"
     }
-   ],
-   "tile_image": "img/sections/pate-fater.jpg"
-  },
-  {
-   "id": "qors",
-   "name": "القرص",
-   "page": 1,
-   "items": [
-    {
-     "name": "قرص (عجوة-سكر وقرفة)",
-     "price": "8",
-     "unit": "قطعة"
-    },
-    {
-     "name": "قرص (مضفر-سميط)",
-     "price": "8",
-     "unit": "قطعة"
-    },
-    {
-     "name": "قرص بالزبدة (سادة-شمر ووينسون)",
-     "price": "8",
-     "unit": "قطعة"
-    }
-   ],
-   "tile_image": "img/sections/qors.jpg"
-  },
-  {
-   "id": "dessert",
-   "name": "الديزرت",
-   "page": 1,
-   "items": [
-    {
-     "name": "ميني دوناتس",
-     "price": "220",
-     "unit": "كيلو",
-     "photo": "donut"
-    },
-    {
-     "name": "ميني دونت بامبوليني",
-     "price": "220",
-     "unit": "كيلو"
-    },
-    {
-     "name": "ميني اكلير (كاستر-نوتيلا)",
-     "price": "220",
-     "unit": "كيلو",
-     "photo": "eclair"
-    },
-    {
-     "name": "ميني سينابون صوصات",
-     "price": "220",
-     "unit": "كيلو",
-     "photo": "cinnamon-iced"
-    },
-    {
-     "name": "ميني سينابون قرفه وسكر",
-     "price": "220",
-     "unit": "كيلو",
-     "photo": "cinnamon-plain"
-    },
-    {
-     "name": "ميني دنش",
-     "price": "220",
-     "unit": "كيلو"
-    },
-    {
-     "name": "ميني كرواسون نوتيلا",
-     "price": "220",
-     "unit": "كيلو",
-     "photo": "croissant"
-    },
-    {
-     "name": "ميني كرواسون شوكلت شيبس",
-     "price": "220",
-     "unit": "كيلو",
-     "photo": "croissant"
-    },
-    {
-     "name": "اكلير",
-     "price": "25",
-     "unit": "قطعة",
-     "photo": "eclair"
-    },
-    {
-     "name": "قطعة دوناتس",
-     "price": "20",
-     "unit": "قطعة",
-     "photo": "donut"
-    },
-    {
-     "name": "قطعة دونت محشي كبير",
-     "price": "30",
-     "unit": "قطعة"
-    }
-   ],
-   "tile_image": "img/sections/dessert.jpg"
-  },
-  {
-   "id": "whole-grains",
-   "name": "قسم الحبوب الكاملة",
-   "page": 1,
-   "items": [
-    {
-     "name": "ميني باتيه سوسيس",
-     "price": "250",
-     "unit": "كيلو",
-     "photo": "mini-patie-sausage"
-    },
-    {
-     "name": "ميني باتيه جبنة كيري وبسطرمة",
-     "price": "250",
-     "unit": "كيلو"
-    },
-    {
-     "name": "ميني باتيه مكس جبن",
-     "price": "250",
-     "unit": "كيلو",
-     "photo": "mini-patie-white-cheese"
-    },
-    {
-     "name": "ميني بيتزا مكس جبن",
-     "price": "250",
-     "unit": "كيلو",
-     "photo": "mini-pizza"
-    },
-    {
-     "name": "ميني باتيه سادة",
-     "price": "250",
-     "unit": "كيلو"
-    },
-    {
-     "name": "بوريك جبنة بيضاء",
-     "price": "250",
-     "unit": "كيلو"
-    },
-    {
-     "name": "بوريك جبنه رومي",
-     "price": "250",
-     "unit": "كيلو"
-    },
-    {
-     "name": "ميني ساندوتش جبن",
-     "price": "250",
-     "unit": "كيلو"
-    },
-    {
-     "name": "منين سادة حبوب كاملة",
-     "price": "190",
-     "unit": "كيلو",
-     "photo": "wg-minin-plain"
-    },
-    {
-     "name": "منين شوفان-منين تمر",
-     "price": "190",
-     "unit": "كيلو",
-     "photo": "wg-minin-oat"
-    },
-    {
-     "name": "ملفوف تمر",
-     "price": "190",
-     "unit": "كيلو"
-    },
-    {
-     "name": "شرايح حبة كاملة سادة",
-     "price": "190",
-     "unit": "كيلو",
-     "photo": "sliced-loaf"
-    },
-    {
-     "name": "شرايح كتان-شرايح شعير",
-     "price": "190",
-     "unit": "كيلو",
-     "photo": "sliced-loaf"
-    },
-    {
-     "name": "شرايح حبوب كاملة (السبع حبات)",
-     "price": "190",
-     "unit": "كيلو",
-     "photo": "sliced-loaf"
-    },
-    {
-     "name": "شرايح سن",
-     "price": "190",
-     "unit": "كيلو",
-     "photo": "sliced-loaf"
-    },
-    {
-     "name": "بسكويت العيد حبة كاملة",
-     "price": "250",
-     "unit": "كيلو"
-    },
-    {
-     "name": "كوكيز حبة كاملة شوكليت شيبس",
-     "price": "250",
-     "unit": "كيلو"
-    },
-    {
-     "name": "مكس دايت طبق (مشكل بسكويت)",
-     "price": "220",
-     "unit": "كيلو"
-    },
-    {
-     "name": "باتون حبة كاملة-باتون شوفان",
-     "price": "140",
-     "unit": "كيلو",
-     "photo": "wg-baton-oat"
-    },
-    {
-     "name": "بقسماط شوفان",
-     "price": "170",
-     "unit": "كيلو"
-    },
-    {
-     "name": "بقسماط سادة حبة كاملة",
-     "price": "170",
-     "unit": "كيلو"
-    }
-   ],
-   "tile_image": "img/sections/whole-grains.jpg"
-  },
-  {
-   "id": "boxes",
-   "name": "بوكسات مخبوزات النادي",
-   "page": 1,
-   "items": [
-    {
-     "name": "ميكس حادق 1 كجم",
-     "price": "220",
-     "unit": "بوكس"
-    },
-    {
-     "name": "ميكس حلو 1 كجم",
-     "price": "220",
-     "unit": "بوكس"
-    },
-    {
-     "name": "ميكس حلو وحادق 1,5 كجم",
-     "price": "330",
-     "unit": "بوكس"
-    }
-   ]
-  },
-  {
-   "id": "pastries",
-   "name": "المعجنات",
-   "page": 2,
-   "items": [
-    {
-     "name": "ساليزون مكس جبن",
-     "price": "220",
-     "unit": "كيلو",
-     "photo": "salizon-cheese-mix"
-    },
-    {
-     "name": "ساليزون لانشون وجبنة",
-     "price": "220",
-     "unit": "كيلو"
-    },
-    {
-     "name": "ساليزون تونة - شاورما",
-     "price": "450",
-     "unit": "كيلو"
-    },
-    {
-     "name": "ساليزون روز بيف-ستربس",
-     "price": "450",
-     "unit": "كيلو"
-    },
-    {
-     "name": "ساليزون تركي مدخن",
-     "price": "450",
-     "unit": "كيلو"
-    },
-    {
-     "name": "مناقيش لحوم (بسطرمة-سوسيس)",
-     "price": "220",
-     "unit": "كيلو",
-     "photo": "manaqish-lahm"
-    },
-    {
-     "name": "بوريك رومي-شيدر",
-     "price": "220",
-     "unit": "كيلو",
-     "photo": "borek-romi-cheddar"
-    },
-    {
-     "name": "بوريك جبنة بيضاء",
-     "price": "220",
-     "unit": "كيلو",
-     "photo": "borek-white-cheese"
-    },
-    {
-     "name": "ميني باتيه جبنة-جبنة وزيتون",
-     "price": "220",
-     "unit": "كيلو",
-     "photo": "mini-patie-white-cheese"
-    },
-    {
-     "name": "ميني باتيه جبنة وزعتر",
-     "price": "220",
-     "unit": "كيلو"
-    },
-    {
-     "name": "ميني باتيه سوسيس",
-     "price": "220",
-     "unit": "كيلو",
-     "photo": "mini-patie-sausage"
-    },
-    {
-     "name": "ميني بيتزا جبن وخضار",
-     "price": "220",
-     "unit": "كيلو",
-     "photo": "mini-pizza"
-    },
-    {
-     "name": "ميني باتيه حشو أطراف",
-     "price": "220",
-     "unit": "كيلو",
-     "photo": "mini-patie-stuffed"
-    },
-    {
-     "name": "سنفورة كيري",
-     "price": "220",
-     "unit": "كيلو"
-    },
-    {
-     "name": "سنفورة لحوم (ستربس-سوسيس)",
-     "price": "380",
-     "unit": "كيلو"
-    },
-    {
-     "name": "سنفورة لحوم بسطرمة",
-     "price": "380",
-     "unit": "كيلو"
-    },
-    {
-     "name": "بيتزا صاج تونة-ستربس",
-     "price": "360",
-     "unit": "كيلو"
-    },
-    {
-     "name": "بيتزا صاج سوسيس- بسطرمة",
-     "price": "360",
-     "unit": "كيلو"
-    },
-    {
-     "name": "لبنة شاورما-سوسيس-بسطرمة",
-     "price": "40",
-     "unit": "قطعة"
-    },
-    {
-     "name": "قشطلة سادة-عجوة",
-     "price": "220",
-     "unit": "كيلو"
-    },
-    {
-     "name": "قشطلة ملبن - جبنة",
-     "price": "220",
-     "unit": "كيلو"
-    }
-   ],
-   "tile_image": "img/sections/pastries.jpg"
-  },
-  {
-   "id": "baqsmat",
-   "name": "البقسماط",
-   "page": 2,
-   "items": [
-    {
-     "name": "بقسماط سمسم",
-     "price": "140",
-     "unit": "كيلو"
-    },
-    {
-     "name": "بقسماط سادة",
-     "price": "140",
-     "unit": "كيلو"
-    },
-    {
-     "name": "بقسماط حبة البركة",
-     "price": "140",
-     "unit": "كيلو"
-    },
-    {
-     "name": "بقسماط حرف (s)",
-     "price": "160",
-     "unit": "كيلو"
-    },
-    {
-     "name": "باتون ساليه",
-     "price": "160",
-     "unit": "كيلو",
-     "photo": "wg-baton-oat"
-    },
-    {
-     "name": "باتون قرفةوسكر",
-     "price": "160",
-     "unit": "كيلو",
-     "photo": "wg-baton-oat"
-    },
-    {
-     "name": "باتون رومي",
-     "price": "180",
-     "unit": "كيلو",
-     "photo": "wg-baton-oat"
-    },
-    {
-     "name": "باتون ساليه حلواني",
-     "price": "180",
-     "unit": "كيلو",
-     "photo": "wg-baton-oat"
-    },
-    {
-     "name": "شرائح رومي-بركة-سبايسي",
-     "price": "170",
-     "unit": "كيلو",
-     "photo": "sliced-loaf"
-    },
-    {
-     "name": "فايش شامي صعيدي",
-     "price": "170",
-     "unit": "كيلو",
-     "photo": "fayesh"
-    },
-    {
-     "name": "برزيانة",
-     "price": "140",
-     "unit": "كيلو"
-    },
-    {
-     "name": "محلب",
-     "price": "140",
-     "unit": "كيلو"
-    },
-    {
-     "name": "بلمية (سكر-سكر وقرفة)",
-     "price": "220",
-     "unit": "كيلو"
-    }
-   ],
-   "tile_image": "img/sections/baqsmat.jpg"
-  },
-  {
-   "id": "biscuits",
-   "name": "البسكويت",
-   "page": 2,
-   "items": [
-    {
-     "name": "بسكويت فانيليا-برتقال",
-     "price": "220",
-     "unit": "كيلو"
-    },
-    {
-     "name": "بسكويت نشادر-شيكولاتة",
-     "price": "220",
-     "unit": "كيلو"
-    },
-    {
-     "name": "بسكويت برازق - تمر",
-     "price": "220",
-     "unit": "كيلو"
-    },
-    {
-     "name": "كوكيز",
-     "price": "220",
-     "unit": "كيلو",
-     "desc": "مزيج فاخر من الكوكيز المتنوع بنكهات متعددة.",
-     "photo": "cookie-mixedbox-clean"
-    },
-    {
-     "name": "كوكيز ألماني",
-     "price": "260",
-     "unit": "كيلو"
-    },
-    {
-     "name": "معمول تمر",
-     "price": "220",
-     "unit": "كيلو"
-    },
-    {
-     "name": "بسكويت شطرنج",
-     "price": "260",
-     "unit": "كيلو"
-    },
-    {
-     "name": "بسكويت قهوة-قرفة",
-     "price": "220",
-     "unit": "كيلو"
-    },
-    {
-     "name": "بسكويت لوكس",
-     "price": "270",
-     "unit": "كيلو"
-    },
-    {
-     "name": "سابليه-تارت",
-     "price": "360",
-     "unit": "كيلو"
-    },
-    {
-     "name": "بتي فور",
-     "price": "300",
-     "unit": "كيلو",
-     "photo": "cookies-box"
-    },
-    {
-     "name": "كحك العيد",
-     "price": "240",
-     "unit": "كيلو"
-    },
-    {
-     "name": "غريبة سادة",
-     "price": "270",
-     "unit": "كيلو"
-    },
-    {
-     "name": "غريبة مكسرات",
-     "price": "300",
-     "unit": "كيلو"
-    },
-    {
-     "name": "قراقيش (سادة-شمر-ينسون)",
-     "price": "190",
-     "unit": "كيلو"
-    },
-    {
-     "name": "كعب غزال (ملبن-عجوة)",
-     "price": "180",
-     "unit": "كيلو"
-    },
-    {
-     "name": "منين (ملبن-عجوة)",
-     "price": "180",
-     "unit": "كيلو",
-     "photo": "wg-minin-plain"
-    },
-    {
-     "name": "قراقيش سمنة بلدي سادة",
-     "price": "240",
-     "unit": "كيلو"
-    },
-    {
-     "name": "قراقيش سمنة بلدي شمر وينسون",
-     "price": "240",
-     "unit": "كيلو"
-    }
-   ],
-   "print_name": "البسكوت",
-   "tile_image": "img/sections/biscuits.jpg"
-  },
-  {
-   "id": "cake",
-   "name": "الكيك",
-   "page": 2,
-   "items": [
-    {
-     "name": "كيك فانيليا-برتقال-شيكولاتة",
-     "price": "180",
-     "unit": "كيلو"
-    },
-    {
-     "name": "كيك ذرة-هوهوز",
-     "price": "180",
-     "unit": "كيلو"
-    },
-    {
-     "name": "كب كيك شيكولاتة-توت",
-     "price": "15",
-     "unit": "قطعة",
-     "photo": "cupcake"
-    },
-    {
-     "name": "كب كيك فانيليا-ريد فيليت",
-     "price": "15",
-     "unit": "قطعة",
-     "photo": "cupcake"
-    },
-    {
-     "name": "انجلش كيك",
-     "price": "70",
-     "unit": "قطعة"
-    }
-   ],
-   "tile_image": "img/sections/cake.jpg"
-  }
- ]
+  ]
 }
