@@ -138,7 +138,7 @@
       sBack=document.getElementById('searchBack'),sInput=document.getElementById('searchInput'),
       sClear=document.getElementById('searchClear'),sGo=document.getElementById('searchGo'),
       sBody=document.getElementById('searchBody');
-  var UNIT_MARK={'قطعة':'/قطعة','بوكس':'/بوكس','كيلو':'/كجم'};
+  var UNIT_MARK={'قطعة':'/قطعة','بوكس':'/بوكس','كيلو':'/كجم','باكيت':'/باكيت'};
 
   /* people type the same Arabic word four different ways; fold them together */
   function norm(x){

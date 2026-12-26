@@ -30,7 +30,7 @@ def unit_of(item):
     return item.get("unit", "قطعة")
 
 
-UNIT_MARK = {"قطعة": "/قطعة", "بوكس": "/بوكس", "كيلو": "/كجم"}
+UNIT_MARK = {"قطعة": "/قطعة", "بوكس": "/بوكس", "كيلو": "/كجم", "باكيت": "/باكيت"}
 
 
 def half_up(x):
@@ -447,7 +447,13 @@ def write_md(sections):
     lines.append("منسوخ حرفياً من صفحتي المنيو المطبوع. الأسعار أرقام فقط كما هي مطبوعة، بدون عملة.")
     lines.append("")
     total = 0
+    printed = 0
     for sec in sections:
+        if "page" not in sec:
+            # الفينو and anything else that is not on the printed pages: the site has it,
+            # this text copy stays a copy of the printed menu
+            continue
+        printed += 1
         lines.append("## %s" % sec.get("print_name", sec["name"]))
         lines.append("")
         lines.append("_(صفحة %d)_" % sec["page"])
@@ -459,7 +465,7 @@ def write_md(sections):
             lines.append("- %s — %s" % (it["name"], it["price"]))
             total += 1
         lines.append("")
-    lines.append("الإجمالي: %d صنف في %d أقسام." % (total, len(sections)))
+    lines.append("الإجمالي: %d صنف في %d أقسام." % (total, printed))
     (ROOT / "data" / "menu.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return total
 
@@ -480,7 +486,8 @@ def main():
     INDEX.write_text(doc, encoding="utf-8")
 
     total = write_md(sections)
-    print("sections:", len(sections), "items:", total)
+    on_site = sum(len(s["items"]) for s in sections)
+    print("sections:", len(sections), "items:", on_site, "(printed copy:", total, ")")
 
 
 if __name__ == "__main__":
