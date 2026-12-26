@@ -7,7 +7,8 @@
   var cartEl=document.getElementById('cart'),cartBack=document.getElementById('cartBack'),
       cartBg=document.getElementById('cartBg'),cartSheet=document.getElementById('cartSheet');
   var fab=document.getElementById('cartBar'),fabN=document.getElementById('cartN'),fabT=document.getElementById('cartT');
-  var linesEl=document.getElementById('cartLines'),totalEl=document.getElementById('cartTotal');
+  var linesEl=document.getElementById('cartLines'),totalEl=document.getElementById('cartTotal'),
+      weightsNote=document.getElementById('weightsNote');
   var step1=document.getElementById('step1'),step2=document.getElementById('step2'),
       stepper=document.getElementById('stepper'),primary=document.getElementById('primaryBtn'),
       cartTitle=document.getElementById('cartTitle');
@@ -329,6 +330,12 @@
       linesEl.innerHTML=h;
     }
     totalEl.textContent=total()+' \u062c.\u0645';
+    /* the weight note only belongs in a cart that actually holds something sold by weight */
+    if(weightsNote){
+      var weighed=false;
+      cart.forEach(function(l){if(ITEMS[l.k]&&ITEMS[l.k].unit==='\u0643\u064a\u0644\u0648')weighed=true;});
+      weightsNote.hidden=!weighed;
+    }
     syncPrimaryAvailability();
   }
   var lastN=0;
