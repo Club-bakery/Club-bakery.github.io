@@ -175,13 +175,32 @@ function delOrders_(b) {
   var ids = b.ids;
   if (Object.prototype.toString.call(ids) !== '[object Array]') ids = b.id ? [String(b.id)] : [];
   ids = ids.map(function (x) { return String(x); }).filter(function (x) { return x; });
-  if (!ids.length) return json_({ ok: false, e: 'ids' });
+  // match: صفوف اتكتبت قبل ما عمود «معرّف» يبقى موجود، فبتتمسح بوقتها وفرعها
+  var mt = [];
+  if (Object.prototype.toString.call(b.match) === '[object Array]') {
+    for (var m = 0; m < b.match.length; m++) {
+      var mm = b.match[m];
+      var ts = mm ? Date.parse(mm.ts) : 0;
+      if (ts) mt.push({ ts: ts, b: String(mm.b || '') });
+    }
+  }
+  if (!ids.length && !mt.length) return json_({ ok: false, e: 'ids' });
 
   var sh = sheet_();
   var removed = 0;
   for (var r = sh.getLastRow(); r >= 2; r--) {
     var id = String(sh.getRange(r, 8).getValue() || '');
-    if (ids.indexOf(id) >= 0) { sh.deleteRow(r); removed++; }
+    var hit = id ? ids.indexOf(id) >= 0 : false;
+    if (!hit && !id && mt.length) {
+      var c1 = sh.getRange(r, 1).getValue();
+      var ms = (c1 instanceof Date) ? c1.getTime() : Date.parse(c1);
+      var br = String(sh.getRange(r, 3).getValue() || '');
+      for (var j = 0; j < mt.length; j++) {
+        if (mt[j].b && mt[j].b !== br) continue;
+        if (ms && Math.abs(ms - mt[j].ts) <= 3000) { hit = true; break; }
+      }
+    }
+    if (hit) { sh.deleteRow(r); removed++; }
   }
   return json_({ ok: true, removed: removed });
 }
