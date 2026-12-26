@@ -1099,4 +1099,21 @@
     if(drawerEl.classList.contains('on')){closeDrawer();return;}
     closePanel();
   });
+
+  /* one visit per device per day: a single fire-and-forget ping, and nothing stored about the visitor */
+  function countVisit(){
+    try{
+      var d=new Date(),key='cb_v_'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+      try{if(localStorage.getItem(key))return;}catch(e){}
+      orderEndpoint().then(function(url){
+        if(!url)return;
+        try{
+          fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'visit'}),keepalive:true})
+            .then(function(){try{localStorage.setItem(key,'1');}catch(e){}})
+            .catch(function(){});
+        }catch(e){}
+      }).catch(function(){});
+    }catch(e){}
+  }
+  countVisit();
 })();
