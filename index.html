@@ -2024,6 +2024,7 @@ body.tab-hidden .offers-track{animation-play-state:paused}
     <div class="cart-foot">
       <p class="foot-note">إجمالي المنتجات غير شامل خدمة التوصيل، الفرع هو اللي بيحددها.</p>
       <p class="foot-note" id="weightsNote" hidden>الأوزان قابلة للزيادة</p>
+      <p class="foot-note" id="weightFinalNote" hidden>الوزن النهائي بيتحدد في الفرع وقت التجهيز، والمبلغ ممكن يفرق شوية.</p>
       <div class="footrow">
         <div class="ft"><span>الإجمالي</span><b id="cartTotal">0</b></div>
         <button type="button" class="primary" id="primaryBtn">متابعة الطلب</button>
@@ -2066,7 +2067,8 @@ body.tab-hidden .offers-track{animation-play-state:paused}
       cartBg=document.getElementById('cartBg'),cartSheet=document.getElementById('cartSheet');
   var fab=document.getElementById('cartBar'),fabN=document.getElementById('cartN'),fabT=document.getElementById('cartT');
   var linesEl=document.getElementById('cartLines'),totalEl=document.getElementById('cartTotal'),
-      weightsNote=document.getElementById('weightsNote');
+      weightsNote=document.getElementById('weightsNote'),
+      weightFinalNote=document.getElementById('weightFinalNote');
   var step1=document.getElementById('step1'),step2=document.getElementById('step2'),
       stepper=document.getElementById('stepper'),primary=document.getElementById('primaryBtn'),
       cartTitle=document.getElementById('cartTitle');
@@ -2389,11 +2391,10 @@ body.tab-hidden .offers-track{animation-play-state:paused}
     }
     totalEl.textContent=total()+' \u062c.\u0645';
     /* the weight note only belongs in a cart that actually holds something sold by weight */
-    if(weightsNote){
-      var weighed=false;
-      cart.forEach(function(l){if(ITEMS[l.k]&&ITEMS[l.k].unit==='\u0643\u064a\u0644\u0648')weighed=true;});
-      weightsNote.hidden=!weighed;
-    }
+    var weighed=false;
+    cart.forEach(function(l){if(ITEMS[l.k]&&ITEMS[l.k].unit==='\u0643\u064a\u0644\u0648')weighed=true;});
+    if(weightsNote)weightsNote.hidden=!weighed;
+    if(weightFinalNote)weightFinalNote.hidden=!weighed;
     syncPrimaryAvailability();
   }
   var lastN=0;

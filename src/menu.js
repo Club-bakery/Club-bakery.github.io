@@ -8,7 +8,8 @@
       cartBg=document.getElementById('cartBg'),cartSheet=document.getElementById('cartSheet');
   var fab=document.getElementById('cartBar'),fabN=document.getElementById('cartN'),fabT=document.getElementById('cartT');
   var linesEl=document.getElementById('cartLines'),totalEl=document.getElementById('cartTotal'),
-      weightsNote=document.getElementById('weightsNote');
+      weightsNote=document.getElementById('weightsNote'),
+      weightFinalNote=document.getElementById('weightFinalNote');
   var step1=document.getElementById('step1'),step2=document.getElementById('step2'),
       stepper=document.getElementById('stepper'),primary=document.getElementById('primaryBtn'),
       cartTitle=document.getElementById('cartTitle');
@@ -331,11 +332,10 @@
     }
     totalEl.textContent=total()+' \u062c.\u0645';
     /* the weight note only belongs in a cart that actually holds something sold by weight */
-    if(weightsNote){
-      var weighed=false;
-      cart.forEach(function(l){if(ITEMS[l.k]&&ITEMS[l.k].unit==='\u0643\u064a\u0644\u0648')weighed=true;});
-      weightsNote.hidden=!weighed;
-    }
+    var weighed=false;
+    cart.forEach(function(l){if(ITEMS[l.k]&&ITEMS[l.k].unit==='\u0643\u064a\u0644\u0648')weighed=true;});
+    if(weightsNote)weightsNote.hidden=!weighed;
+    if(weightFinalNote)weightFinalNote.hidden=!weighed;
     syncPrimaryAvailability();
   }
   var lastN=0;

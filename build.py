@@ -407,6 +407,7 @@ def cart_block(sections, featured=None):
         '    <div class="cart-foot">\n'
         '      <p class="foot-note">\u0625\u062c\u0645\u0627\u0644\u064a \u0627\u0644\u0645\u0646\u062a\u062c\u0627\u062a \u063a\u064a\u0631 \u0634\u0627\u0645\u0644 \u062e\u062f\u0645\u0629 \u0627\u0644\u062a\u0648\u0635\u064a\u0644\u060c \u0627\u0644\u0641\u0631\u0639 \u0647\u0648 \u0627\u0644\u0644\u064a \u0628\u064a\u062d\u062f\u062f\u0647\u0627.</p>\n'
         '      <p class="foot-note" id="weightsNote" hidden>الأوزان قابلة للزيادة</p>\n'
+        '      <p class="foot-note" id="weightFinalNote" hidden>الوزن النهائي بيتحدد في الفرع وقت التجهيز، والمبلغ ممكن يفرق شوية.</p>\n'
         '      <div class="footrow">\n'
         '        <div class="ft"><span>\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a</span><b id="cartTotal">0</b></div>\n'
         '        <button type="button" class="primary" id="primaryBtn">\u0645\u062a\u0627\u0628\u0639\u0629 \u0627\u0644\u0637\u0644\u0628</button>\n'
