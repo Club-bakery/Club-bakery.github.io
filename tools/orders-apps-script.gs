@@ -418,7 +418,18 @@ function addCode_(b) {
   if (!label) return json_({ ok: false, e: 'label' });
   var list = mgrList_();
   if (list.length >= 20) return json_({ ok: false, e: 'full' });
-  var code = newCode_(list);
+  // كود صاحب المكان ممكن يختار كوده بنفسه (صاحب المكان بس اللي يقدر)
+  var want = String(b.code || '').trim().toUpperCase();
+  var code = '';
+  if (want) {
+    if (!/^[0-9A-Z]{4,12}$/.test(want)) return json_({ ok: false, e: 'code' });
+    for (var i = 0; i < list.length; i++) {
+      if (String(list[i].c).toUpperCase() === want) return json_({ ok: false, e: 'dup' });
+    }
+    code = want;
+  } else {
+    code = newCode_(list);
+  }
   if (!code) return json_({ ok: false, e: 'code' });
   var entry = { c: code, l: label, r: role };
   if (role === 'branch') entry.b = branch;

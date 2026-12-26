@@ -236,14 +236,15 @@ details#ordSteps[open] summary::before{content:'\25B4'}
         <p class="small">كود المدير بيفتح فرعه بس. كود الشريك بيفتح اللوحة كلها زي صاحب المكان. الاتنين مش بيدّوا أي وصول لحساب الموقع نفسه.</p>
       </div>
       <div id="ownerBox">
-      <h2>الكود الطويل (مرة واحدة)</h2>
-      <p>الصق كود الوصول هنا مرة واحدة. الموبايل بيحفظه، ومش هتحتاج تلصقه تاني.</p>
-      <p class="diff">الكود الطويل هو اللي بيسمح للشاشة تعدّل منيو الموقع في حسابك، والباسورد القصير هو اللي بيمنع أي حد يفتح الشاشة من موبايلك.</p>
-      <label for="codeIn">كود الوصول</label>
-      <input id="codeIn" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
-      <button type="button" class="btn" id="codeBtn">حفظ الكود</button>
+      <h2>كود صاحب المكان</h2>
+      <p>اكتب كود صاحب المكان القصير. الموبايل بيحفظه، ومش هتحتاج تكتبه تاني.</p>
+      <p class="diff">لو معاك الكود الطويل (github_pat) بيشتغل هنا برضه. الكود القصير بيدخّلك انت كصاحب المكان، والكود الطويل هو اللي بيسمح للشاشة تعدّل منيو الموقع في حسابك على جيت هاب.</p>
+      <label for="codeIn">كود الدخول</label>
+      <input id="codeIn" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="كودك">
+      <label for="showIn" style="display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:12px;color:var(--gold-dk);font-weight:400"><input type="checkbox" id="showIn" style="width:auto;margin:0"> إظهار اللي بكتبه</label>
+      <button type="button" class="btn" id="codeBtn" style="margin-top:10px">دخول</button>
       <p class="msg" id="codeMsg"></p>
-      <p class="small">الشاشة بتبعت الكود لـ GitHub بس، ومبتعدّلش غير ملف التوفر. لو مسحت بيانات المتصفح هتحتاج تلصق الكود تاني.</p>
+      <p class="small">لو مسحت بيانات المتصفح هتحتاج تكتب الكود تاني.</p>
       </div>
     </div>
   </section>
@@ -672,9 +673,36 @@ details#ordSteps[open] summary::before{content:'\25B4'}
   }
 
   /* code */
+  $('showIn').addEventListener('change',function(){
+    $('codeIn').type=$('showIn').checked?'text':'password';
+  });
+  /* كود صاحب المكان القصير: بيتأكد من الخدمة، وبيبدأ جلسة صاحب المكان من غير كود جيت هَب */
+  function ownerByCode(v){
+    setMsg('codeMsg','بجرب الكود…');
+    $('codeBtn').disabled=true;
+    ordCfgLoad().then(function(u){
+      if(!u)throw new Error('nourl');
+      return mgrCall({a:'who',code:v});
+    }).then(function(d){
+      if(!d||d.ok!==true)throw new Error('bad');
+      if(d.role!=='owner')throw new Error('branch');
+      mgrCode=v;mgrRole='owner';mgrBranch='';isMgr=true;
+      try{localStorage.setItem(K_MGR,v);localStorage.removeItem(K_TOKEN);localStorage.removeItem(K_PW);}catch(e){}
+      token='';pwHash='';
+      $('codeIn').value='';
+      setMsg('codeMsg','');
+      enterMgr();
+    }).catch(function(err){
+      var m=String((err&&err.message)||'');
+      setMsg('codeMsg', m==='branch'?'ده كود مدير فرع. افتح تاب «كود دخول» وادخله هناك.'
+        : m==='nourl'?'الخدمة لسه مش مربوطة. كلّم صاحب المكان.'
+        : 'الكود مش صح. اتأكد منه وجرّب تاني.','bad');
+    }).then(function(){$('codeBtn').disabled=false;});
+  }
   $('codeBtn').addEventListener('click',function(){
     var t=$('codeIn').value.trim();
-    if(!t){setMsg('codeMsg','الصق الكود الأول.','bad');return;}
+    if(!t){setMsg('codeMsg','اكتب الكود الأول.','bad');return;}
+    if(/^[0-9A-Za-z]{4,20}$/.test(t)&&!/^(github_pat_|gh[pousr]_)/i.test(t)){ownerByCode(t.toUpperCase());return;}
     setMsg('codeMsg','بجرب الكود…');
     $('codeBtn').disabled=true;
     fetch(API+'/repos/'+OWNER+'/'+REPO,{headers:{'Authorization':'Bearer '+t,'Accept':'application/vnd.github+json'}})
@@ -1169,10 +1197,11 @@ details#ordSteps[open] summary::before{content:'\25B4'}
     }).catch(function(err){
       var m=String((err&&err.message)||'');
       if(m==='code'||m==='notready'||m==='nourl'){
+        var wasOwner=(mgrRole==='owner');
         try{localStorage.removeItem(K_MGR);}catch(e){}
         mgrCode='';mgrBranch='';mgrRole='';isMgr=false;
         showEntry();
-        setEntryMode('mgr');
+        setEntryMode(wasOwner?'owner':'mgr');
         setMsg('mgrMsg', m==='code'?'الكود مش صح أو اتغير. خد الكود الجديد من صاحب المكان.'
           : m==='notready'?'دخول المديرين لسه مش مفعّل. كلّم صاحب المكان.'
           : 'الخدمة لسه مش مربوطة. كلّم صاحب المكان.','bad');
