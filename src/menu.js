@@ -23,11 +23,24 @@
     });
   });
   var cart=[];
+  /* ── the ticker line ─────────────────────────────────────────────────────────
+     Change the wording here and nowhere else: this string fills every segment of
+     the strip at the top of the page. Keep it short, and keep it to things that
+     are true (no offers or discounts unless he has one). */
+  var TICKER_TEXT='متنساش تسألنا عن العروض ، ادخل لأقرب فرع لحضرتك واسأل عن العروض';
+  /* ──────────────────────────────────────────────────────────────────────────── */
+
   var offersBand=document.querySelector('.offers-band'),
       offersViewport=offersBand&&offersBand.querySelector('.offers-viewport'),
       offersTrack=offersBand&&offersBand.querySelector('.offers-track'),
       offersSegment=offersTrack&&offersTrack.querySelector('.offers-segment');
 
+  function fillTicker(){
+    if(!offersBand)return;
+    [].forEach.call(offersBand.querySelectorAll('.offers-segment'),function(el){el.textContent=TICKER_TEXT;});
+    var sr=offersBand.querySelector('.offers-sr');
+    if(sr)sr.textContent=TICKER_TEXT;
+  }
   function configureOffers(){
     if(!offersBand||!offersViewport||!offersTrack||!offersSegment)return;
     var segmentWidth=offersSegment.getBoundingClientRect().width,
@@ -1063,6 +1076,7 @@
       })
       .catch(function(){apiRefresh();});
   }
+  fillTicker();
   configureOffers();
   syncOffers();
   document.body.classList.toggle('tab-hidden',document.hidden);
