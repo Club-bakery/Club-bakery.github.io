@@ -583,7 +583,19 @@ body.tab-hidden .offers-track{animation-play-state:paused}
   -webkit-tap-highlight-color:transparent;
 }
 .menu-cta .cta-ic{width:24px;height:24px;flex:0 0 auto}
-.menu-cta .cta-tx{position:relative;z-index:1}
+.menu-cta .cta-tx{position:relative;z-index:1;color:#fffaf0}
+/* the label itself catches the light, in step with the button's breathing */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .menu-cta .cta-tx{
+    background-image:linear-gradient(100deg,#fffaf0 0%,#fffaf0 40%,#ffffff 50%,#fffaf0 60%,#fffaf0 100%);
+    background-size:200% 100%;
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+    animation:ctaTextShine 2.8s ease-in-out infinite,ctaTextPulse 2.8s ease-in-out infinite;
+  }
+}
+@keyframes ctaTextShine{0%{background-position:130% 0}60%,100%{background-position:-45% 0}}
+@keyframes ctaTextPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 .menu-cta .cta-shine{
   position:absolute;top:0;left:-60%;width:42%;height:100%;
   background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);
@@ -595,6 +607,7 @@ body.tab-hidden .offers-track{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){
   .menu-cta{animation:none}
   .menu-cta .cta-shine{display:none}
+  .menu-cta .cta-tx{animation:none;background-image:none;-webkit-text-fill-color:#fffaf0;color:#fffaf0}
 }
 /* section panel */
 .panel{position:fixed;inset:0;z-index:58;display:none}
