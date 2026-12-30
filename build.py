@@ -186,8 +186,6 @@ def menu_block(sections, featured=None):
         '      </button>\n'
         '    </div>\n'
         '    <div class="tiles" id="menuTiles" hidden>\n%s\n    </div>\n'
-        '    <p class="printed" id="printedMenu" hidden><a href="img/menu-1-full.jpg?v=2" id="printedLink">'
-        'المنيو المطبوع (صور الصفحتين)</a></p>\n'
         '  </section>\n'
         '<!-- menu:end -->' % tiles
     )

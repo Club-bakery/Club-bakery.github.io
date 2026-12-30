@@ -151,16 +151,31 @@ body.tab-hidden .offers-track{animation-play-state:paused}
 #menuBranchPicker .branch-choice:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #menuTiles[hidden],#printedMenu[hidden]{display:none!important}
 #searchBtn:disabled{opacity:.42;cursor:not-allowed}
-.printed{
-  margin:16px 0 0;text-align:center;
-  font-size:12.5px;font-weight:600;
+/* the printed menu: the first thing a visitor sees, right under the logo */
+.menu-cta{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:10px;
+  margin:14px 16px 0;padding:17px 18px;
+  border-radius:16px;text-decoration:none;overflow:hidden;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold-dk) 100%);
+  color:#fffaf0;font-size:18.5px;font-weight:800;letter-spacing:.2px;
+  box-shadow:0 12px 24px -14px rgba(61,36,19,.6),inset 0 1px 0 rgba(255,255,255,.35);
+  animation:ctaPulse 2.8s ease-in-out infinite;
+  -webkit-tap-highlight-color:transparent;
 }
-.printed a{
-  color:var(--gold-dk);text-decoration:none;
-  border-bottom:1px dotted rgba(150,112,42,.55);
-  padding-bottom:1px;
+.menu-cta .cta-ic{width:24px;height:24px;flex:0 0 auto}
+.menu-cta .cta-tx{position:relative;z-index:1}
+.menu-cta .cta-shine{
+  position:absolute;top:0;left:-60%;width:42%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);
+  transform:skewX(-18deg);animation:ctaSweep 3.6s ease-in-out infinite;
 }
-.printed a:active{color:var(--brown)}
+.menu-cta:active{transform:scale(.985)}
+@keyframes ctaPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.022)}}
+@keyframes ctaSweep{0%,55%{left:-60%}85%,100%{left:120%}}
+@media (prefers-reduced-motion:reduce){
+  .menu-cta{animation:none}
+  .menu-cta .cta-shine{display:none}
+}
 /* section panel */
 .panel{position:fixed;inset:0;z-index:58;display:none}
 .panel.on{display:block}
